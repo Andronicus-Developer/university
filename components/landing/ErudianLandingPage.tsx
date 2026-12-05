@@ -123,7 +123,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           <div className="flex items-center gap-3">
             <div
               className={`h-10 w-10 rounded-full font-bold text-xs flex items-center justify-center shrink-0 ${
-                item.avatarBg || "bg-purple-100 text-purple-700"
+                item.avatarBg || "bg-purple-100 text-[#3882F6]"
               }`}
             >
               {item.initials}
@@ -173,7 +173,7 @@ function FeatureBentoCard({
   return (
     <div className="flex-1 rounded-3xl bg-[#F7F7FA] dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800 p-6 flex flex-col justify-between gap-5 hover:border-purple-200 dark:hover:border-purple-700/70 transition-colors">
       <div className="space-y-3">
-        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#9353FF] to-[#7C3AED] text-white flex items-center justify-center shadow-sm shadow-purple-500/20">
+        <div className="h-10 w-10 rounded-full bg-[#3882F6] text-white flex items-center justify-center shadow-sm shadow-purple-500/20">
           <Icon className="h-4.5 w-4.5" />
         </div>
         <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -186,7 +186,7 @@ function FeatureBentoCard({
       <button
         type="button"
         onClick={() => onOpenDemo(item.demoModule || item.title)}
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] dark:text-[#C4B5FD] hover:text-[#6D28D9] dark:hover:text-white cursor-pointer w-fit transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3882F6] dark:text-[#67a0fc] hover:text-[#6D28D9] dark:hover:text-white cursor-pointer w-fit transition-colors"
       >
         <span>Learn More</span>
         <ArrowRight className="h-3.5 w-3.5" />
@@ -223,7 +223,7 @@ function SchoolTypeCard({
           icon: GraduationCap,
           iconBg: "from-[#9353FF] to-[#7C3AED] shadow-purple-500/20",
           badge:
-            "bg-purple-50 dark:bg-purple-950/60 border-purple-200/80 dark:border-purple-800/70 text-[#7C3AED] dark:text-[#C4B5FD]",
+            "bg-blue-50 dark:bg-blue-950/60 border-blue-200/80 dark:border-blue-800/70 text-[#7C3AED] dark:text-[#C4B5FD]",
           check: "text-[#7C3AED] dark:text-[#C4B5FD]",
         };
 
@@ -276,7 +276,7 @@ function SchoolTypeCard({
         className="w-full py-2.5 px-4 rounded-full bg-[#F7F7FA] dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-purple-950/60 border border-slate-200/80 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
       >
         <span>{item.ctaLabel || "Request Demo"}</span>
-        <ArrowRight className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#C4B5FD]" />
+        <ArrowRight className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#3882F6]" />
       </button>
     </div>
   );
@@ -301,7 +301,7 @@ function CenterPhoneScreen({
       <div className="bg-[#FAFAFD] rounded-t-[28px] pt-7 px-3.5 pb-4 text-left overflow-hidden">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-[#7C3AED] to-[#C084FC] text-white text-[10px] font-bold flex items-center justify-center">
+            <div className="h-7 w-7 rounded-full bg-[#3882F6] text-white text-[10px] font-bold flex items-center justify-center">
               KM
             </div>
             <div>
@@ -323,7 +323,7 @@ function CenterPhoneScreen({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-gradient-to-br from-[#F3E8FF] via-[#EDE9FE] to-[#DDD6FE] p-3 mb-3 border border-purple-200/70">
+        <div className="rounded-2xl bg-[#3882F6] p-3 mb-3 border border-blue-200/70">
           <div className="flex items-center justify-between gap-2">
             <div className="space-y-1">
               <div className="text-[11px] font-extrabold text-slate-900">
@@ -335,13 +335,13 @@ function CenterPhoneScreen({
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="mt-1 px-2.5 py-1 rounded-full bg-[#7C3AED] text-white text-[8.5px] font-semibold cursor-pointer"
+                className="mt-1 px-2.5 py-1 rounded-full bg-[#3882F6] text-white text-[8.5px] font-semibold cursor-pointer"
               >
                 View Schedule
               </button>
             </div>
             <div className="h-12 w-12 rounded-xl bg-white/80 border border-purple-200 flex items-center justify-center shrink-0">
-              <GraduationCap className="h-6 w-6 text-[#7C3AED]" />
+              <GraduationCap className="h-6 w-6 text-[#3882F6]" />
             </div>
           </div>
         </div>
@@ -349,7 +349,7 @@ function CenterPhoneScreen({
         <div className="mb-3">
           <div className="flex items-center justify-between text-[9px] font-bold text-slate-800 mb-2">
             <span>Quick Access</span>
-            <span className="text-[#7C3AED]">See all</span>
+            <span className="text-[#3882F6]">See all</span>
           </div>
           <div className="grid grid-cols-4 gap-1.5 text-center">
             {[
@@ -497,7 +497,7 @@ export function ErudianLandingPage({
                     className="h-8 w-auto max-w-[140px] object-contain"
                   />
                   {(navbar.brandPrimary || navbar.brandAccent) && (
-                    <span className="text-[19px] font-extrabold tracking-tight leading-none text-[#7C3AED] dark:text-[#A78BFA]">
+                    <span className="text-[19px] font-extrabold tracking-tight leading-none text-[#3882F6] dark:text-[#3882F6]">
                       {navbar.brandPrimary}
                       <span className="text-[#0F172A] dark:text-white">
                         {navbar.brandAccent}
@@ -517,7 +517,7 @@ export function ErudianLandingPage({
             {/* Center Translucent Pill Navigation */}
             <nav
               aria-label="Primary"
-              className="hidden md:flex items-center gap-1 rounded-full bg-purple-500/[0.07] dark:bg-white/[0.06] p-1"
+              className="hidden md:flex items-center gap-1 rounded-full bg-blue-500/[0.07] dark:bg-white/[0.06] p-1"
             >
               {(navbar.navLinks || []).map((link, idx) => (
                 <a
@@ -546,7 +546,7 @@ export function ErudianLandingPage({
               <button
                 type="button"
                 onClick={() => openDemo()}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#9353FF] to-[#7C3AED] hover:from-[#8B5CF6] hover:to-[#6D28D9] text-white text-xs font-semibold shadow-md shadow-purple-500/20 transition-all cursor-pointer active:scale-[0.98]"
+                className="px-5 py-2 rounded-full bg-[#3882F6] hover:from-[#8B5CF6] hover:to-[#6D28D9] text-white text-xs font-semibold shadow-md shadow-purple-500/20 transition-all cursor-pointer active:scale-[0.98]"
               >
                 {navbar.ctaLabel || "Request Demo"}
               </button>
@@ -597,7 +597,7 @@ export function ErudianLandingPage({
                 <button
                   type="button"
                   onClick={() => openDemo()}
-                  className="flex-1 px-4 py-2.5 rounded-full bg-[#7C3AED] text-white text-xs font-bold cursor-pointer"
+                  className="flex-1 px-4 py-2.5 rounded-full bg-[#3882F6] text-white text-xs font-bold cursor-pointer"
                 >
                   {navbar.ctaLabel || "Request Demo"}
                 </button>
@@ -611,7 +611,7 @@ export function ErudianLandingPage({
       {visibility.hero && (
         <section
           id="home"
-          className="relative w-full overflow-hidden bg-gradient-to-b from-[#FAF7FF] via-[#F2E9FF] via-55% to-white dark:from-[#0E0D1B] dark:via-[#171232] dark:to-[#0B0F19]"
+          className="relative w-full overflow-hidden bg-gradient-to-b from-[#fcfdff] via-[#fcfdff] via-55% to-white dark:from-[#0E0D1B] dark:via-[#171232] dark:to-[#0B0F19]"
         >
           <div className="relative max-w-[1260px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-8 sm:pb-12">
             {/* Decorative Swirling Lavender Vortex Graphics Left & Right */}
@@ -621,8 +621,7 @@ export function ErudianLandingPage({
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="130" cy="130" r="95" stroke="url(#swirlL)" strokeWidth="22" strokeDasharray="70 30" />
-              <circle cx="130" cy="130" r="62" stroke="#FFFFFF" strokeWidth="14" strokeOpacity="0.65" />
+              
               <defs>
                 <linearGradient id="swirlL" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
                   <stop stopColor="#FFFFFF" stopOpacity="0.9" />
@@ -637,12 +636,11 @@ export function ErudianLandingPage({
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="130" cy="130" r="95" stroke="url(#swirlR)" strokeWidth="22" strokeDasharray="70 30" />
-              <circle cx="130" cy="130" r="62" stroke="#FFFFFF" strokeWidth="14" strokeOpacity="0.65" />
+              
               <defs>
                 <linearGradient id="swirlR" x1="220" y1="20" x2="20" y2="220" gradientUnits="userSpaceOnUse">
                   <stop stopColor="#FFFFFF" stopOpacity="0.9" />
-                  <stop offset="1" stopColor="#C4B5FD" stopOpacity="0.5" />
+                  <stop offset="1" stopColor="#3882F6" stopOpacity="0.5" />
                 </linearGradient>
               </defs>
             </svg>
@@ -669,7 +667,7 @@ export function ErudianLandingPage({
                   onClick={() => openDemo()}
                   className="px-6 py-3 rounded-full bg-[#0F0F14] dark:bg-white hover:bg-slate-800 dark:hover:bg-purple-50 text-white dark:text-[#0F0F14] text-xs sm:text-[13px] font-semibold shadow-lg shadow-slate-900/20 inline-flex items-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#C4B5FD] dark:text-[#7C3AED]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#3882F6]" />
                   <span>{hero.primaryCtaLabel}</span>
                 </button>
 
@@ -678,7 +676,7 @@ export function ErudianLandingPage({
                   onClick={openSales}
                   className="px-6 py-3 rounded-full bg-white/95 dark:bg-slate-900/90 hover:bg-purple-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-[13px] font-semibold shadow-sm inline-flex items-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#C4B5FD]" />
+                  <MessageCircle className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#3882F6]" />
                   <span>{hero.secondaryCtaLabel}</span>
                 </button>
               </div>
@@ -709,7 +707,7 @@ export function ErudianLandingPage({
                           ? "bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-300"
                           : pill.tone === "emerald"
                           ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-300"
-                          : "bg-purple-50 dark:bg-purple-950/70 text-[#7C3AED] dark:text-[#C4B5FD]";
+                          : "bg-blue-50 dark:bg-blue-950/70 text-[#3882F6] dark:text-[#C4B5FD]";
                       return (
                         <div
                           key={`${pill.label}-${idx}`}
@@ -742,7 +740,7 @@ export function ErudianLandingPage({
                       <div className="bg-white rounded-t-[24px] p-3.5 pb-6 text-left">
                         <div className="flex items-center justify-between text-[10px] font-bold text-slate-800 mb-3">
                           <span>Class Schedule</span>
-                          <span className="px-2 py-0.5 rounded-full bg-purple-50 text-[#7C3AED]">
+                          <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#3882F6]">
                             Term 1
                           </span>
                         </div>
@@ -758,7 +756,7 @@ export function ErudianLandingPage({
                                 key={day}
                                 className={`h-5 w-5 mx-auto rounded-md flex items-center justify-center ${
                                   active
-                                    ? "bg-[#7C3AED] text-white font-bold"
+                                    ? "bg-[#3882F6] text-white font-bold"
                                     : "hover:bg-slate-100"
                                 }`}
                               >
@@ -786,13 +784,13 @@ export function ErudianLandingPage({
                         <div className="text-[10px] font-bold text-slate-800 mb-2">
                           Course Progress
                         </div>
-                        <div className="rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6366F1] p-2.5 text-white mb-2.5">
+                        <div className="rounded-xl bg-[#3882F6] p-2.5 text-white mb-2.5">
                           <div className="text-[9px] opacity-85">Active Term</div>
                           <div className="text-xs font-extrabold">92.4% Score</div>
                         </div>
                         <div className="space-y-1.5">
                           <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                            <div className="h-full w-4/5 rounded-full bg-[#7C3AED]" />
+                            <div className="h-full w-4/5 rounded-full bg-[#3882F6]" />
                           </div>
                           <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                             <div className="h-full w-3/4 rounded-full bg-emerald-500" />
@@ -808,7 +806,7 @@ export function ErudianLandingPage({
                       <span className="text-[11px] font-bold text-slate-900 dark:text-white">
                         {hero.summaryTitle}
                       </span>
-                      <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/70 text-[#7C3AED] dark:text-[#C4B5FD]">
+                      <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-pblue-50 dark:bg-blue-950/70 text-[#3882F6] dark:text-[#3882F6]">
                         {hero.summaryStatus}
                       </span>
                     </div>
@@ -816,12 +814,12 @@ export function ErudianLandingPage({
                       <div>
                         <div className="flex justify-between text-[10px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
                           <span>{hero.attendanceLabel}</span>
-                          <span className="text-[#7C3AED] dark:text-[#C4B5FD]">
+                          <span className="text-[#3882F6] dark:text-[#3882F6]">
                             {hero.attendanceValue}
                           </span>
                         </div>
-                        <div className="h-2 rounded-full bg-purple-100 dark:bg-slate-800 overflow-hidden">
-                          <div className="h-full w-[94%] rounded-full bg-[#7C3AED]" />
+                        <div className="h-2 rounded-full bg-blue-100 dark:bg-slate-800 overflow-hidden">
+                          <div className="h-full w-[94%] rounded-full bg-[#3882F6]" />
                         </div>
                       </div>
                       <div>
@@ -874,10 +872,10 @@ export function ErudianLandingPage({
 
             <div className="flex flex-col gap-5">
               <div
-                className="rounded-3xl p-5 pb-0 overflow-hidden border border-purple-200/70 dark:border-purple-900/50 flex flex-col items-center justify-end"
+                className="rounded-3xl p-5 pb-0 overflow-hidden border border-blue-200/70 dark:border-blue-900/50 flex flex-col items-center justify-end"
                 style={{
                   background:
-                    "linear-gradient(165deg, #B589FF 0%, #D9C4FF 55%, #F2ECFF 100%)",
+                    "linear-gradient(165deg, #3882F6 0%, #3882F6 55%, #3882F6 100%)",
                 }}
               >
                 <div
@@ -946,10 +944,10 @@ export function ErudianLandingPage({
             <button
               type="button"
               onClick={() => openDemo()}
-              className="pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-[#D8B4FE] to-[#A855F7] hover:from-[#C084FC] hover:to-[#9333EA] text-white text-xs font-bold inline-flex items-center gap-3 shadow-md shadow-purple-500/20 transition-all cursor-pointer"
+              className="pl-6 pr-2 py-2 rounded-full bg-[#3882F6] hover:from-[#C084FC] hover:to-[#9333EA] text-white text-xs font-bold inline-flex items-center gap-3 shadow-md shadow-purple-500/20 transition-all cursor-pointer"
             >
               <span>{features.bottomCtaLabel}</span>
-              <span className="h-7 w-7 rounded-full bg-white text-[#7C3AED] flex items-center justify-center">
+              <span className="h-7 w-7 rounded-full bg-white text-[#3882F6] flex items-center justify-center">
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </button>
@@ -968,7 +966,7 @@ export function ErudianLandingPage({
           <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
               {school_types.badge && (
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/70 border border-purple-100 dark:border-purple-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-50 dark:bg-blue-950/70 border border-blue-100 dark:border-blue-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
                   {school_types.badge}
                 </span>
               )}
@@ -1006,10 +1004,10 @@ export function ErudianLandingPage({
         <section id="results-spotlight" className="max-w-[1160px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div
-              className="rounded-[32px] p-8 pb-0 border border-purple-200/70 dark:border-purple-900/50 flex justify-center items-end overflow-hidden min-h-[380px]"
+              className="rounded-[32px] p-8 pb-0 border border-blue-200/70 dark:border-blue-900/50 flex justify-center items-end overflow-hidden min-h-[380px]"
               style={{
                 background:
-                  "linear-gradient(150deg, #9F67FF 0%, #C7A6FF 45%, #F2EBFF 100%)",
+                  "linear-gradient(150deg, #3882F6 0%, #3882F6 45%, #3882F6 100%)",
               }}
             >
               <div
@@ -1021,7 +1019,7 @@ export function ErudianLandingPage({
                     <span className="text-xs font-extrabold text-slate-900">
                       {results_spotlight.phoneTitle}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-purple-50 text-[#7C3AED] text-[10px] font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-purple-50 text-[#3882F6] text-[10px] font-bold">
                       {results_spotlight.phoneTerm}
                     </span>
                   </div>
@@ -1039,7 +1037,7 @@ export function ErudianLandingPage({
                       <div className="text-[10px] text-slate-500 font-medium">
                         {results_spotlight.averageLabel}
                       </div>
-                      <div className="text-lg font-extrabold text-[#7C3AED] mt-0.5">
+                      <div className="text-lg font-extrabold text-[#3882F6] mt-0.5">
                         {results_spotlight.averageValue}
                       </div>
                     </div>
@@ -1060,7 +1058,7 @@ export function ErudianLandingPage({
                         <path
                           d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                           fill="none"
-                          stroke="#8B5CF6"
+                          stroke="#3882F6"
                           strokeWidth="3.8"
                           strokeDasharray={`${proficiencyNum}, 100`}
                           strokeLinecap="round"
@@ -1078,7 +1076,7 @@ export function ErudianLandingPage({
             <div className="space-y-6">
               <div>
                 {results_spotlight.badge && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/70 border border-purple-100 dark:border-purple-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-purple-100 dark:border-purple-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
                     {results_spotlight.badge}
                   </span>
                 )}
@@ -1101,7 +1099,7 @@ export function ErudianLandingPage({
                   const Icon = RESULT_ICON_MAP[hl.icon] || CheckCircle2;
                   return (
                     <div key={`${hl.title}-${idx}`} className="flex items-start gap-3.5">
-                      <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#9353FF] to-[#7C3AED] text-white flex items-center justify-center shrink-0">
+                      <div className="h-9 w-9 rounded-full bg-[#3882F6] text-white flex items-center justify-center shrink-0">
                         <Icon className="h-4.5 w-4.5" />
                       </div>
                       <div>
@@ -1129,7 +1127,7 @@ export function ErudianLandingPage({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="space-y-5">
               {about_stats.badge && (
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/70 border border-purple-100 dark:border-purple-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-100 dark:border-blue-800/60 text-[#3882F6] dark:text-[#C4B5FD] text-[11px] font-bold">
                   {about_stats.badge}
                 </span>
               )}
@@ -1152,7 +1150,7 @@ export function ErudianLandingPage({
                 <button
                   type="button"
                   onClick={() => openDemo(about_stats.ctaModule || "Multi-Tenant Governance")}
-                  className="px-6 py-3 rounded-full bg-gradient-to-r from-[#9353FF] to-[#7C3AED] hover:from-[#8B5CF6] hover:to-[#6D28D9] text-white text-xs font-bold shadow-md shadow-purple-500/25 transition-all cursor-pointer active:scale-[0.98]"
+                  className="px-6 py-3 rounded-full bg-[#3882F6] hover:from-[#8B5CF6] hover:to-[#6D28D9] text-white text-xs font-bold shadow-md shadow-purple-500/25 transition-all cursor-pointer active:scale-[0.98]"
                 >
                   {about_stats.ctaLabel}
                 </button>
@@ -1198,7 +1196,7 @@ export function ErudianLandingPage({
         <section id="pricing" className="max-w-[1160px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div className="text-center max-w-2xl mx-auto">
             {pricing.badge && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/70 border border-purple-100 dark:border-purple-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-100 dark:border-blue-800/60 text-[#3882F6] dark:text-[#C4B5FD] text-[11px] font-bold">
                 {pricing.badge}
               </span>
             )}
@@ -1238,7 +1236,7 @@ export function ErudianLandingPage({
               >
                 <span>{pricing.annualLabel}</span>
                 {pricing.annualBadge && (
-                  <span className="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/70 text-[#7C3AED] dark:text-[#C4B5FD] text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/70 text-[#3882F6] dark:text-[#C4B5FD] text-[10px] font-bold">
                     {pricing.annualBadge}
                   </span>
                 )}
@@ -1266,7 +1264,7 @@ export function ErudianLandingPage({
                     className="relative rounded-3xl p-7 flex flex-col justify-between gap-6 text-white shadow-2xl shadow-purple-500/25 border border-purple-400/40 lg:-translate-y-2"
                     style={{
                       background:
-                        "linear-gradient(155deg, #6D28D9 0%, #7C3AED 48%, #9353FF 100%)",
+                        "linear-gradient(155deg, #3882F6 0%, #3882F6 48%, #3882F6 100%)",
                     }}
                   >
                     <div>
@@ -1281,11 +1279,11 @@ export function ErudianLandingPage({
                         )}
                       </div>
                       {tier.audienceSubtitle && (
-                        <p className="mt-1 text-[11px] font-semibold text-purple-100">
+                        <p className="mt-1 text-[11px] font-semibold text-blue-100">
                           {tier.audienceSubtitle}
                         </p>
                       )}
-                      <p className="mt-2 text-xs text-purple-100/90 leading-relaxed">
+                      <p className="mt-2 text-xs text-blue-100/90 leading-relaxed">
                         {tier.description}
                       </p>
 
@@ -1322,7 +1320,7 @@ export function ErudianLandingPage({
                           ? openSales()
                           : openDemo(undefined, tier.name)
                       }
-                      className="w-full py-3 rounded-full bg-white hover:bg-purple-50 text-[#6D28D9] text-xs font-bold shadow-md inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full py-3 rounded-full bg-white hover:bg-blue-50 text-[#3882F6] text-xs font-bold shadow-md inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <span>{tier.ctaLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -1348,7 +1346,7 @@ export function ErudianLandingPage({
                       )}
                     </div>
                     {tier.audienceSubtitle && (
-                      <p className="mt-1 text-[11px] font-semibold text-[#7C3AED] dark:text-[#C4B5FD]">
+                      <p className="mt-1 text-[11px] font-semibold text-[#3882F6] dark:text-[#C4B5FD]">
                         {tier.audienceSubtitle}
                       </p>
                     )}
@@ -1375,7 +1373,7 @@ export function ErudianLandingPage({
                     <ul className="mt-6 space-y-3 text-xs text-slate-700 dark:text-slate-300">
                       {(tier.features || []).map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 text-[#7C3AED] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-[#3882F6] dark:text-[#C4B5FD] shrink-0 mt-0.5" />
                           <span>{feature}</span>
                         </li>
                       ))}
@@ -1388,7 +1386,7 @@ export function ErudianLandingPage({
                       onClick={openSales}
                       className="w-full py-3 rounded-full bg-[#0F0F14] dark:bg-white hover:bg-slate-800 dark:hover:bg-purple-50 text-white dark:text-[#0F0F14] text-xs font-bold shadow-md inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#C4B5FD] dark:text-[#7C3AED]" />
+                      <MessageCircle className="h-3.5 w-3.5 text-[#C4B5FD] dark:text-[#3882F6]" />
                       <span>{tier.ctaLabel}</span>
                     </button>
                   ) : (
@@ -1398,7 +1396,7 @@ export function ErudianLandingPage({
                       className="w-full py-3 rounded-full bg-white dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200/90 dark:border-slate-700 text-xs font-bold shadow-2xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <span>{tier.ctaLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#C4B5FD]" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#C4B5FD]" />
                     </button>
                   )}
                 </div>
@@ -1412,7 +1410,7 @@ export function ErudianLandingPage({
               <button
                 type="button"
                 onClick={openSales}
-                className="font-bold text-[#7C3AED] dark:text-[#C4B5FD] hover:text-[#6D28D9] dark:hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                className="font-bold text-[#3882F6] dark:text-[#C4B5FD] hover:text-[#6D28D9] dark:hover:text-white inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>{pricing.trustActionLabel}</span>
                 <ArrowRight className="h-3 w-3" />
@@ -1433,7 +1431,7 @@ export function ErudianLandingPage({
           <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
             <div className="max-w-2xl mx-auto text-center mb-12">
               {testimonials.badge && (
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/70 border border-purple-100 dark:border-purple-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-100 dark:border-blue-800/60 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
                   {testimonials.badge}
                 </span>
               )}
@@ -1503,7 +1501,7 @@ export function ErudianLandingPage({
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#7C3AED] dark:text-[#C4B5FD] transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-[#3882F6] dark:text-[#C4B5FD] transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -1529,7 +1527,7 @@ export function ErudianLandingPage({
             className="relative rounded-[32px] overflow-hidden px-7 sm:px-12 pt-10 sm:pt-12 pb-10 lg:pb-0 text-white shadow-2xl shadow-purple-500/20"
             style={{
               background:
-                "linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A78BFA 100%)",
+                "linear-gradient(135deg, #3882F6 0%, #3882F6 55%, #3882F6 100%)",
             }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -1549,7 +1547,7 @@ export function ErudianLandingPage({
                     </>
                   )}
                 </h2>
-                <p className="text-xs sm:text-sm text-purple-100 max-w-md leading-relaxed">
+                <p className="text-xs sm:text-sm text-blue-100 max-w-md leading-relaxed">
                   {cta_banner.subtitle}
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -1567,7 +1565,7 @@ export function ErudianLandingPage({
                     onClick={openSales}
                     className="px-6 py-3 rounded-full bg-white hover:bg-purple-50 text-slate-900 text-xs font-bold inline-flex items-center gap-2 shadow-md transition-all cursor-pointer"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 text-[#7C3AED]" />
+                    <MessageCircle className="h-3.5 w-3.5 text-[#3882F6]" />
                     <span>{cta_banner.secondaryCtaLabel}</span>
                   </button>
                 </div>
@@ -1613,13 +1611,13 @@ export function ErudianLandingPage({
                   )}
                   {footer.phone && (
                     <div className="flex items-center gap-2 text-slate-300">
-                      <Phone className="h-3.5 w-3.5 text-[#A78BFA]" />
+                      <Phone className="h-3.5 w-3.5 text-[#3882F6]" />
                       <span>{footer.phone}</span>
                     </div>
                   )}
                   {footer.address && (
                     <div className="flex items-center gap-2 text-slate-400">
-                      <MapPin className="h-3.5 w-3.5 text-[#A78BFA]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#3882F6]" />
                       <span>{footer.address}</span>
                     </div>
                   )}
