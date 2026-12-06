@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { submitLandingInquiryAction } from "@/lib/landing/inquiry-actions";
+import { ErudianLogo } from "@/components/brand/ErudianLogo";
 
 interface RequestDemoModalProps {
   open: boolean;
@@ -211,14 +212,7 @@ export function RequestDemoModal({
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-[#EFF6FF] via-white to-[#DBEAFE]/70 dark:from-slate-900 dark:via-slate-900 dark:to-[#1E3A8A]/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 select-none">
-              <span className="h-7 w-7 rounded-lg bg-gradient-to-br from-[#3882F6] to-[#60A5FA] text-white flex items-center justify-center shadow-xs shadow-[#3882F6]/30">
-                <Sparkles className="h-3.5 w-3.5" />
-              </span>
-              <span className="text-base font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">
-                Erudian<span className="text-[#3882F6]">360</span>
-              </span>
-            </span>
+            <ErudianLogo size="sm" />
             <span className="h-4 w-px bg-slate-200 dark:bg-slate-700 hidden sm:inline-block" />
             <h2
               id="request-demo-title"

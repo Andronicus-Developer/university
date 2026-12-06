@@ -32,7 +32,7 @@ export default async function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "56px 68px",
           background:
-            "linear-gradient(135deg, #0E0D1B 0%, #1E1348 52%, #4C1D95 100%)",
+            "linear-gradient(135deg, #090D24 0%, #1E3A8A 52%, #2563EB 100%)",
           color: "#FFFFFF",
           fontFamily: "sans-serif",
         }}
@@ -51,23 +51,36 @@ export default async function OpenGraphImage() {
                 width: 52,
                 height: 52,
                 borderRadius: 14,
-                background: "linear-gradient(135deg, #A855F7 0%, #7C3AED 100%)",
+                background: "linear-gradient(135deg, #60A5FA 0%, #3882F6 60%, #2563EB 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+              <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
                 <path
-                  d="M17.35 5.45C18.53 3.42 21.47 3.42 22.65 5.45L35.42 27.55C36.6 29.58 35.13 32.12 32.78 32.12H7.22C4.87 32.12 3.4 29.58 4.58 27.55L17.35 5.45Z"
+                  d="M18.9 7.55C19.6 7.2 20.4 7.2 21.1 7.55L35.8 14.9C36.7 15.35 36.7 16.25 35.8 16.7L21.1 24.05C20.4 24.4 19.6 24.4 18.9 24.05L4.2 16.7C3.3 16.25 3.3 15.35 4.2 14.9L18.9 7.55Z"
                   fill="#FFFFFF"
                 />
-                <path d="M20 12.2L27.5 25.8H12.5L20 12.2Z" fill="#7C3AED" />
+                <path
+                  d="M10.5 21.6L20 26.35L29.5 21.6V28.6C29.5 31.6 25.25 34 20 34C14.75 34 10.5 31.6 10.5 28.6V21.6Z"
+                  fill="#DBEAFE"
+                />
+                <path
+                  d="M33.5 17.6V26.4"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M33.5 25.3C34.8 25.3 35.6 27.5 35.6 29.7C35.6 30.7 34.7 31.4 33.5 31.4C32.3 31.4 31.4 30.7 31.4 29.7C31.4 27.5 32.2 25.3 33.5 25.3Z"
+                  fill="#FFFFFF"
+                />
               </svg>
             </div>
             <div style={{ display: "flex", fontSize: 32, fontWeight: 800 }}>
-              <span style={{ color: "#C4B5FD" }}>{brandPrimary}</span>
-              <span style={{ color: "#FFFFFF" }}>{brandAccent}</span>
+              <span style={{ color: "#FFFFFF" }}>{brandPrimary}</span>
+              <span style={{ color: "#93C5FD" }}>{brandAccent}</span>
             </div>
           </div>
 
@@ -80,7 +93,7 @@ export default async function OpenGraphImage() {
               border: "1px solid rgba(255,255,255,0.22)",
               fontSize: 18,
               fontWeight: 600,
-              color: "#E9D5FF",
+              color: "#DBEAFE",
             }}
           >
             Pan-African Multi-Tenant School SaaS
@@ -111,7 +124,7 @@ export default async function OpenGraphImage() {
             style={{
               fontSize: 24,
               lineHeight: 1.45,
-              color: "#DDD6FE",
+              color: "#DBEAFE",
             }}
           >
             {subtitle.slice(0, 175)}
@@ -136,18 +149,18 @@ export default async function OpenGraphImage() {
                   display: "flex",
                   padding: "8px 18px",
                   borderRadius: 999,
-                  background: "rgba(167, 139, 250, 0.16)",
-                  border: "1px solid rgba(196, 181, 253, 0.35)",
+                  background: "rgba(56, 130, 246, 0.25)",
+                  border: "1px solid rgba(147, 197, 253, 0.45)",
                   fontSize: 18,
                   fontWeight: 600,
-                  color: "#F3E8FF",
+                  color: "#EFF6FF",
                 }}
               >
                 {pill}
               </div>
             ))}
           </div>
-          <div style={{ fontSize: 18, fontWeight: 600, color: "#C4B5FD" }}>
+          <div style={{ fontSize: 18, fontWeight: 600, color: "#93C5FD" }}>
             Admissions • Attendance • Exams • Bursar
           </div>
         </div>
