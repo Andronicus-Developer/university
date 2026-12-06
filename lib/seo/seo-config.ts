@@ -6,6 +6,7 @@ import {
 
 export const CANONICAL_DOMAIN = "erudian360.com";
 const DEFAULT_FALLBACK_APP_URL = `https://${CANONICAL_DOMAIN}`;
+export const DEFAULT_OG_IMAGE_PATH = "/assets/aistudio/image_f996b34f.png";
 
 export const PRIVATE_PORTAL_ROBOTS: NonNullable<Metadata["robots"]> = {
   index: false,
@@ -77,8 +78,8 @@ export function buildPublicSiteMetadata(content: LandingPageContent): Metadata {
 
   const ogTitle = seo.ogTitle?.trim() || metaTitle;
   const ogDescription = seo.ogDescription?.trim() || metaDescription;
-  const ogImageUrl =
-    toAbsoluteUrl(seo.ogImageUrl, baseUrl) || `${baseUrl}/opengraph-image`;
+  const customOgImageUrl = toAbsoluteUrl(seo.ogImageUrl, baseUrl);
+  const ogImageUrl = customOgImageUrl || `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`;
 
   const twitterHandle = seo.twitterHandle?.trim();
   const normalizedTwitterHandle = twitterHandle
@@ -127,8 +128,8 @@ export function buildPublicSiteMetadata(content: LandingPageContent): Metadata {
         {
           url: ogImageUrl,
           ...(ogImageUrl.startsWith("https://") ? { secureUrl: ogImageUrl } : {}),
-          width: 1200,
-          height: 630,
+          width: customOgImageUrl ? 1200 : 1903,
+          height: customOgImageUrl ? 630 : 917,
           type: "image/png",
           alt: `${siteName} — All-in-One School Management Platform`,
         },
@@ -180,7 +181,7 @@ export function buildLandingJsonLd(content: LandingPageContent) {
   const description =
     seo.metaDescription?.trim() || DEFAULT_LANDING_PAGE_CONTENT.seo.metaDescription;
   const ogImage =
-    toAbsoluteUrl(seo.ogImageUrl, baseUrl) || `${baseUrl}/opengraph-image`;
+    toAbsoluteUrl(seo.ogImageUrl, baseUrl) || `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`;
   const logoUrl =
     toAbsoluteUrl(seo.organizationLogoUrl || content?.navbar?.logoUrl, baseUrl) ||
     `${baseUrl}/apple-icon`;

@@ -26,7 +26,9 @@ import {
   EyeOff,
   Users,
   CheckCircle2,
+  Calendar,
 } from "lucide-react";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 
 interface RoleItem {
   id: string;
@@ -61,6 +63,7 @@ export default function UsersRBACPage() {
 
   // Modals state
   const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [viewModalOpen, setViewModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
@@ -252,8 +255,13 @@ export default function UsersRBACPage() {
   };
 
   // ============================================================================
-  // Open & Handle Edit User
+  // Open View & Edit User
   // ============================================================================
+  const openViewModal = (user: UserItem) => {
+    setSelectedUser(user);
+    setViewModalOpen(true);
+  };
+
   const openEditModal = (user: UserItem) => {
     setSelectedUser(user);
     setEditForm({
@@ -605,6 +613,14 @@ export default function UsersRBACPage() {
                     {/* Actions */}
                     <td className="py-3.5 px-5 text-right">
                       <div className="inline-flex items-center gap-1.5">
+                        <button
+                          onClick={() => openViewModal(u)}
+                          className="p-1.5 rounded-lg text-[#2563EB] bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#3882F6]/25 transition-all cursor-pointer"
+                          title="View User Profile Details"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </button>
+
                         <button
                           onClick={() => openEditModal(u)}
                           className="p-1.5 rounded-lg text-slate-600 hover:text-[#3882F6] hover:bg-[#EFF6FF] border border-transparent hover:border-[#3882F6]/30 transition-all cursor-pointer"
@@ -966,6 +982,118 @@ export default function UsersRBACPage() {
               >
                 {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                 <span>{submitting ? "Deleting..." : "Permanently Delete"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* ===================================================================== */}
+      {/* MODAL 4: VIEW USER DETAILS */}
+      {/* ===================================================================== */}
+      {viewModalOpen && selectedUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+              <div className="flex items-center gap-2.5">
+                <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
+                  <User className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">User Account Profile</h3>
+                  <p className="text-[11px] text-slate-500">Identity, role assignment, and contact details</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewModalOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/50 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <UserAvatar
+                  src={selectedUser.avatar_url}
+                  name={selectedUser.full_name}
+                  size="xl"
+                  shape="rounded"
+                />
+                <div className="min-w-0 flex-1">
+                  <h4 className="text-base font-bold text-slate-900 truncate">
+                    {selectedUser.full_name}
+                  </h4>
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${getRoleBadgeStyle(
+                        selectedUser.role_code
+                      )}`}
+                    >
+                      {selectedUser.role_name}
+                    </span>
+                    <span
+                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        selectedUser.account_status === "active"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-rose-50 text-rose-700 border border-rose-200"
+                      }`}
+                    >
+                      {selectedUser.account_status}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                    <Mail className="h-3 w-3 text-[#3882F6]" /> Email Address
+                  </div>
+                  <div className="font-semibold text-slate-900 break-all">{selectedUser.email}</div>
+                </div>
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                    <Phone className="h-3 w-3 text-[#3882F6]" /> Phone Number
+                  </div>
+                  <div className="font-semibold text-slate-900">{selectedUser.phone || "—"}</div>
+                </div>
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                    <Calendar className="h-3 w-3 text-[#3882F6]" /> Created Date
+                  </div>
+                  <div className="font-semibold text-slate-900">{selectedUser.created_at || "—"}</div>
+                </div>
+                <div className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1">
+                  <div className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                    <Shield className="h-3 w-3 text-[#3882F6]" /> User ID
+                  </div>
+                  <div className="font-mono text-[11px] font-semibold text-slate-700 break-all">
+                    {selectedUser.id}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 py-3.5 border-t border-slate-100 bg-slate-50/60 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setViewModalOpen(false)}
+                className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const u = selectedUser;
+                  setViewModalOpen(false);
+                  openEditModal(u);
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
+              >
+                <Edit2 className="h-3.5 w-3.5" />
+                <span>Edit User</span>
               </button>
             </div>
           </div>

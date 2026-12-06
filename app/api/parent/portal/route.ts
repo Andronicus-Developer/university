@@ -56,6 +56,29 @@ export async function GET(req: NextRequest) {
     };
 
     if (section === "profile") {
+      let avatarUrl: string | null = ctx.parentProfile?.avatar_url || null;
+      if (!avatarUrl && ctx.userId) {
+        try {
+          const { data: prof } = await (db as any)
+            .from("profiles")
+            .select("avatar_url")
+            .eq("id", ctx.userId)
+            .maybeSingle();
+          if (prof?.avatar_url) avatarUrl = String(prof.avatar_url);
+        } catch {
+          // ignore
+        }
+      }
+      if (!avatarUrl && ctx.userId) {
+        try {
+          const { data: authRes } = await (db as any).auth.admin.getUserById(ctx.userId);
+          if (authRes?.user?.user_metadata?.avatar_url) {
+            avatarUrl = String(authRes.user.user_metadata.avatar_url);
+          }
+        } catch {
+          // ignore
+        }
+      }
       return NextResponse.json({
         ...baseInfo,
         parent: {
@@ -66,6 +89,7 @@ export async function GET(req: NextRequest) {
           relationship: ctx.parentProfile?.relationship || "Parent / Guardian",
           occupation: ctx.parentProfile?.occupation || "",
           address: ctx.parentProfile?.address || "",
+          avatar_url: avatarUrl,
         },
       });
     }

@@ -214,7 +214,7 @@ export async function GET(req: NextRequest) {
           status,
           created_at,
           updated_at,
-          profile:profile_id(id, full_name, email, phone, account_status),
+          profile:profile_id(id, full_name, email, phone, avatar_url, account_status),
           department:department_id(id, name, code)
         `
           )
@@ -281,9 +281,19 @@ export async function GET(req: NextRequest) {
       scopeQueryBySchool(
         (directAdmin as any)
           .from("profiles")
-          .select("id, email, full_name, phone, role, school_id, account_status, metadata, created_at"),
+          .select("id, email, full_name, phone, avatar_url, role, school_id, account_status, metadata, created_at"),
         tenant.schoolId
-      ).then((r: any) => r, () => ({ data: [] })),
+      ).then(async (r: any) => {
+        if (r?.error) {
+          return scopeQueryBySchool(
+            (directAdmin as any)
+              .from("profiles")
+              .select("id, email, full_name, phone, role, school_id, account_status, metadata, created_at"),
+            tenant.schoolId
+          ).then((fb: any) => fb, () => ({ data: [] }));
+        }
+        return r;
+      }, () => ({ data: [] })),
       tenant.schoolId
         ? (directAdmin as any)
             .from("schools")
@@ -429,6 +439,7 @@ export async function GET(req: NextRequest) {
         full_name: profile?.full_name || liveProf?.full_name || "",
         email: profile?.email || liveProf?.email || "",
         phone: profile?.phone || liveProf?.phone || liveSp?.phone || "",
+        avatar_url: liveSp?.avatar_url || liveProf?.avatar_url || profile?.avatar_url || null,
         department_id: s.department_id || liveSp?.department_id || null,
         department_name: dept?.name || liveSp?.department || "",
         department_code: dept?.code || "",
@@ -471,6 +482,7 @@ export async function GET(req: NextRequest) {
         full_name: lp?.full_name || [sp.first_name, sp.last_name].filter(Boolean).join(" "),
         email: sp.email || lp?.email || "",
         phone: lp?.phone || sp.phone || "",
+        avatar_url: sp.avatar_url || lp?.avatar_url || null,
         department_id: sp.department_id || null,
         department_name: sp.department || "",
         department_code: "",

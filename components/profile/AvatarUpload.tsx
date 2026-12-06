@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Camera, Loader2, Trash2, Upload } from "lucide-react";
+import { Camera, Eye, Loader2, Trash2, Upload, X } from "lucide-react";
 import { UserAvatar, useCurrentUserAvatar } from "@/components/profile/UserAvatar";
 
 interface AvatarUploadProps {
@@ -23,6 +23,7 @@ export function AvatarUpload({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const liveAvatarUrl = useCurrentUserAvatar(initialUrl);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(
@@ -111,7 +112,18 @@ export function AvatarUpload({
     <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-center gap-4">
         <div className="relative">
-          <UserAvatar src={displaySrc} name={name} size="xl" shape="rounded" />
+          {displaySrc ? (
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              title="View full-size profile photo"
+              className="block rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#3882F6]/40 cursor-pointer"
+            >
+              <UserAvatar src={displaySrc} name={name} size="xl" shape="rounded" />
+            </button>
+          ) : (
+            <UserAvatar src={displaySrc} name={name} size="xl" shape="rounded" />
+          )}
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
@@ -155,6 +167,17 @@ export function AvatarUpload({
           className="hidden"
         />
 
+        {displaySrc && (
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer"
+          >
+            <Eye className="h-3.5 w-3.5 text-[#3882F6]" />
+            <span>View Photo</span>
+          </button>
+        )}
+
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
@@ -190,6 +213,38 @@ export function AvatarUpload({
           </button>
         )}
       </div>
+
+      {lightboxOpen && displaySrc && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div
+            className="relative max-w-md w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-2xl space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                {name ? `${name} — Profile Photo` : "Profile Photo"}
+              </h4>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+              <img
+                src={displaySrc}
+                alt={name || "Profile photo"}
+                className="max-h-[70vh] w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

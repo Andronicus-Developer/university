@@ -13,6 +13,7 @@ import {
   LayoutGrid,
   Building2,
   ShieldCheck,
+  User,
   Users,
   UserCheck,
   Layers,
@@ -337,7 +338,12 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
       {/* Sidebar Footer with Super Admin Details and Logout Button */}
       <div className="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/80">
         {/* User Card */}
-        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 mb-2.5 shadow-2xs">
+        <Link
+          href="/superadmin/settings?tab=platform"
+          onClick={() => setMobileOpen(false)}
+          title="View My Profile & Photo"
+          className="flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 hover:border-[#3882F6]/40 mb-2.5 shadow-2xs transition-colors"
+        >
           <div className="relative">
             <UserAvatar src={avatarUrl} name={userName} size="md" />
             <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-800" />
@@ -350,7 +356,7 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
               {userRole}
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Prominent Modern Logout Button matching Admin layout */}
         <button
@@ -494,6 +500,15 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
                       <div className="text-xs font-bold text-slate-900 dark:text-slate-100">{userName}</div>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{userEmail}</div>
                     </div>
+
+                    <Link
+                      href="/superadmin/settings?tab=platform"
+                      onClick={() => setShowProfileMenu(false)}
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
+                    >
+                      <User className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
+                      <span>My Profile &amp; Photo</span>
+                    </Link>
 
                     <Link
                       href="/superadmin/roles"

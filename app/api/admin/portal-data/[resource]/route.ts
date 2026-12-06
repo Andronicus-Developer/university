@@ -437,11 +437,42 @@ export async function GET(
         // Join table optional prior to migration 20261124000007
       }
 
+      const avatarByUserId = new Map<string, string>();
+      const parentUserIds = Array.from(
+        new Set(
+          records
+            .map((pg: any) => (pg?.user_id ? String(pg.user_id) : ""))
+            .filter(Boolean)
+        )
+      );
+      if (parentUserIds.length > 0) {
+        try {
+          const { data: profRows, error: profErr } = await (directAdmin as any)
+            .from("profiles")
+            .select("id, avatar_url")
+            .in("id", parentUserIds);
+          if (!profErr && Array.isArray(profRows)) {
+            for (const p of profRows) {
+              if (p?.id && p?.avatar_url) {
+                avatarByUserId.set(String(p.id), String(p.avatar_url));
+              }
+            }
+          }
+        } catch {
+          // avatar_url column optional
+        }
+      }
+
       records = records.map((pg: any) => {
         const linked = new Set<string>(linksByParent.get(String(pg.id)) || []);
         if (pg.student_id) linked.add(String(pg.student_id));
+        const avatarUrl =
+          pg.avatar_url ||
+          (pg.user_id ? avatarByUserId.get(String(pg.user_id)) : null) ||
+          null;
         return {
           ...pg,
+          avatar_url: avatarUrl,
           linked_student_ids: Array.from(linked),
         };
       });

@@ -113,6 +113,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
         portalBadge="Parent & Guardian Portal"
         defaultUserTitle="Parent / Guardian"
         homeHref="/parent/dashboard"
+        profileHref="/parent/profile"
         navItems={PARENT_NAV_ITEMS}
         sidebarTopSlot={<ParentWardSwitcher />}
         headerSlot={<ParentWardSwitcher compact />}

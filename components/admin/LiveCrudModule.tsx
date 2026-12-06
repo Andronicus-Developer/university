@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Database,
   Edit2,
+  Eye,
   Filter,
   Loader2,
   Plus,
@@ -14,6 +15,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 
 export type FieldType =
   | "text"
@@ -91,6 +93,7 @@ export interface LiveCrudTabConfig {
     lookupKey?: string;
   };
   allowCreate?: boolean;
+  allowView?: boolean;
   allowEdit?: boolean;
   allowDelete?: boolean;
   transformBeforeSubmit?: (
@@ -188,6 +191,7 @@ export default function LiveCrudModule({
   const [submitting, setSubmitting] = useState<boolean>(false);
 
   // Delete confirm modal
+  const [viewingRow, setViewingRow] = useState<any | null>(null);
   const [deletingRow, setDeletingRow] = useState<any | null>(null);
   const [deleting, setDeleting] = useState<boolean>(false);
 
@@ -506,6 +510,7 @@ export default function LiveCrudModule({
   };
 
   const canCreate = activeTab?.allowCreate !== false;
+  const canView = activeTab?.allowView !== false;
   const canEdit = activeTab?.allowEdit !== false;
   const canDelete = activeTab?.allowDelete !== false;
 
@@ -760,7 +765,7 @@ export default function LiveCrudModule({
                         {col.label}
                       </th>
                     ))}
-                    {(canEdit || canDelete) && (
+                    {(canView || canEdit || canDelete) && (
                       <th className="px-5 py-3.5 text-right">Actions</th>
                     )}
                   </tr>
@@ -789,9 +794,19 @@ export default function LiveCrudModule({
                             : "—"}
                         </td>
                       ))}
-                      {(canEdit || canDelete) && (
+                      {(canView || canEdit || canDelete) && (
                         <td className="whitespace-nowrap px-5 py-3.5 text-right">
                           <div className="inline-flex items-center justify-end gap-1.5">
+                            {canView && (
+                              <button
+                                type="button"
+                                onClick={() => setViewingRow(row)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#3882F6]/25 bg-[#EFF6FF] px-2.5 py-1.5 text-xs font-medium text-[#2563EB] transition hover:bg-[#DBEAFE] dark:border-[#3882F6]/30 dark:bg-[#3882F6]/15 dark:text-[#93C5FD]"
+                              >
+                                <Eye className="h-3.5 w-3.5" />
+                                View
+                              </button>
+                            )}
                             {canEdit && (
                               <button
                                 type="button"
@@ -1047,6 +1062,140 @@ export default function LiveCrudModule({
           </div>
         </div>
       )}
+      {/* View Details Modal */}
+      {viewingRow && activeTab && (() => {
+        const displayTitle =
+          viewingRow.full_name ||
+          viewingRow.name ||
+          viewingRow.title ||
+          viewingRow.item_name ||
+          viewingRow.code ||
+          viewingRow.invoice_number ||
+          activeTab.singularLabel;
+        const hasPersonShape = Boolean(
+          viewingRow.full_name || viewingRow.avatar_url || viewingRow.email
+        );
+        const colKeys = new Set(activeTab.columns.map((c) => c.key));
+        const extraFields = activeTab.fields.filter(
+          (f) => f.type !== "password" && !colKeys.has(f.name) && viewingRow[f.name] !== undefined
+        );
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+            <div className="max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl flex flex-col">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-4">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+                    {activeTab.singularLabel} Details
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Complete record overview
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setViewingRow(null)}
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="overflow-y-auto px-6 py-5 space-y-5">
+                {hasPersonShape && (
+                  <div className="flex items-center gap-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-4">
+                    <UserAvatar
+                      src={viewingRow.avatar_url}
+                      name={String(displayTitle)}
+                      size="xl"
+                      shape="rounded"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+                        {String(displayTitle)}
+                      </h3>
+                      {(viewingRow.email || viewingRow.phone) && (
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 break-all">
+                          {[viewingRow.email, viewingRow.phone].filter(Boolean).join(" · ")}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {activeTab.columns.map((col) => (
+                    <div
+                      key={col.key}
+                      className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5"
+                    >
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        {col.label}
+                      </div>
+                      <div className="mt-1 text-xs font-medium text-slate-800 dark:text-slate-200 break-words">
+                        {col.render
+                          ? col.render(viewingRow, lookups, helpers)
+                          : viewingRow[col.key] != null && viewingRow[col.key] !== ""
+                          ? String(viewingRow[col.key])
+                          : "—"}
+                      </div>
+                    </div>
+                  ))}
+                  {extraFields.map((field) => {
+                    const rawVal = viewingRow[field.name];
+                    const formatted = field.lookupKey
+                      ? helpers.formatLookup(field.lookupKey, rawVal)
+                      : typeof rawVal === "boolean"
+                      ? rawVal
+                        ? "Yes"
+                        : "No"
+                      : rawVal != null && rawVal !== ""
+                      ? String(rawVal)
+                      : "—";
+                    return (
+                      <div
+                        key={field.name}
+                        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5"
+                      >
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                          {field.label}
+                        </div>
+                        <div className="mt-1 text-xs font-medium text-slate-800 dark:text-slate-200 break-words">
+                          {formatted}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900 px-6 py-3.5">
+                <button
+                  type="button"
+                  onClick={() => setViewingRow(null)}
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
+                >
+                  Close
+                </button>
+                {canEdit && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const row = viewingRow;
+                      setViewingRow(null);
+                      openEditModal(row);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#3882F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
+                  >
+                    <Edit2 className="h-3.5 w-3.5" />
+                    Edit {activeTab.singularLabel}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

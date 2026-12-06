@@ -537,6 +537,29 @@ export async function GET(req: NextRequest) {
     }
 
     if (section === "settings") {
+      let avatarUrl: string | null = ctx.staffProfile?.avatar_url || null;
+      if (!avatarUrl && ctx.userId) {
+        try {
+          const { data: prof } = await (db as any)
+            .from("profiles")
+            .select("avatar_url")
+            .eq("id", ctx.userId)
+            .maybeSingle();
+          if (prof?.avatar_url) avatarUrl = String(prof.avatar_url);
+        } catch {
+          // ignore
+        }
+      }
+      if (!avatarUrl && ctx.userId) {
+        try {
+          const { data: authRes } = await (db as any).auth.admin.getUserById(ctx.userId);
+          if (authRes?.user?.user_metadata?.avatar_url) {
+            avatarUrl = String(authRes.user.user_metadata.avatar_url);
+          }
+        } catch {
+          // ignore
+        }
+      }
       return NextResponse.json({
         ...baseInfo,
         profile: {
@@ -544,6 +567,7 @@ export async function GET(req: NextRequest) {
           email: ctx.email,
           phone: ctx.staffProfile?.phone || "",
           designation: ctx.staffProfile?.designation || ctx.primaryRole.replace(/_/g, " "),
+          avatar_url: avatarUrl,
         },
       });
     }

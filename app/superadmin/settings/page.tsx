@@ -56,7 +56,9 @@ import {
   Hammer,
 } from "lucide-react";
 import type { SchoolSidebarMenuItem, SchoolType } from "@/lib/superadmin/school-menu-service";
+import { createClient } from "@/lib/supabase/client";
 import { AvatarUpload } from "@/components/profile/AvatarUpload";
+import { UserAvatar, useCurrentUserAvatar } from "@/components/profile/UserAvatar";
 
 const LandingPageEditor = dynamic(
   () =>
@@ -182,6 +184,18 @@ export default function PlatformSettingsPage() {
   const [allowSelfRegistration, setAllowSelfRegistration] = useState(false);
   const [platformNotice, setPlatformNotice] = useState("");
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [superAdminInfo, setSuperAdminInfo] = useState<{
+    fullName: string;
+    email: string;
+    role: string;
+    avatarUrl: string | null;
+  }>({
+    fullName: "Super Administrator",
+    email: "",
+    role: "Root Super Administrator",
+    avatarUrl: null,
+  });
+  const liveSuperAdminAvatar = useCurrentUserAvatar(superAdminInfo.avatarUrl);
 
   // Fetch school sidebar menu items
   const fetchMenuItems = async () => {
@@ -201,6 +215,29 @@ export default function PlatformSettingsPage() {
 
   useEffect(() => {
     fetchMenuItems();
+
+    // Load authenticated Super Admin identity
+    (async () => {
+      try {
+        const supabase = createClient();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (user) {
+          setSuperAdminInfo({
+            fullName:
+              user.user_metadata?.full_name ||
+              user.email?.split("@")[0] ||
+              "Super Administrator",
+            email: user.email || "",
+            role: "Root Super Administrator",
+            avatarUrl: user.user_metadata?.avatar_url || null,
+          });
+        }
+      } catch {
+        // non-blocking
+      }
+    })();
 
     // Check URL search param
     if (typeof window !== "undefined") {
@@ -1037,8 +1074,34 @@ export default function PlatformSettingsPage() {
       {/* TAB 2: PLATFORM SECURITY & MAINTENANCE (EXISTING) */}
       {activeTab === "platform" && (
         <div className="max-w-4xl space-y-5">
+          {/* Super Admin Profile Identity Card */}
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <UserAvatar
+                src={liveSuperAdminAvatar}
+                name={superAdminInfo.fullName}
+                size="lg"
+                shape="rounded"
+              />
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-bold text-slate-900">
+                    {superAdminInfo.fullName}
+                  </h3>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/25 text-[10px] font-bold">
+                    {superAdminInfo.role}
+                  </span>
+                </div>
+                {superAdminInfo.email && (
+                  <p className="text-xs text-slate-500 mt-0.5">{superAdminInfo.email}</p>
+                )}
+              </div>
+            </div>
+          </div>
+
           <AvatarUpload
-            name="Super Administrator"
+            name={superAdminInfo.fullName}
+            initialUrl={superAdminInfo.avatarUrl}
             subtitle="Super Administrator profile photo (JPG, PNG, or WebP up to 2 MB)"
           />
 

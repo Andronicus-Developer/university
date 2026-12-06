@@ -43,6 +43,7 @@ export default function FinanceLayout({ children }: { children: React.ReactNode 
       portalBadge="Finance & Bursar Portal"
       defaultUserTitle="Finance Officer / Bursar"
       homeHref="/finance/dashboard"
+      profileHref="/finance/settings"
       navItems={FINANCE_NAV_ITEMS}
     >
       {children}

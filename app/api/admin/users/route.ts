@@ -46,10 +46,21 @@ export async function GET(req: NextRequest) {
       scopeQueryBySchool(
         (directAdmin as any)
           .from("profiles")
-          .select("id, email, full_name, phone, role, school_id, university_id, account_status, created_at, updated_at")
+          .select("id, email, full_name, phone, avatar_url, role, school_id, university_id, account_status, created_at, updated_at")
           .order("created_at", { ascending: false }),
         tenant.schoolId
-      ).then((r: any) => r, () => ({ data: [] })),
+      ).then(async (r: any) => {
+        if (r?.error) {
+          return scopeQueryBySchool(
+            (directAdmin as any)
+              .from("profiles")
+              .select("id, email, full_name, phone, role, school_id, university_id, account_status, created_at, updated_at")
+              .order("created_at", { ascending: false }),
+            tenant.schoolId
+          ).then((fb: any) => fb, () => ({ data: [] }));
+        }
+        return r;
+      }, () => ({ data: [] })),
       scopeQueryBySchool(
         (directAdmin as any)
           .from("school_memberships")

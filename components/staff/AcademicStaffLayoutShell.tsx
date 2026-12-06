@@ -412,7 +412,16 @@ export default function AcademicStaffLayoutShell({
 
       {/* Staff Summary & Sign Out */}
       <div className="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90">
-        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 mb-2.5 shadow-2xs">
+        <Link
+          href={
+            portalConfig.sidebarGroups
+              .flatMap((c) => c.items)
+              .find((i) => i.id === "profile")?.href || "/lecturer/profile"
+          }
+          onClick={() => setMobileOpen(false)}
+          title="View My Profile & Photo"
+          className="flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-[#3882F6]/40 mb-2.5 shadow-2xs transition-colors"
+        >
           <div className="relative shrink-0">
             <UserAvatar src={avatarUrl} name={staffName} size="md" />
             <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900" />
@@ -426,7 +435,7 @@ export default function AcademicStaffLayoutShell({
               {staffTitle || portalConfig.staffSingular}
             </div>
           </div>
-        </div>
+        </Link>
 
         <button
           onClick={handleSignOut}

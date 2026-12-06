@@ -9,6 +9,7 @@ import {
   ClassicPageHeader,
 } from "@/components/portals/ClassicPortalPrimitives";
 import { AvatarUpload } from "@/components/profile/AvatarUpload";
+import { UserAvatar, useCurrentUserAvatar } from "@/components/profile/UserAvatar";
 
 interface ProfileData {
   school: { id: string; name: string };
@@ -17,6 +18,7 @@ interface ProfileData {
     email: string;
     phone: string;
     designation: string;
+    avatar_url?: string | null;
   };
 }
 
@@ -30,6 +32,7 @@ export default function RegistrarProfilePage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [saving, setSaving] = useState<string | null>(null);
   const [banner, setBanner] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const liveAvatarUrl = useCurrentUserAvatar(data?.profile?.avatar_url);
 
   useEffect(() => {
     if (data?.profile) {
@@ -93,7 +96,36 @@ export default function RegistrarProfilePage() {
         </div>
       )}
 
-      <AvatarUpload name={data.profile.full_name} />
+      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <UserAvatar
+            src={liveAvatarUrl || data.profile.avatar_url}
+            name={data.profile.full_name}
+            size="lg"
+            shape="rounded"
+          />
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                {data.profile.full_name}
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 text-[10px] font-bold">
+                {data.profile.designation}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {[data.profile.email, data.profile.phone, data.school.name]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <AvatarUpload
+        name={data.profile.full_name}
+        initialUrl={data.profile.avatar_url}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs p-5 space-y-4">

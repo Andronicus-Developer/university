@@ -58,6 +58,7 @@ export default function RegistrarLayout({ children }: { children: React.ReactNod
       portalBadge="Registrar Portal"
       defaultUserTitle="Academic Registrar"
       homeHref="/registrar/dashboard"
+      profileHref="/registrar/profile"
       navItems={REGISTRAR_NAV_ITEMS}
     >
       {children}

@@ -27,7 +27,15 @@ import {
   UserCheck,
   Phone,
   ShieldCheck,
+  Eye,
+  Mail,
+  Calendar,
+  Building2,
+  BookOpen,
+  User,
+  Hash,
 } from "lucide-react";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 
 interface StudentRecord {
   id: string;
@@ -36,6 +44,7 @@ interface StudentRecord {
   full_name: string;
   email: string;
   phone: string;
+  avatar_url?: string | null;
   gender?: string;
   account_status: string;
   programme_id: string | null;
@@ -227,6 +236,7 @@ export default function StudentsManagementPage() {
 
   const [modalMode, setModalMode] = useState<"create" | "edit" | null>(null);
   const [editingStudent, setEditingStudent] = useState<StudentRecord | null>(null);
+  const [viewingStudent, setViewingStudent] = useState<StudentRecord | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<StudentRecord | null>(null);
   const [nextIdPreview, setNextIdPreview] = useState<string>("");
   const [manualIdOverride, setManualIdOverride] = useState<boolean>(false);
@@ -1010,22 +1020,12 @@ export default function StudentsManagementPage() {
               ) : filteredStudents.length > 0 ? (
                 filteredStudents.map((s) => {
                   const meta = s.metadata || {};
-                  const initials = s.full_name
-                    ? s.full_name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")
-                        .slice(0, 2)
-                        .toUpperCase()
-                    : "ST";
 
                   return (
                     <tr key={s.id} className="hover:bg-[#F8FAFC]/80 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-9 w-9 rounded-full bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold text-xs shrink-0">
-                            {initials}
-                          </div>
+                          <UserAvatar src={s.avatar_url} name={s.full_name} size="md" />
                           <div>
                             <div className="font-bold text-[#1E293B]">{s.full_name}</div>
                             <div className="text-[11px] text-[#64748B]">{s.email}</div>
@@ -1174,6 +1174,14 @@ export default function StudentsManagementPage() {
 
                       <td className="py-3.5 px-4 text-right">
                         <div className="inline-flex items-center justify-end gap-1.5">
+                          <button
+                            onClick={() => setViewingStudent(s)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2563EB] border border-[#3882F6]/25 text-xs font-semibold transition-colors cursor-pointer"
+                            title={`View ${portalConfig.learnerSingular} Details`}
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>View</span>
+                          </button>
                           <button
                             onClick={() => openEditModal(s)}
                             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#334155] hover:text-[#3882F6] border border-[#E2E8F0] text-xs font-semibold transition-colors cursor-pointer"
@@ -2061,6 +2069,264 @@ export default function StudentsManagementPage() {
           </div>
         </div>
       )}
+      {/* ================================================================= */}
+      {/* VIEW STUDENT DETAILS MODAL                                        */}
+      {/* ================================================================= */}
+      {viewingStudent && (() => {
+        const meta = viewingStudent.metadata || {};
+        const placementLabel =
+          schoolType === "vocational"
+            ? viewingStudent.department_name || viewingStudent.programme_name || "Unassigned Trade"
+            : schoolType === "high_school"
+            ? viewingStudent.programme_name || "Unassigned Class"
+            : viewingStudent.programme_name || "Unassigned Program";
+        const subPlacementLabel =
+          schoolType === "vocational"
+            ? meta.intake_name ||
+              (viewingStudent.intake_id ? intakeNameById.get(viewingStudent.intake_id) : "") ||
+              `Cohort ${viewingStudent.cohort_year}`
+            : schoolType === "high_school"
+            ? meta.stream_track || "Core Track"
+            : meta.department_name ||
+              (viewingStudent.department_id ? deptNameById.get(viewingStudent.department_id) : "") ||
+              viewingStudent.programme_code ||
+              "General";
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+            <div className="bg-white w-full max-w-2xl rounded-2xl shadow-xl border border-[#E2E8F0] overflow-hidden max-h-[92vh] flex flex-col">
+              {/* Modal Header */}
+              <div className="px-6 py-4 bg-gradient-to-r from-[#EFF6FF] to-white border-b border-[#E2E8F0] flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-8 w-8 rounded-lg bg-[#3882F6]/10 text-[#3882F6] flex items-center justify-center">
+                    <GraduationCap className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#1E293B]">
+                      {portalConfig.learnerSingular} Profile Details
+                    </h3>
+                    <p className="text-[11px] text-[#64748B]">
+                      Complete academic, contact, and guardian overview
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setViewingStudent(null)}
+                  className="p-1.5 rounded-lg text-[#64748B] hover:text-[#1E293B] hover:bg-[#F1F5F9] cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 space-y-5 overflow-y-auto">
+                {/* Identity Banner */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <UserAvatar
+                    src={viewingStudent.avatar_url}
+                    name={viewingStudent.full_name}
+                    size="xl"
+                    shape="rounded"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="text-base font-bold text-[#1E293B] truncate">
+                        {viewingStudent.full_name || "Unnamed Student"}
+                      </h4>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${statusBadgeStyle(
+                          viewingStudent.status
+                        )}`}
+                      >
+                        {viewingStudent.status.replace(/_/g, " ").toUpperCase()}
+                      </span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                        Account: {(viewingStudent.account_status || "active").toUpperCase()}
+                      </span>
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#64748B]">
+                      <span className="inline-flex items-center gap-1 font-mono font-semibold text-[#334155]">
+                        <Hash className="h-3.5 w-3.5 text-[#3882F6]" />
+                        {viewingStudent.student_number}
+                      </span>
+                      <span>{placementLabel}</span>
+                      {subPlacementLabel && (
+                        <span className="text-[#94A3B8]">· {subPlacementLabel}</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contact & Identity */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3.5 rounded-xl border border-[#E2E8F0] bg-white space-y-1">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
+                      <Mail className="h-3 w-3 text-[#3882F6]" /> Email Address
+                    </div>
+                    <div className="text-xs font-semibold text-[#1E293B] break-all">
+                      {viewingStudent.email || "—"}
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl border border-[#E2E8F0] bg-white space-y-1">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
+                      <Phone className="h-3 w-3 text-[#3882F6]" /> Phone Number
+                    </div>
+                    <div className="text-xs font-semibold text-[#1E293B]">
+                      {viewingStudent.phone || "—"}
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl border border-[#E2E8F0] bg-white space-y-1">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
+                      <User className="h-3 w-3 text-[#3882F6]" /> Gender
+                    </div>
+                    <div className="text-xs font-semibold text-[#1E293B] capitalize">
+                      {viewingStudent.gender || "—"}
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl border border-[#E2E8F0] bg-white space-y-1">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
+                      <Calendar className="h-3 w-3 text-[#3882F6]" /> Admission Date & Cohort
+                    </div>
+                    <div className="text-xs font-semibold text-[#1E293B]">
+                      {viewingStudent.admission_date || "—"} · Cohort {viewingStudent.cohort_year}
+                    </div>
+                  </div>
+                </div>
+
+                {/* School-Type Academic & Placement Details */}
+                <div className="p-4 rounded-2xl border border-[#E2E8F0] bg-white space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#1E293B]">
+                    <BookOpen className="h-4 w-4 text-[#3882F6]" />
+                    <span>Academic & Placement Details</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div>
+                      <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">
+                        {schoolType === "vocational"
+                          ? "Trade / Programme"
+                          : schoolType === "high_school"
+                          ? "Class / Form"
+                          : "Programme"}
+                      </div>
+                      <div className="font-semibold text-[#1E293B] mt-0.5">{placementLabel}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">
+                        {schoolType === "vocational"
+                          ? "Training Stage"
+                          : schoolType === "high_school"
+                          ? "Boarding Status"
+                          : "Level & Entry Mode"}
+                      </div>
+                      <div className="font-semibold text-[#1E293B] mt-0.5">
+                        {schoolType === "vocational"
+                          ? meta.training_stage || "NVTI Foundation"
+                          : schoolType === "high_school"
+                          ? meta.boarding_status || "Day"
+                          : `${meta.level_label === "postgrad" ? "Postgraduate" : `Level ${viewingStudent.current_level}`} (${meta.entry_mode || "Regular"})`}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">
+                        {schoolType === "vocational"
+                          ? "Sponsorship"
+                          : schoolType === "high_school"
+                          ? "House / Dormitory"
+                          : "Residential & GPA"}
+                      </div>
+                      <div className="font-semibold text-[#1E293B] mt-0.5">
+                        {schoolType === "vocational"
+                          ? meta.sponsorship_type || "Self-Sponsored"
+                          : schoolType === "high_school"
+                          ? meta.house_dormitory || "Unassigned"
+                          : `${meta.residential_status || "On-Campus"}${meta.hostel_name ? ` (${meta.hostel_name})` : ""} · CGPA ${viewingStudent.cgpa.toFixed(2)}`}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Guardian / Emergency Contact / Next of Kin */}
+                <div className="p-4 rounded-2xl border border-[#E2E8F0] bg-white space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#1E293B]">
+                    <Building2 className="h-4 w-4 text-[#3882F6]" />
+                    <span>
+                      {schoolType === "vocational"
+                        ? "Next of Kin Details"
+                        : schoolType === "high_school"
+                        ? "Parent / Guardian Details"
+                        : "Emergency Contact Details"}
+                    </span>
+                  </div>
+                  {schoolType === "vocational" ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      <div>
+                        <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">Next of Kin Name</div>
+                        <div className="font-semibold text-[#1E293B] mt-0.5">{meta.next_of_kin_name || "—"}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">Next of Kin Phone</div>
+                        <div className="font-semibold text-[#1E293B] mt-0.5">{meta.next_of_kin_phone || "—"}</div>
+                      </div>
+                    </div>
+                  ) : schoolType === "high_school" ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                      <div>
+                        <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">Guardian Name</div>
+                        <div className="font-semibold text-[#1E293B] mt-0.5">{meta.guardian_name || "Not linked"}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">Relationship & Phone</div>
+                        <div className="font-semibold text-[#1E293B] mt-0.5">
+                          {[meta.guardian_relationship, meta.guardian_phone].filter(Boolean).join(" · ") || "—"}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">Guardian Email</div>
+                        <div className="font-semibold text-[#1E293B] mt-0.5 break-all">{meta.guardian_email || "—"}</div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      <div>
+                        <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">Contact Name</div>
+                        <div className="font-semibold text-[#1E293B] mt-0.5">{meta.emergency_contact_name || "—"}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] uppercase text-[#94A3B8] font-semibold">Contact Phone</div>
+                        <div className="font-semibold text-[#1E293B] mt-0.5">{meta.emergency_contact_phone || "—"}</div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="px-6 py-3.5 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setViewingStudent(null)}
+                  className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-xs font-semibold text-[#64748B] cursor-pointer"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = viewingStudent;
+                    setViewingStudent(null);
+                    openEditModal(target);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                  <span>Edit {portalConfig.learnerSingular}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

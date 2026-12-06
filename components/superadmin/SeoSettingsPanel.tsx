@@ -202,7 +202,7 @@ export function SeoSettingsPanel() {
     seo.metaDescription?.trim() || DEFAULT_LANDING_PAGE_CONTENT.seo.metaDescription;
   const effectiveOgTitle = seo.ogTitle?.trim() || effectiveTitle;
   const effectiveOgDesc = seo.ogDescription?.trim() || effectiveDescription;
-  const effectiveOgPreviewImg = seo.ogImageUrl?.trim() || "/opengraph-image";
+  const effectiveOgPreviewImg = seo.ogImageUrl?.trim() || "/assets/aistudio/image_f996b34f.png";
   const hostname = originDisplay.replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
 
   if (loading) {
@@ -460,8 +460,8 @@ export function SeoSettingsPanel() {
                 <span>Social Share &amp; Open Graph Card</span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Leave OG Image URL empty to automatically use the dynamic 1200×630{" "}
-                <code className="font-mono">/opengraph-image</code> card.
+                Leave OG Image URL empty to automatically use the default{" "}
+                <code className="font-mono">/assets/aistudio/image_f996b34f.png</code> card.
               </p>
             </div>
 
@@ -474,7 +474,7 @@ export function SeoSettingsPanel() {
                   onChange={(e) =>
                     setSeo((prev) => ({ ...prev, ogImageUrl: e.target.value }))
                   }
-                  placeholder="https://... (leave empty for /opengraph-image)"
+                  placeholder="https://... (leave empty for default OG image)"
                   className={INPUT_CLASS}
                 />
                 <label className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">

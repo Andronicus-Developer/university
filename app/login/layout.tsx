@@ -6,7 +6,7 @@ const baseUrl = getAppBaseUrl();
 const loginTitle = "Sign In — Erudian360 Portal";
 const loginDescription =
   "Sign in to your Erudian360 K-12, university, or vocational institution portal for administrators, faculty, students, parents, and bursars.";
-const ogImageUrl = `${baseUrl}/opengraph-image`;
+const ogImageUrl = `${baseUrl}/assets/aistudio/image_f996b34f.png`;
 
 export const metadata: Metadata = {
   title: "Sign In",
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
       {
         url: ogImageUrl,
         ...(ogImageUrl.startsWith("https://") ? { secureUrl: ogImageUrl } : {}),
-        width: 1200,
-        height: 630,
+        width: 1903,
+        height: 917,
         type: "image/png",
         alt: "Erudian360 Institutional Portal Sign In",
       },

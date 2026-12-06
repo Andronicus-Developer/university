@@ -79,8 +79,17 @@ export async function GET(req: NextRequest) {
       tenant.schoolId
         ? (directAdmin as any)
             .from("profiles")
-            .select("id, full_name, email, phone, account_status, metadata")
+            .select("id, full_name, email, phone, avatar_url, account_status, metadata")
             .eq("school_id", tenant.schoolId)
+            .then(async (r: any) => {
+              if (r?.error) {
+                return (directAdmin as any)
+                  .from("profiles")
+                  .select("id, full_name, email, phone, account_status, metadata")
+                  .eq("school_id", tenant.schoolId);
+              }
+              return r;
+            })
         : Promise.resolve({ data: [], error: null }),
       scopeQueryBySchool(
         (supabase as any)
@@ -104,7 +113,7 @@ export async function GET(req: NextRequest) {
           metadata,
           created_at,
           updated_at,
-          profile:profile_id(id, full_name, email, phone, account_status),
+          profile:profile_id(id, full_name, email, phone, avatar_url, account_status),
           programme:programme_id(id, name, code, degree_level),
           entry_term:entry_term_id(id, name, code)
         `
@@ -194,6 +203,7 @@ export async function GET(req: NextRequest) {
         full_name: fullName,
         email: s.email || liveProf?.email || "",
         phone: s.phone || liveProf?.phone || "",
+        avatar_url: s.avatar_url || liveProf?.avatar_url || null,
         gender: s.gender || meta?.gender || "other",
         account_status: liveProf?.account_status || "active",
         programme_id: s.programme_id || null,
@@ -238,6 +248,7 @@ export async function GET(req: NextRequest) {
         full_name: profile?.full_name || "",
         email: profile?.email || "",
         phone: profile?.phone || "",
+        avatar_url: liveProf?.avatar_url || profile?.avatar_url || null,
         gender: meta?.gender || "other",
         account_status: profile?.account_status || "active",
         programme_id: s.programme_id,

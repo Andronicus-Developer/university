@@ -416,19 +416,26 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
       {/* Learner Profile Card Footer */}
       <div className="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50">
         <div className="flex items-center gap-3 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-xs">
-          <UserAvatar src={avatarUrl} name={studentName} size="md" />
-          <div className="flex flex-col min-w-0 flex-1">
-            <div className="flex items-center gap-1">
-              <span className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
-                {studentName}
+          <Link
+            href="/student/profile"
+            onClick={() => setMobileOpen(false)}
+            title="View My Profile & Photo"
+            className="flex items-center gap-3 min-w-0 flex-1 hover:opacity-90 transition-opacity"
+          >
+            <UserAvatar src={avatarUrl} name={studentName} size="md" />
+            <div className="flex flex-col min-w-0 flex-1">
+              <div className="flex items-center gap-1">
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                  {studentName}
+                </span>
+                <ShieldCheck className="h-3 w-3 text-[#3882F6] dark:text-[#60A5FA] shrink-0" />
+              </div>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate">
+                {[studentNumber, academicUnitLabel].filter(Boolean).join(" · ") ||
+                  portalConfig.learnerSingular}
               </span>
-              <ShieldCheck className="h-3 w-3 text-[#3882F6] dark:text-[#60A5FA] shrink-0" />
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate">
-              {[studentNumber, academicUnitLabel].filter(Boolean).join(" · ") ||
-                portalConfig.learnerSingular}
-            </span>
-          </div>
+          </Link>
           <button
             onClick={handleSignOut}
             title="Sign Out"

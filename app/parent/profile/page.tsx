@@ -11,6 +11,7 @@ import {
 } from "@/components/portals/ClassicPortalPrimitives";
 import { getPortalTerminology } from "@/lib/portals/school-type-labels";
 import { AvatarUpload } from "@/components/profile/AvatarUpload";
+import { UserAvatar, useCurrentUserAvatar } from "@/components/profile/UserAvatar";
 
 interface ProfileData {
   school: { id: string; name: string; school_type: string };
@@ -22,6 +23,7 @@ interface ProfileData {
     relationship: string;
     occupation: string;
     address: string;
+    avatar_url?: string | null;
   };
   wards: Array<{
     id: string;
@@ -46,6 +48,7 @@ export default function ParentProfilePage() {
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
   const [banner, setBanner] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const liveAvatarUrl = useCurrentUserAvatar(data?.parent?.avatar_url);
 
   useEffect(() => {
     if (data?.parent) {
@@ -116,7 +119,36 @@ export default function ParentProfilePage() {
         </div>
       )}
 
-      <AvatarUpload name={data.parent.full_name} />
+      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <UserAvatar
+            src={liveAvatarUrl || data.parent.avatar_url}
+            name={data.parent.full_name}
+            size="lg"
+            shape="rounded"
+          />
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                {data.parent.full_name}
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 text-[10px] font-bold">
+                {data.parent.relationship || "Parent / Guardian"}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {[data.parent.email, data.parent.phone, data.parent.occupation]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <AvatarUpload
+        name={data.parent.full_name}
+        initialUrl={data.parent.avatar_url}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs p-5 space-y-4">
