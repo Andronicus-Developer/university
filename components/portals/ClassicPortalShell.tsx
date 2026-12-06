@@ -157,7 +157,7 @@ export function ClassicPortalShell({
               className="h-9 w-9 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"
             />
           ) : (
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center text-xs font-extrabold shadow-md shadow-blue-500/20 shrink-0">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#2563EB] via-[#3882F6] to-[#60A5FA] text-white flex items-center justify-center text-xs font-extrabold shadow-md shadow-[#3882F6]/25 shrink-0">
               {monogram}
             </div>
           )}
@@ -168,7 +168,7 @@ export function ClassicPortalShell({
             >
               {schoolName || "Loading..."}
             </span>
-            <span className="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold w-fit bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/80">
+            <span className="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold w-fit bg-[#EFF6FF] text-[#3882F6] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40">
               <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
               <span className="truncate">{portalBadge}</span>
             </span>
@@ -203,8 +203,8 @@ export function ClassicPortalShell({
               href={item.href}
               className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-all ${
                 active
-                  ? "bg-blue-600 text-white shadow-sm shadow-blue-500/25 font-semibold"
-                  : "text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100/80 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white"
+                  ? "bg-[#3882F6] text-white shadow-sm shadow-[#3882F6]/25 font-semibold"
+                  : "text-slate-600 dark:text-slate-300 font-medium hover:bg-[#EFF6FF] dark:hover:bg-slate-800/80 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
               }`}
             >
               <Icon

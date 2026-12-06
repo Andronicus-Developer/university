@@ -76,7 +76,7 @@ export default function StudentAnnouncementsPage() {
               className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-bold text-[10px] uppercase">
+                <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] font-bold text-[10px] uppercase">
                   {ann.event_type || "Notice"}
                 </span>
                 <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">

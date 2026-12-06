@@ -68,7 +68,7 @@ function ParentWardSwitcher({ compact = false }: { compact?: boolean }) {
           aria-label="Switch active ward"
           value={activeWardId}
           onChange={(e) => setActiveWardId(e.target.value)}
-          className="px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          className="px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#3882F6]/20 focus:border-[#3882F6]"
         >
           {wards.map((w) => (
             <option key={w.id} value={w.id}>
@@ -89,7 +89,7 @@ function ParentWardSwitcher({ compact = false }: { compact?: boolean }) {
         aria-label="Select linked child or ward"
         value={activeWardId}
         onChange={(e) => setActiveWardId(e.target.value)}
-        className="w-full px-2.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+        className="w-full px-2.5 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#3882F6]/20 focus:border-[#3882F6]"
       >
         {wards.map((w) => (
           <option key={w.id} value={w.id}>

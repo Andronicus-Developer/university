@@ -321,7 +321,7 @@ export function LandingPageEditor() {
   if (loading) {
     return (
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-12 flex flex-col items-center justify-center gap-3">
-        <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#3882F6]" />
         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
           Loading landing page CMS configuration...
         </p>
@@ -332,7 +332,7 @@ export function LandingPageEditor() {
   return (
     <div className="space-y-5">
       {/* Top Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-[#5B21B6] via-[#6D28D9] to-[#4338CA] text-white shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-[#1E40AF] via-[#3882F6] to-[#60A5FA] text-white shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div className="space-y-1 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-bold uppercase tracking-wider">
             <Globe className="h-3 w-3" />
@@ -341,7 +341,7 @@ export function LandingPageEditor() {
           <h2 className="text-lg font-bold tracking-tight">
             Dynamic Landing Page Content Editor
           </h2>
-          <p className="text-xs text-purple-100 leading-relaxed">
+          <p className="text-xs text-blue-50 leading-relaxed">
             Edit headlines, calls-to-action, features, school types, pricing
             tiers, testimonials, FAQs, images, and footer links. Changes publish
             directly to{" "}
@@ -356,10 +356,10 @@ export function LandingPageEditor() {
           href={`/${currentMeta.anchor === "#home" ? "" : currentMeta.anchor}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-purple-50 text-xs font-bold shadow-md transition-all"
+          className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-[#EFF6FF] text-xs font-bold shadow-md transition-all"
         >
           <span>Preview Live Landing Page</span>
-          <ExternalLink className="h-3.5 w-3.5 text-[#7C3AED]" />
+          <ExternalLink className="h-3.5 w-3.5 text-[#3882F6]" />
         </a>
       </div>
 
@@ -430,7 +430,7 @@ export function LandingPageEditor() {
                   }}
                   className={`shrink-0 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-left ${
                     active
-                      ? "bg-blue-600 text-white shadow-xs"
+                      ? "bg-[#3882F6] text-white shadow-xs"
                       : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
@@ -532,7 +532,7 @@ export function LandingPageEditor() {
                 type="button"
                 onClick={handleSaveActiveSection}
                 disabled={saving || resetting}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold shadow-xs cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-bold shadow-xs cursor-pointer transition-colors"
               >
                 {saving ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -632,7 +632,7 @@ export function LandingPageEditor() {
                           ],
                         }))
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold cursor-pointer"
                     >
                       <Plus className="h-3 w-3" />
                       <span>Add Link</span>
@@ -866,7 +866,7 @@ export function LandingPageEditor() {
                           ],
                         }))
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold cursor-pointer"
                     >
                       <Plus className="h-3 w-3" />
                       <span>Add Badge</span>
@@ -1050,7 +1050,7 @@ export function LandingPageEditor() {
                           ],
                         }))
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-xs font-bold cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Feature Card</span>
@@ -1642,7 +1642,7 @@ export function LandingPageEditor() {
                           ],
                         }))
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold cursor-pointer"
                     >
                       <Plus className="h-3 w-3" />
                       <span>Add Stat</span>
@@ -1833,7 +1833,7 @@ export function LandingPageEditor() {
                           ],
                         }))
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-xs font-bold cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Tier</span>
@@ -2121,7 +2121,7 @@ export function LandingPageEditor() {
                           ],
                         }))
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-xs font-bold cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Review</span>
@@ -2318,7 +2318,7 @@ export function LandingPageEditor() {
                           ],
                         }))
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-xs font-bold cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add FAQ</span>
@@ -2592,7 +2592,7 @@ export function LandingPageEditor() {
                             ],
                           }))
                         }
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold cursor-pointer"
                       >
                         <Plus className="h-3 w-3" />
                         <span>Add Link</span>

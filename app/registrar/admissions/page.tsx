@@ -205,7 +205,7 @@ export default function RegistrarAdmissionsPage() {
             <button
               type="button"
               onClick={() => openEnrollModal()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 text-xs font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20 text-xs font-medium cursor-pointer"
             >
               <UserCheck className="h-3.5 w-3.5" />
               <span>Direct Enroll {terms.learnerSingular}</span>
@@ -241,7 +241,7 @@ export default function RegistrarAdmissionsPage() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize cursor-pointer ${
                 statusFilter === st
-                  ? "bg-blue-600 text-white shadow-xs shadow-blue-500/20"
+                  ? "bg-[#3882F6] text-white shadow-xs shadow-[#3882F6]/20"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
               }`}
             >
@@ -408,7 +408,7 @@ export default function RegistrarAdmissionsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20 font-medium cursor-pointer"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Save Application</span>
@@ -467,7 +467,7 @@ export default function RegistrarAdmissionsPage() {
                   {!studentNumber.trim() && data.nextStudentIdPreview && (
                     <p className="text-[10px] text-slate-500 mt-1">
                       Next auto ID:{" "}
-                      <span className="font-mono font-semibold text-blue-600 dark:text-blue-400">
+                      <span className="font-mono font-semibold text-[#3882F6] dark:text-[#60A5FA]">
                         {data.nextStudentIdPreview}
                       </span>
                     </p>
@@ -562,6 +562,7 @@ export default function RegistrarAdmissionsPage() {
                       type="checkbox"
                       checked={createLoginAccount}
                       onChange={(e) => setCreateLoginAccount(e.target.checked)}
+                      className="accent-[#3882F6]"
                     />
                     <span>Provision Student Portal login account</span>
                   </label>
@@ -588,7 +589,7 @@ export default function RegistrarAdmissionsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20 font-medium cursor-pointer"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Confirm Enrollment</span>

@@ -125,20 +125,20 @@ export default function PortalUnavailablePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-[#F3EFFE] to-[#EFF6FF] flex items-center justify-center p-4 sm:p-6 font-sans">
-      <div className="max-w-lg w-full bg-white rounded-3xl border border-purple-100 shadow-[0_20px_60px_rgba(15,23,42,0.08)] p-7 sm:p-9 text-center space-y-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FF] to-[#DBEAFE] dark:from-[#030712] dark:via-[#0B0F19] dark:to-[#0F172A] flex items-center justify-center p-4 sm:p-6 font-sans">
+      <div className="max-w-lg w-full bg-white dark:bg-slate-900 rounded-3xl border border-[#3882F6]/20 dark:border-slate-800 shadow-[0_20px_60px_rgba(15,23,42,0.08)] p-7 sm:p-9 text-center space-y-6">
         <div className="flex justify-center">
           <Link href="/" aria-label="Erudian360 Home">
             <ErudianLogo size="md" />
           </Link>
         </div>
 
-        <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-amber-50 to-purple-50 border border-purple-200/70 text-[#7C3AED] flex items-center justify-center mx-auto shadow-xs">
+        <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-[#EFF6FF] to-[#DBEAFE] dark:from-[#3882F6]/20 dark:to-[#60A5FA]/10 border border-[#3882F6]/30 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center mx-auto shadow-xs">
           <Clock className="h-8 w-8" />
         </div>
 
         <div className="space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-100 text-[#7C3AED] text-[11px] font-bold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/30 text-[#3882F6] dark:text-[#60A5FA] text-[11px] font-bold">
             <Sparkles className="h-3 w-3" />
             <span>Portal Coming Soon / Currently Unavailable</span>
           </span>
@@ -153,7 +153,7 @@ export default function PortalUnavailablePage() {
             <button
               type="button"
               onClick={() => window.location.assign(availableDashboard)}
-              className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Return to Available Portal</span>
@@ -182,7 +182,7 @@ export default function PortalUnavailablePage() {
           ) : (
             <Link
               href="/login"
-              className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2"
             >
               <span>Go to Sign In</span>
             </Link>
@@ -190,7 +190,7 @@ export default function PortalUnavailablePage() {
 
           <Link
             href="/"
-            className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Home</span>

@@ -527,7 +527,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       {/* Brand Header */}
       <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
         <Link href="/admin/dashboard" className="flex items-center gap-3 min-w-0">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-blue-500/20 shrink-0 overflow-hidden">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#2563EB] via-[#3882F6] to-[#60A5FA] flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-[#3882F6]/25 shrink-0 overflow-hidden">
             {schoolLogo ? (
               <img
                 src={schoolLogo}
@@ -559,7 +559,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               className={`mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold w-fit ${
                 normalizedDisplayType
                   ? portalConfig.badgeClasses
-                  : "bg-blue-50 text-blue-600 border-blue-200"
+                  : "bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 text-[#3882F6] dark:text-[#93C5FD] border-[#BFDBFE] dark:border-[#3882F6]/40"
               }`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
@@ -599,8 +599,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                     isActive
-                      ? "bg-blue-600 text-white shadow-sm shadow-blue-500/25 font-semibold"
-                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+                      ? "bg-[#3882F6] text-white shadow-sm shadow-[#3882F6]/25 font-semibold"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 truncate">
@@ -613,7 +613,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                       className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${
                         isActive
                           ? "bg-white/25 text-white"
-                          : "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                          : "bg-[#EFF6FF] dark:bg-[#1E3A8A]/50 text-[#3882F6] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-[#3882F6]/40"
                       }`}
                     >
                       {item.badge}
@@ -713,7 +713,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           {/* Center: Live Date & Time pill */}
           <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl text-[12px] text-slate-600 dark:text-slate-300 font-medium">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <Clock className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <Clock className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>
               Date & time: <span className="font-semibold text-slate-800 dark:text-slate-100">{currentTime || "Loading..."}</span>
             </span>
@@ -753,7 +753,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               {/* Chat Messages */}
               <Link
                 href="/admin/settings#messages"
-                className="h-8 w-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors"
+                className="h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
                 title="Messages"
               >
                 <MessageSquare className="h-4 w-4" />
@@ -774,7 +774,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                     }
                   }
                 }}
-                className="hidden md:flex h-8 w-8 rounded-lg hover:bg-slate-100 items-center justify-center text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                className="hidden md:flex h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 title="Toggle Fullscreen"
               >
                 <Maximize2 className="h-4 w-4" />
@@ -800,35 +800,35 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                     <Link
                       href="/admin/users"
                       onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-blue-600"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                     >
-                      <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                       <span>Roles & Access Control</span>
                     </Link>
 
                     <Link
                       href="/admin/settings"
                       onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                     >
-                      <Sliders className="h-3.5 w-3.5 text-emerald-600" />
+                      <Sliders className="h-3.5 w-3.5 text-[#60A5FA]" />
                       <span>System Settings</span>
                     </Link>
 
                     <Link
                       href="/admin/audit"
                       onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-purple-600"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                     >
-                      <FileText className="h-3.5 w-3.5 text-purple-600" />
+                      <FileText className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                       <span>Audit Trail</span>
                     </Link>
 
-                    <div className="border-t border-slate-100 my-1" />
+                    <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
 
                     <button
                       onClick={handleSignOut}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-600 hover:bg-red-50 cursor-pointer text-left font-medium"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer text-left font-medium"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       <span>Log Out</span>

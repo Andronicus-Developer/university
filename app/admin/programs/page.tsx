@@ -368,7 +368,7 @@ export default function ProgramsPage() {
   if (isRedirecting) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-slate-500 gap-3">
-        <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#3882F6]" />
         <p className="text-xs font-semibold">
           Redirecting to your school&apos;s Classes workspace...
         </p>
@@ -408,7 +408,7 @@ export default function ProgramsPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-            <Link href="/admin/dashboard" className="text-blue-600 hover:text-blue-700 hover:underline">
+            <Link href="/admin/dashboard" className="text-[#3882F6] hover:text-[#2563EB] hover:underline">
               Dashboard
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
@@ -417,7 +417,7 @@ export default function ProgramsPage() {
             <span className="text-slate-800 font-semibold">{term.plural}</span>
           </div>
           <h1 className="text-xl font-bold text-slate-900 mt-1 flex items-center gap-2">
-            <Award className="h-6 w-6 text-blue-600" />
+            <Award className="h-6 w-6 text-[#3882F6]" />
             <span>{term.pageTitle}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">{term.pageSubtitle}</p>
@@ -429,12 +429,12 @@ export default function ProgramsPage() {
             title={`Refresh ${term.plural.toLowerCase()}`}
             className="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-[#3882F6]" : ""}`} />
           </button>
 
           <button
             onClick={handleOpenAddModal}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>{term.addButtonLabel}</span>
@@ -446,7 +446,7 @@ export default function ProgramsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shadow-2xs">
+            <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] border border-[#3882F6]/20 flex items-center justify-center text-[#3882F6] shadow-2xs">
               <Award className="h-5 w-5" />
             </div>
             <div>
@@ -478,11 +478,11 @@ export default function ProgramsPage() {
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shadow-2xs">
+            <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] border border-[#3882F6]/20 flex items-center justify-center text-[#2563EB] shadow-2xs">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-2xl font-extrabold text-indigo-600 leading-tight">
+              <div className="text-2xl font-extrabold text-[#2563EB] leading-tight">
                 {isHighSchool ? distinctTracksCount : stats.undergraduateCount}
               </div>
               <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
@@ -494,11 +494,11 @@ export default function ProgramsPage() {
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 shadow-2xs">
+            <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] border border-[#60A5FA]/30 flex items-center justify-center text-[#3882F6] shadow-2xs">
               <Layers className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-2xl font-extrabold text-purple-600 leading-tight">
+              <div className="text-2xl font-extrabold text-[#3882F6] leading-tight">
                 {isHighSchool
                   ? Math.max(0, stats.totalPrograms - stats.activePrograms)
                   : stats.postgraduateCount + stats.diplomaCount}
@@ -520,7 +520,7 @@ export default function ProgramsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={term.searchPlaceholder}
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
           />
           {searchQuery && (
             <button
@@ -566,7 +566,7 @@ export default function ProgramsPage() {
           <select
             value={deptFilter}
             onChange={(e) => setDeptFilter(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
           >
             <option value="all">All Departments</option>
             {departments.map((d) => (
@@ -598,14 +598,14 @@ export default function ProgramsPage() {
               {loading ? (
                 <tr>
                   <td colSpan={colSpan} className="py-12 text-center text-slate-400">
-                    <Loader2 className="h-6 w-6 animate-spin mx-auto text-blue-600 mb-2" />
+                    <Loader2 className="h-6 w-6 animate-spin mx-auto text-[#3882F6] mb-2" />
                     <span>Loading {term.plural.toLowerCase()}...</span>
                   </td>
                 </tr>
               ) : filteredPrograms.length > 0 ? (
                 filteredPrograms.map((prog) => (
                   <tr key={prog.id} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-blue-600">
+                    <td className="py-3.5 px-4 font-mono font-bold text-[#3882F6]">
                       {prog.code}
                     </td>
                     <td className="py-3.5 px-4 font-bold text-slate-900">
@@ -628,11 +628,11 @@ export default function ProgramsPage() {
                           ["undergraduate", "bachelor", "general", "science"].includes(
                             prog.degree_level.toLowerCase()
                           )
-                            ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
+                            ? "bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/25"
                             : ["postgraduate", "master", "doctorate", "honors"].includes(
                                 prog.degree_level.toLowerCase()
                               )
-                            ? "bg-purple-50 text-purple-700 border border-purple-200"
+                            ? "bg-[#EFF6FF] text-[#2563EB] border border-[#60A5FA]/40"
                             : "bg-emerald-50 text-emerald-700 border border-emerald-200"
                         }`}
                       >
@@ -672,7 +672,7 @@ export default function ProgramsPage() {
                         <button
                           onClick={() => handleOpenEditModal(prog)}
                           title={`Edit ${term.singular}`}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-[#3882F6] hover:bg-[#EFF6FF] transition-colors cursor-pointer"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </button>
@@ -713,7 +713,7 @@ export default function ProgramsPage() {
           <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="h-14 px-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                <Award className="h-5 w-5 text-blue-600" />
+                <Award className="h-5 w-5 text-[#3882F6]" />
                 <span>{term.addModalTitle}</span>
               </div>
               <button
@@ -737,7 +737,7 @@ export default function ProgramsPage() {
                       value={formData.code}
                       onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                       placeholder={term.codePlaceholder}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-mono focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-mono focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -751,7 +751,7 @@ export default function ProgramsPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder={term.namePlaceholder}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
                 </div>
@@ -764,7 +764,7 @@ export default function ProgramsPage() {
                     <select
                       value={formData.departmentId}
                       onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                     >
                       <option value="">Unassigned / General</option>
                       {departments.map((d) => (
@@ -784,7 +784,7 @@ export default function ProgramsPage() {
                     <select
                       value={formData.degreeLevel}
                       onChange={(e) => setFormData({ ...formData, degreeLevel: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                     >
                       {modalLevelOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -804,7 +804,7 @@ export default function ProgramsPage() {
                       max={8}
                       value={formData.durationYears}
                       onChange={(e) => setFormData({ ...formData, durationYears: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -818,7 +818,7 @@ export default function ProgramsPage() {
                       max={300}
                       value={formData.totalCredits}
                       onChange={(e) => setFormData({ ...formData, totalCredits: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
                 </div>
@@ -829,7 +829,7 @@ export default function ProgramsPage() {
                       type="checkbox"
                       checked={formData.isActive}
                       onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 rounded border-slate-300 accent-[#3882F6] text-[#3882F6] focus:ring-[#3882F6]"
                     />
                     <span className="text-xs font-semibold text-slate-700">
                       {term.activeCheckboxLabel}
@@ -849,7 +849,7 @@ export default function ProgramsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
+                  className="px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
                 >
                   {saving ? (
                     <>
@@ -872,7 +872,7 @@ export default function ProgramsPage() {
           <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="h-14 px-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                <Edit2 className="h-5 w-5 text-blue-600" />
+                <Edit2 className="h-5 w-5 text-[#3882F6]" />
                 <span>
                   {term.editModalPrefix} ({selectedProgram.code})
                 </span>
@@ -898,7 +898,7 @@ export default function ProgramsPage() {
                       value={formData.code}
                       onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                       placeholder={term.codePlaceholder}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-mono focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-mono focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -912,7 +912,7 @@ export default function ProgramsPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder={term.namePlaceholder}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
                 </div>
@@ -925,7 +925,7 @@ export default function ProgramsPage() {
                     <select
                       value={formData.departmentId}
                       onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                     >
                       <option value="">Unassigned / General</option>
                       {departments.map((d) => (
@@ -945,7 +945,7 @@ export default function ProgramsPage() {
                     <select
                       value={formData.degreeLevel}
                       onChange={(e) => setFormData({ ...formData, degreeLevel: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                     >
                       {modalLevelOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -965,7 +965,7 @@ export default function ProgramsPage() {
                       max={8}
                       value={formData.durationYears}
                       onChange={(e) => setFormData({ ...formData, durationYears: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -979,7 +979,7 @@ export default function ProgramsPage() {
                       max={300}
                       value={formData.totalCredits}
                       onChange={(e) => setFormData({ ...formData, totalCredits: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
                 </div>
@@ -990,7 +990,7 @@ export default function ProgramsPage() {
                       type="checkbox"
                       checked={formData.isActive}
                       onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 rounded border-slate-300 accent-[#3882F6] text-[#3882F6] focus:ring-[#3882F6]"
                     />
                     <span className="text-xs font-semibold text-slate-700">
                       {term.activeCheckboxLabel}
@@ -1010,7 +1010,7 @@ export default function ProgramsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
+                  className="px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
                 >
                   {saving ? (
                     <>

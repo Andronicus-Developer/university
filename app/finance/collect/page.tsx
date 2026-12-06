@@ -179,7 +179,7 @@ export default function FinanceCollectPage() {
                 onClick={() => pickStudent(s)}
                 className={`w-full text-left py-2.5 px-2.5 rounded-lg flex items-center justify-between gap-2 cursor-pointer transition-colors ${
                   selectedStudentId === s.id
-                    ? "bg-blue-600 text-white shadow-xs shadow-blue-500/20"
+                    ? "bg-[#3882F6] text-white shadow-xs shadow-[#3882F6]/20"
                     : "hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >
@@ -305,7 +305,7 @@ export default function FinanceCollectPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 font-medium cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20 font-medium cursor-pointer disabled:opacity-50"
               >
                 {saving ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -448,7 +448,7 @@ export default function FinanceCollectPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 text-xs font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20 text-xs font-medium cursor-pointer"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>Print Receipt</span>

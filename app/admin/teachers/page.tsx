@@ -143,7 +143,7 @@ function statusBadgeStyle(status: string) {
     case "on_leave":
       return "bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]";
     case "retired":
-      return "bg-[#EFF6FF] text-[#1E40AF] border-[#BFDBFE]";
+      return "bg-[#EFF6FF] text-[#2563EB] border-[#60A5FA]/40";
     default:
       return "bg-red-50 text-red-700 border-red-200";
   }
@@ -574,7 +574,7 @@ export default function TeachersManagementPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#64748B] font-medium">
-            <Link href="/admin/dashboard" className="text-[#3B82F6] hover:underline">
+            <Link href="/admin/dashboard" className="text-[#3882F6] hover:underline">
               Dashboard
             </Link>
             <span>/</span>
@@ -607,7 +607,7 @@ export default function TeachersManagementPage() {
 
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{formSpec.addTitle}</span>
@@ -625,7 +625,7 @@ export default function TeachersManagementPage() {
             <p className="text-2xl font-bold text-[#1E293B] mt-1">{stats.total}</p>
             <p className="text-[11px] text-[#64748B] mt-0.5">Instructional staff</p>
           </div>
-          <div className="h-11 w-11 rounded-xl bg-blue-50 text-[#3B82F6] flex items-center justify-center">
+          <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
             <Users className="h-5 w-5" />
           </div>
         </div>
@@ -653,7 +653,7 @@ export default function TeachersManagementPage() {
               {stats.total - stats.fullTime} part-time / contract
             </p>
           </div>
-          <div className="h-11 w-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
             <Briefcase className="h-5 w-5" />
           </div>
         </div>
@@ -713,7 +713,7 @@ export default function TeachersManagementPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search by name, ${formSpec.idLabel.toLowerCase()}, email, qualification, or assignment...`}
-            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
           />
         </div>
 
@@ -828,7 +828,7 @@ export default function TeachersManagementPage() {
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-xs text-[#64748B]">
                     <div className="inline-flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-[#3B82F6]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#3882F6]" />
                       <span>Loading live instructional staff records...</span>
                     </div>
                   </td>
@@ -849,7 +849,7 @@ export default function TeachersManagementPage() {
                     <tr key={t.id} className="hover:bg-[#F8FAFC]/80 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-9 w-9 rounded-full bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="h-9 w-9 rounded-full bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold text-xs shrink-0">
                             {initials}
                           </div>
                           <div>
@@ -956,7 +956,7 @@ export default function TeachersManagementPage() {
                               <span
                                 key={c.course_id}
                                 title={c.course_name}
-                                className="px-2 py-0.5 rounded-md bg-blue-50 text-[#2563EB] border border-blue-100 font-mono text-[10px] font-semibold"
+                                className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/20 font-mono text-[10px] font-semibold"
                               >
                                 {c.course_code}
                               </span>
@@ -985,7 +985,7 @@ export default function TeachersManagementPage() {
                         <div className="inline-flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => openEditModal(t)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#334155] hover:text-[#2563EB] border border-[#E2E8F0] text-xs font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#334155] hover:text-[#3882F6] border border-[#E2E8F0] text-xs font-semibold transition-colors cursor-pointer"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             <span>Edit</span>
@@ -1068,7 +1068,7 @@ export default function TeachersManagementPage() {
                       {manualIdOverride || modalMode === "edit" ? (
                         <span className="text-red-500">*</span>
                       ) : (
-                        <span className="text-[10px] font-semibold text-blue-600">
+                        <span className="text-[10px] font-semibold text-[#3882F6]">
                           (Auto)
                         </span>
                       )}
@@ -1094,7 +1094,7 @@ export default function TeachersManagementPage() {
                             return next;
                           });
                         }}
-                        className="text-[10px] font-semibold text-blue-600 hover:underline cursor-pointer"
+                        className="text-[10px] font-semibold text-[#3882F6] hover:underline cursor-pointer"
                       >
                         {manualIdOverride ? "Use auto-ID" : "Manual override"}
                       </button>
@@ -1470,7 +1470,7 @@ export default function TeachersManagementPage() {
                       <button
                         type="button"
                         onClick={() => setFormData({ ...formData, course_ids: [] })}
-                        className="text-[11px] font-semibold text-[#3B82F6] hover:underline cursor-pointer"
+                        className="text-[11px] font-semibold text-[#3882F6] hover:underline cursor-pointer"
                       >
                         Clear selection
                       </button>
@@ -1485,7 +1485,7 @@ export default function TeachersManagementPage() {
                             key={course.id}
                             className={`flex items-center gap-2 p-2 rounded-lg border text-xs cursor-pointer transition-colors ${
                               checked
-                                ? "bg-[#EFF6FF] border-[#93C5FD] text-[#1E3A8A]"
+                                ? "bg-[#EFF6FF] border-[#3882F6]/40 text-[#1E3A8A]"
                                 : "bg-white border-[#E2E8F0] text-[#334155] hover:bg-slate-50"
                             }`}
                           >
@@ -1493,7 +1493,7 @@ export default function TeachersManagementPage() {
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleIdInList("course_ids", course.id)}
-                              className="rounded border-slate-300 text-[#3B82F6]"
+                              className="rounded border-slate-300 accent-[#3882F6] text-[#3882F6]"
                             />
                             <span className="truncate">
                               <span className="font-mono font-bold">{course.code}</span>{" "}
@@ -1658,7 +1658,7 @@ export default function TeachersManagementPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 disabled:opacity-60 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>

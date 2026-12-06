@@ -172,7 +172,7 @@ export default function SessionsAndTermsPage() {
                 row.is_current
                   ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                   : row.is_active
-                  ? "bg-blue-50 text-blue-700 border border-blue-200"
+                  ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30"
                   : "bg-slate-100 text-slate-600"
               }`}
             >

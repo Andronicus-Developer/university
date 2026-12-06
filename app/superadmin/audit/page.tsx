@@ -53,7 +53,7 @@ export default function SecurityAuditPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -68,7 +68,7 @@ export default function SecurityAuditPage() {
           disabled={isLoading}
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer"
         >
-          <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-blue-600" : ""}`} />
+          <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-[#3882F6]" : ""}`} />
           <span>Refresh Event Stream</span>
         </button>
       </div>
@@ -94,7 +94,7 @@ export default function SecurityAuditPage() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-2 text-slate-400">
-            <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#3882F6]" />
             <span className="text-xs">Fetching audit events from Supabase...</span>
           </div>
         ) : filtered.length === 0 ? (
@@ -135,7 +135,7 @@ export default function SecurityAuditPage() {
                       {log.action?.replace(/_/g, " ") || "Security Event"}
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-semibold">
+                      <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 font-semibold">
                         {log.actor_role || "system"}
                       </span>
                     </td>

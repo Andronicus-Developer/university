@@ -188,7 +188,7 @@ export default function TeacherClassesPage() {
                       {cls.code}
                     </span>
                     {cls.isAssignedClass && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25">
                         Form Class
                       </span>
                     )}

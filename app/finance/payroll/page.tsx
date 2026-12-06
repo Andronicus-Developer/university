@@ -193,7 +193,7 @@ export default function FinancePayrollPage() {
             <button
               type="submit"
               disabled={saving || data.staffList.length === 0}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 font-medium cursor-pointer disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20 font-medium cursor-pointer disabled:opacity-50"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
               <span>Save Schedule</span>

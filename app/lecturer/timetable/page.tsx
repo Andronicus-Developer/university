@@ -40,7 +40,7 @@ export default function LecturerTimetablePage() {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       <div>
-        <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
           <CalendarDays className="h-3.5 w-3.5" />
           <span>Academic Schedule · {data?.activeTerm?.name || "Active Semester"}</span>
         </div>
@@ -58,7 +58,7 @@ export default function LecturerTimetablePage() {
           onClick={() => setTab("lectures")}
           className={`px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
             tab === "lectures"
-              ? "bg-blue-600 text-white"
+              ? "bg-[#3882F6] text-white"
               : "text-slate-600 dark:text-slate-300"
           }`}
         >
@@ -68,7 +68,7 @@ export default function LecturerTimetablePage() {
           type="button"
           onClick={() => setTab("exams")}
           className={`px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-            tab === "exams" ? "bg-blue-600 text-white" : "text-slate-600 dark:text-slate-300"
+            tab === "exams" ? "bg-[#3882F6] text-white" : "text-slate-600 dark:text-slate-300"
           }`}
         >
           Exam &amp; Invigilation ({data?.exams?.length || 0})
@@ -89,11 +89,11 @@ export default function LecturerTimetablePage() {
               className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2.5"
             >
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD]">
                   {tab === "exams" && slot.exam_date ? slot.exam_date : slot.day_of_week}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  <Clock className="h-3.5 w-3.5 text-blue-500" />
+                  <Clock className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                   {String(slot.start_time || "").slice(0, 5)} –{" "}
                   {String(slot.end_time || "").slice(0, 5)}
                 </span>

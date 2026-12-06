@@ -256,7 +256,7 @@ function HighSchoolAttendanceView() {
                                       ? "bg-amber-500 text-white border-amber-500"
                                       : opt === "absent"
                                       ? "bg-rose-600 text-white border-rose-600"
-                                      : "bg-indigo-600 text-white border-indigo-600"
+                                      : "bg-[#3882F6] text-white border-[#3882F6]"
                                     : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                                 }`}
                               >

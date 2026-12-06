@@ -79,7 +79,7 @@ export default function BackgroundJobsPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -91,7 +91,7 @@ export default function BackgroundJobsPage() {
 
         <button
           onClick={() => alert("Job runner triggered manually")}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
         >
           <Play className="h-4 w-4" />
           <span>Trigger Manual Run</span>
@@ -102,7 +102,7 @@ export default function BackgroundJobsPage() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-blue-600" />
+            <Clock className="h-5 w-5 text-[#3882F6]" />
             <div>
               <h3 className="text-sm font-bold text-slate-900">Queue Workers & Scheduled Automation</h3>
               <p className="text-[11px] text-slate-500">
@@ -142,13 +142,13 @@ export default function BackgroundJobsPage() {
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
                         j.status === "Running"
-                          ? "bg-blue-50 text-blue-700 border border-blue-200 animate-pulse"
+                          ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 animate-pulse"
                           : "bg-emerald-50 text-emerald-700 border border-emerald-200"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          j.status === "Running" ? "bg-blue-600" : "bg-emerald-500"
+                          j.status === "Running" ? "bg-[#3882F6]" : "bg-emerald-500"
                         }`}
                       />
                       {j.status}

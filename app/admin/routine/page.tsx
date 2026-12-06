@@ -157,9 +157,9 @@ export default function TimetableAndRoutinePage() {
                         {daySlots.map((slot: any) => (
                           <div
                             key={slot.id}
-                            className="rounded-lg border border-indigo-100 bg-white p-2 text-xs shadow-2xs"
+                            className="rounded-lg border border-[#3882F6]/20 bg-white p-2 text-xs shadow-2xs"
                           >
-                            <p className="font-semibold text-indigo-700">
+                            <p className="font-semibold text-[#3882F6]">
                               {helpers.formatLookup("subjects", slot.subject_id)}
                             </p>
                             <p className="text-[11px] text-slate-600">

@@ -39,7 +39,7 @@ function getSchoolTypePill(type: string) {
   if (normalized === "vocational_school" || normalized === "vocational") {
     return "bg-amber-50 text-amber-700 border-amber-200";
   }
-  return "bg-blue-50 text-blue-700 border-blue-200";
+  return "bg-[#EFF6FF] text-[#3882F6] border-[#3882F6]/25";
 }
 
 function extractFilenameFromDisposition(
@@ -173,7 +173,7 @@ export default function BackupRecoveryPage() {
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link
               href="/superadmin/dashboard"
-              className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+              className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
             >
               Super Admin
             </Link>
@@ -196,7 +196,7 @@ export default function BackupRecoveryPage() {
           type="button"
           onClick={() => loadSchools(true)}
           disabled={refreshing || loading}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
         >
           <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
           <span>Refresh Live Schools</span>
@@ -213,11 +213,11 @@ export default function BackupRecoveryPage() {
             <div className="text-2xl font-extrabold text-slate-900 mt-1">
               {loading ? "—" : schools.length}
             </div>
-            <div className="text-[11px] text-blue-600 font-semibold mt-1">
+            <div className="text-[11px] text-[#3882F6] font-semibold mt-1">
               Live from public.schools
             </div>
           </div>
-          <span className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center">
+          <span className="h-10 w-10 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/20 text-[#3882F6] dark:text-[#93C5FD] flex items-center justify-center">
             <Building2 className="h-5 w-5" />
           </span>
         </div>
@@ -251,7 +251,7 @@ export default function BackupRecoveryPage() {
               Strict school_id isolation per download
             </div>
           </div>
-          <span className="h-10 w-10 rounded-xl bg-purple-50 border border-purple-100 text-purple-600 flex items-center justify-center">
+          <span className="h-10 w-10 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/20 text-[#3882F6] dark:text-[#93C5FD] flex items-center justify-center">
             <HardDrive className="h-5 w-5" />
           </span>
         </div>
@@ -284,7 +284,7 @@ export default function BackupRecoveryPage() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <Database className="h-5 w-5 text-blue-600 shrink-0" />
+            <Database className="h-5 w-5 text-[#3882F6] shrink-0" />
             <div>
               <h2 className="text-sm font-bold text-slate-900">
                 Registered Schools &amp; Data Backups
@@ -400,7 +400,7 @@ export default function BackupRecoveryPage() {
                               setTimeout(() => setCopiedId(null), 1600);
                             }}
                             title="Copy School ID"
-                            className="text-slate-400 hover:text-blue-600 cursor-pointer"
+                            className="text-slate-400 hover:text-[#3882F6] cursor-pointer"
                           >
                             {isCopied ? (
                               <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -449,7 +449,7 @@ export default function BackupRecoveryPage() {
                           type="button"
                           onClick={() => handleDownloadBackup(school)}
                           disabled={Boolean(downloadingSchoolId)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-[11px] font-semibold shadow-2xs transition-all cursor-pointer disabled:opacity-50"
                         >
                           {isExporting ? (
                             <>

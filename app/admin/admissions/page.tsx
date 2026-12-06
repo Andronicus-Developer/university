@@ -305,7 +305,7 @@ export default function AdmissionsPage() {
     switch (status) {
       case "converted_to_student":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#2563EB] border border-[#60A5FA]/40">
             <UserCheck className="h-3 w-3" />
             Enrolled Student
           </span>
@@ -333,7 +333,7 @@ export default function AdmissionsPage() {
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/25">
             <FileText className="h-3 w-3" />
             Submitted
           </span>
@@ -368,7 +368,7 @@ export default function AdmissionsPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#64748B] font-medium">
-            <span className="text-[#3B82F6] hover:underline cursor-pointer">Dashboard</span>
+            <span className="text-[#3882F6] hover:underline cursor-pointer">Dashboard</span>
             <span>/</span>
             <span className="text-[#1E293B] font-semibold">Admissions & Registry</span>
           </div>
@@ -386,7 +386,7 @@ export default function AdmissionsPage() {
 
         <button
           onClick={openAddModal}
-          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
         >
           <UserPlus className="h-4 w-4" />
           <span>New Application</span>
@@ -401,9 +401,9 @@ export default function AdmissionsPage() {
               Total Applications
             </p>
             <h3 className="text-2xl font-bold text-[#1E293B] mt-1">{stats.totalApplications}</h3>
-            <span className="text-[11px] text-blue-600 font-medium">Candidate dossiers</span>
+            <span className="text-[11px] text-[#3882F6] font-medium">Candidate dossiers</span>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
             <FileText className="h-5 w-5" />
           </div>
         </div>
@@ -439,10 +439,10 @@ export default function AdmissionsPage() {
             <p className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
               Converted Students
             </p>
-            <h3 className="text-2xl font-bold text-purple-600 mt-1">{stats.enrolled}</h3>
+            <h3 className="text-2xl font-bold text-[#2563EB] mt-1">{stats.enrolled}</h3>
             <span className="text-[11px] text-[#64748B] font-medium">Enrolled in student roll</span>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
             <UserCheck className="h-5 w-5" />
           </div>
         </div>
@@ -457,7 +457,7 @@ export default function AdmissionsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by candidate name, application ref (ADM-...), email, or programme..."
-            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#2563EB]"
+            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6]"
           />
         </div>
 
@@ -474,7 +474,7 @@ export default function AdmissionsPage() {
             <button
               onClick={() => setStatusFilter("submitted")}
               className={`px-3 py-1.5 rounded-lg transition-all ${
-                statusFilter === "submitted" ? "bg-white text-blue-600 shadow-2xs" : "hover:text-blue-600"
+                statusFilter === "submitted" ? "bg-white text-[#3882F6] shadow-2xs" : "hover:text-[#3882F6]"
               }`}
             >
               Submitted
@@ -498,7 +498,7 @@ export default function AdmissionsPage() {
             <button
               onClick={() => setStatusFilter("converted_to_student")}
               className={`px-3 py-1.5 rounded-lg transition-all ${
-                statusFilter === "converted_to_student" ? "bg-white text-purple-600 shadow-2xs" : "hover:text-purple-600"
+                statusFilter === "converted_to_student" ? "bg-white text-[#2563EB] shadow-2xs" : "hover:text-[#2563EB]"
               }`}
             >
               Enrolled
@@ -533,7 +533,7 @@ export default function AdmissionsPage() {
               {filteredApps.length > 0 ? (
                 filteredApps.map((app) => (
                   <tr key={app.id} className="hover:bg-[#F8FAFC]/80 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#2563EB]">
+                    <td className="py-3.5 px-4 font-mono font-bold text-[#3882F6]">
                       {app.application_number}
                     </td>
 
@@ -555,7 +555,7 @@ export default function AdmissionsPage() {
 
                     <td className="py-3.5 px-4 text-[#475569]">
                       <div className="flex items-center gap-1.5 font-medium text-[#1E293B]">
-                        <GraduationCap className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                        <GraduationCap className="h-3.5 w-3.5 text-[#3882F6] shrink-0" />
                         <span>{app.programme_name}</span>
                       </div>
                       <div className="text-[11px] text-[#64748B] font-mono">
@@ -576,7 +576,7 @@ export default function AdmissionsPage() {
                         <button
                           onClick={() => openEditModal(app)}
                           title="Edit Application & Status"
-                          className="p-1.5 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-600 hover:text-[#3882F6] hover:bg-[#EFF6FF] transition-colors cursor-pointer"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </button>
@@ -611,7 +611,7 @@ export default function AdmissionsPage() {
           <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden flex flex-col">
             <div className="px-6 py-4 border-b border-[#F1F5F9] flex items-center justify-between bg-[#F8FAFC]">
               <div className="flex items-center gap-2">
-                <UserPlus className="h-5 w-5 text-[#2563EB]" />
+                <UserPlus className="h-5 w-5 text-[#3882F6]" />
                 <h3 className="text-sm font-bold text-[#1E293B]">{auxSpec.admissionsTitle}</h3>
               </div>
               <button onClick={() => setShowAddModal(false)} className="p-1 text-slate-400 hover:text-slate-600">
@@ -629,7 +629,7 @@ export default function AdmissionsPage() {
                     placeholder="e.g. Ama Osei Boateng"
                     value={formData.candidateName}
                     onChange={(e) => setFormData({ ...formData, candidateName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -639,7 +639,7 @@ export default function AdmissionsPage() {
                     required
                     value={formData.applicationNumber}
                     onChange={(e) => setFormData({ ...formData, applicationNumber: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -653,7 +653,7 @@ export default function AdmissionsPage() {
                     placeholder="ama.osei@gmail.com"
                     value={formData.candidateEmail}
                     onChange={(e) => setFormData({ ...formData, candidateEmail: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -662,7 +662,7 @@ export default function AdmissionsPage() {
                     type="text"
                     value={formData.candidatePhone}
                     onChange={(e) => setFormData({ ...formData, candidatePhone: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -675,7 +675,7 @@ export default function AdmissionsPage() {
                   <select
                     value={formData.programmeId}
                     onChange={(e) => setFormData({ ...formData, programmeId: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   >
                     <option value="">Select...</option>
                     {choiceOptions.map((p) => (
@@ -690,7 +690,7 @@ export default function AdmissionsPage() {
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   >
                     <option value="submitted">Submitted (Pending Review)</option>
                     <option value="under_review">Under Academic Review</option>
@@ -708,7 +708,7 @@ export default function AdmissionsPage() {
                   placeholder={auxSpec.admissionsNotesPlaceholder}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                 />
               </div>
 
@@ -723,7 +723,7 @@ export default function AdmissionsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Registering Candidate..." : "Submit to Database"}
                 </button>
@@ -739,7 +739,7 @@ export default function AdmissionsPage() {
           <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden flex flex-col">
             <div className="px-6 py-4 border-b border-[#F1F5F9] flex items-center justify-between bg-[#F8FAFC]">
               <div className="flex items-center gap-2">
-                <Edit2 className="h-5 w-5 text-[#2563EB]" />
+                <Edit2 className="h-5 w-5 text-[#3882F6]" />
                 <h3 className="text-sm font-bold text-[#1E293B]">
                   Update Application: {selectedApp.application_number}
                 </h3>
@@ -758,7 +758,7 @@ export default function AdmissionsPage() {
                     required
                     value={formData.candidateName}
                     onChange={(e) => setFormData({ ...formData, candidateName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -768,7 +768,7 @@ export default function AdmissionsPage() {
                     required
                     value={formData.candidateEmail}
                     onChange={(e) => setFormData({ ...formData, candidateEmail: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -780,7 +780,7 @@ export default function AdmissionsPage() {
                     type="text"
                     value={formData.candidatePhone}
                     onChange={(e) => setFormData({ ...formData, candidatePhone: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -790,7 +790,7 @@ export default function AdmissionsPage() {
                   <select
                     value={formData.programmeId}
                     onChange={(e) => setFormData({ ...formData, programmeId: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   >
                     <option value="">Select...</option>
                     {choiceOptions.map((p) => (
@@ -807,7 +807,7 @@ export default function AdmissionsPage() {
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                 >
                   <option value="submitted">Submitted (Pending Review)</option>
                   <option value="under_review">Under Academic Review</option>
@@ -823,7 +823,7 @@ export default function AdmissionsPage() {
                   rows={2}
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                 />
               </div>
 
@@ -838,7 +838,7 @@ export default function AdmissionsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Saving Changes..." : "Save Changes"}
                 </button>

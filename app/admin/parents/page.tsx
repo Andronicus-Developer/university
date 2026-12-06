@@ -156,7 +156,7 @@ export default function ParentsAndGuardiansPage() {
             <span
               className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                 row.is_primary_contact
-                  ? "border border-indigo-200 bg-indigo-50 text-indigo-700"
+                  ? "border border-[#3882F6]/25 bg-[#EFF6FF] text-[#3882F6]"
                   : "bg-slate-100 text-slate-500"
               }`}
             >
@@ -190,14 +190,14 @@ export default function ParentsAndGuardiansPage() {
       badge="High School Portal"
       tabs={tabs}
       renderExtraPanel={({ refresh }) => (
-        <div className="rounded-2xl border border-indigo-200/80 bg-indigo-50/50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl border border-[#3882F6]/25 bg-[#EFF6FF]/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
-            <Users className="h-4 w-4 text-indigo-600 mt-0.5 shrink-0" />
-            <div className="text-xs text-indigo-950">
+            <Users className="h-4 w-4 text-[#3882F6] mt-0.5 shrink-0" />
+            <div className="text-xs text-slate-900">
               <p className="font-semibold">
                 Embedded Student Guardians &amp; Sibling Sync
               </p>
-              <p className="text-indigo-800/90 mt-0.5">
+              <p className="text-slate-600 mt-0.5">
                 Automatically imports guardian details from existing student enrolments into this directory and links siblings sharing the same guardian email or phone.
               </p>
               {syncMessage && (
@@ -246,7 +246,7 @@ export default function ParentsAndGuardiansPage() {
                 setSyncing(false);
               }
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 px-3.5 py-2 text-xs font-semibold text-white shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 px-3.5 py-2 text-xs font-semibold text-white shrink-0 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
             <span>{syncing ? "Syncing..." : "Sync Parents from Students"}</span>

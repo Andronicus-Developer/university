@@ -211,7 +211,7 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
       {/* Brand Header */}
       <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900">
         <Link href="/superadmin/dashboard" className="flex items-center gap-3 min-w-0">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-blue-500/20 shrink-0">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#2563EB] via-[#3882F6] to-[#60A5FA] flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-[#3882F6]/25 shrink-0">
             <Building2 className="h-5 w-5" />
           </div>
           <div className="flex flex-col min-w-0">
@@ -221,7 +221,7 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
             >
               Erudian360
             </span>
-            <span className="text-[11px] font-semibold text-blue-600 flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA] flex items-center gap-1">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Super Admin Panel
             </span>
@@ -270,8 +270,8 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
                     isActive
-                      ? "bg-blue-600 text-white shadow-sm shadow-blue-500/25 font-semibold"
-                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+                      ? "bg-[#3882F6] text-white shadow-sm shadow-[#3882F6]/25 font-semibold"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 truncate">
@@ -288,7 +288,7 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
                       className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${
                         isActive
                           ? "bg-white/25 text-white"
-                          : "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                          : "bg-[#EFF6FF] dark:bg-[#1E3A8A]/50 text-[#3882F6] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-[#3882F6]/40"
                       }`}
                     >
                       {item.badge}
@@ -302,17 +302,17 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
 
         {/* Quick Cross-Portal Jump Links */}
         {(isEnabled("admin_portal") || isEnabled("finance_portal")) && (
-          <div className="pt-2 border-t border-slate-100 space-y-1">
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
             <div className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Tenant Workspaces
             </div>
             {isEnabled("admin_portal") && (
               <Link
                 href="/admin/dashboard"
-                className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-all"
+                className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD] transition-all"
               >
                 <div className="flex items-center gap-2.5 truncate">
-                  <ExternalLink className="h-4 w-4 text-blue-500 shrink-0" />
+                  <ExternalLink className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA] shrink-0" />
                   <span className="truncate">Campus Admin Portal</span>
                 </div>
                 <ChevronRight className="h-3 w-3 text-slate-400" />
@@ -321,10 +321,10 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
             {isEnabled("finance_portal") && (
               <Link
                 href="/finance/dashboard"
-                className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-all"
+                className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD] transition-all"
               >
                 <div className="flex items-center gap-2.5 truncate">
-                  <ExternalLink className="h-4 w-4 text-emerald-500 shrink-0" />
+                  <ExternalLink className="h-4 w-4 text-[#60A5FA] shrink-0" />
                   <span className="truncate">Bursary &amp; Finance</span>
                 </div>
                 <ChevronRight className="h-3 w-3 text-slate-400" />
@@ -346,7 +346,7 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
             <div className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate leading-snug">
               {userName}
             </div>
-            <div className="text-[10px] text-blue-600 dark:text-blue-400 font-medium truncate">
+            <div className="text-[10px] text-[#3882F6] dark:text-[#60A5FA] font-medium truncate">
               {userRole}
             </div>
           </div>
@@ -419,11 +419,11 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
           </div>
 
           {/* Center: Live Date & Time pill */}
-          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200/80 rounded-xl text-[12px] text-slate-600 font-medium">
+          <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-xl text-[12px] text-slate-600 dark:text-slate-300 font-medium">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <Clock className="h-3.5 w-3.5 text-blue-600" />
+            <Clock className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>
-              Date & time: <span className="font-semibold text-slate-800">{currentTime || "Loading..."}</span>
+              Date & time: <span className="font-semibold text-slate-800 dark:text-slate-100">{currentTime || "Loading..."}</span>
             </span>
           </div>
 
@@ -436,7 +436,7 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
               {/* Notifications */}
               <Link
                 href="/superadmin/audit"
-                className="relative h-8 w-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors"
+                className="relative h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
                 title="Security Notifications"
               >
                 <Bell className="h-4 w-4" />
@@ -472,70 +472,70 @@ function SuperAdminLayoutInner({ children }: SuperAdminLayoutProps) {
                     document.exitFullscreen().catch(() => {});
                   }
                 }}
-                className="hidden md:flex h-8 w-8 rounded-lg hover:bg-slate-100 items-center justify-center text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                className="hidden md:flex h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 title="Toggle Fullscreen"
               >
                 <Maximize2 className="h-4 w-4" />
               </button>
 
               {/* Profile Avatar & Dropdown */}
-              <div className="relative pl-2 border-l border-slate-200 ml-1">
+              <div className="relative pl-2 border-l border-slate-200 dark:border-slate-700 ml-1">
                 <button
                   onClick={() => setShowProfileMenu(!showProfileMenu)}
-                  className="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 >
                   <UserAvatar src={avatarUrl} name={userName} size="sm" />
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-500 hidden sm:block" />
+                  <ChevronDown className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400 hidden sm:block" />
                 </button>
 
                 {showProfileMenu && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-slate-200 shadow-xl py-2 z-50">
-                    <div className="px-4 py-2 border-b border-slate-100">
-                      <div className="text-xs font-bold text-slate-900">{userName}</div>
-                      <div className="text-[11px] text-slate-500 truncate">{userEmail}</div>
+                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl py-2 z-50">
+                    <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800">
+                      <div className="text-xs font-bold text-slate-900 dark:text-slate-100">{userName}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{userEmail}</div>
                     </div>
 
                     <Link
                       href="/superadmin/roles"
                       onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-blue-600"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                     >
-                      <UserCheck className="h-3.5 w-3.5 text-blue-600" />
+                      <UserCheck className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                       <span>Roles & Access Control</span>
                     </Link>
 
                     <Link
                       href="/superadmin/health"
                       onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                     >
-                      <Activity className="h-3.5 w-3.5 text-emerald-600" />
+                      <Activity className="h-3.5 w-3.5 text-[#60A5FA]" />
                       <span>Platform Health</span>
                     </Link>
 
                     <Link
                       href="/superadmin/audit"
                       onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-purple-600"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                     >
-                      <FileCheck2 className="h-3.5 w-3.5 text-purple-600" />
+                      <FileCheck2 className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                       <span>Global Audit Trail</span>
                     </Link>
 
                     <Link
                       href="/superadmin/settings"
                       onClick={() => setShowProfileMenu(false)}
-                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-blue-600"
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 hover:text-[#3882F6] dark:hover:text-[#93C5FD]"
                     >
-                      <Sliders className="h-3.5 w-3.5 text-blue-600" />
+                      <Sliders className="h-3.5 w-3.5 text-[#60A5FA]" />
                       <span>Platform Settings</span>
                     </Link>
 
-                    <div className="border-t border-slate-100 my-1" />
+                    <div className="border-t border-slate-100 dark:border-slate-800 my-1" />
 
                     <button
                       onClick={handleSignOut}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-600 hover:bg-red-50 cursor-pointer text-left font-medium"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer text-left font-medium"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       <span>Log Out</span>

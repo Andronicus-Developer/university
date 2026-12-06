@@ -95,7 +95,7 @@ export default function FinanceBalancesPage() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize cursor-pointer ${
                 statusFilter === st
-                  ? "bg-blue-600 text-white shadow-xs shadow-blue-500/20"
+                  ? "bg-[#3882F6] text-white shadow-xs shadow-[#3882F6]/20"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
               }`}
             >

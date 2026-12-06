@@ -58,7 +58,7 @@ export function UserAvatar({
 
   return (
     <div
-      className={`${sizeClass} ${roundedClass} bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold shrink-0 shadow-xs select-none ${className}`}
+      className={`${sizeClass} ${roundedClass} bg-gradient-to-tr from-[#3882F6] to-[#60A5FA] text-white flex items-center justify-center font-bold shrink-0 shadow-xs select-none ${className}`}
       aria-label={name || "User avatar"}
     >
       {initials}

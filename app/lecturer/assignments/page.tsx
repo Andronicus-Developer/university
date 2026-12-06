@@ -131,7 +131,7 @@ export default function LecturerAssignmentsPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
             <FileCheck2 className="h-3.5 w-3.5" />
             <span>Coursework, Quizzes &amp; CA Scoring</span>
           </div>
@@ -147,7 +147,7 @@ export default function LecturerAssignmentsPage() {
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer self-start"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer self-start"
           >
             {showCreate ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
             <span>{showCreate ? "Close Form" : "Create Coursework / Quiz"}</span>
@@ -173,7 +173,7 @@ export default function LecturerAssignmentsPage() {
       {showCreate && (
         <form
           onSubmit={handleCreateAssignment}
-          className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 p-6 space-y-4"
+          className="rounded-2xl border border-[#3882F6]/30 dark:border-[#3882F6]/40 bg-white dark:bg-slate-900 p-6 space-y-4"
         >
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             Publish New Assignment / Continuous Assessment
@@ -291,7 +291,7 @@ export default function LecturerAssignmentsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
             >
               {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>Publish Assignment</span>
@@ -316,7 +316,7 @@ export default function LecturerAssignmentsPage() {
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold">
                       {asg.course_code || "Course"}
                     </span>
                     <span className="text-[11px] font-semibold uppercase text-slate-500">
@@ -387,7 +387,7 @@ export default function LecturerAssignmentsPage() {
                                 href={sub.submission_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
                               >
                                 <ExternalLink className="h-3 w-3" />
                                 <span>Open Attachment</span>

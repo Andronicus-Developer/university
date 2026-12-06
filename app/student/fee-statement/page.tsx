@@ -59,7 +59,7 @@ export default function StudentFeeStatementPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer self-start"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-xs cursor-pointer self-start"
         >
           <Printer className="h-3.5 w-3.5" />
           <span>Print Statement</span>
@@ -115,7 +115,7 @@ export default function StudentFeeStatementPage() {
       {/* Invoices Table */}
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
-          <Receipt className="h-4 w-4 text-blue-600" />
+          <Receipt className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             Invoices &amp; Billing Ledger
           </h2>

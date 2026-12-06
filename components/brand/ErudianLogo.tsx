@@ -58,8 +58,8 @@ export function ErudianLogo({
             y2="36"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor={isDark ? "#FFFFFF" : "#A855F7"} />
-            <stop offset="100%" stopColor={isDark ? "#DDD6FE" : "#7C3AED"} />
+            <stop offset="0%" stopColor={isDark ? "#FFFFFF" : "#60A5FA"} />
+            <stop offset="100%" stopColor={isDark ? "#93C5FD" : "#3882F6"} />
           </linearGradient>
           <linearGradient
             id={isDark ? "erudianFacetDark" : "erudianFacetLight"}
@@ -69,8 +69,8 @@ export function ErudianLogo({
             y2="33"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor={isDark ? "#C4B5FD" : "#C084FC"} />
-            <stop offset="100%" stopColor={isDark ? "#A78BFA" : "#6D28D9"} />
+            <stop offset="0%" stopColor={isDark ? "#93C5FD" : "#93C5FD"} />
+            <stop offset="100%" stopColor={isDark ? "#60A5FA" : "#2563EB"} />
           </linearGradient>
         </defs>
 
@@ -96,15 +96,15 @@ export function ErudianLogo({
         className={`${cfg.text} font-extrabold tracking-tight leading-none ${
           isDark
             ? "text-white"
-            : "text-[#7C3AED] dark:text-[#A78BFA]"
+            : "text-[#0F172A] dark:text-white"
         }`}
       >
         {brandPrimary}
         <span
           className={
             isDark
-              ? "text-[#C4B5FD]"
-              : "text-[#0F172A] dark:text-white"
+              ? "text-[#93C5FD]"
+              : "text-[#3882F6] dark:text-[#60A5FA]"
           }
         >
           {brandAccent}

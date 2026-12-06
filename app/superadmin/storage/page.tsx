@@ -56,7 +56,7 @@ export default function StorageFilePoliciesPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -68,7 +68,7 @@ export default function StorageFilePoliciesPage() {
 
         <button
           onClick={handleSave}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
         >
           <Check className="h-4 w-4" />
           <span>Save Storage Policies</span>
@@ -85,7 +85,7 @@ export default function StorageFilePoliciesPage() {
       <div className="max-w-4xl space-y-5">
         <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-4">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-            <HardDrive className="h-4 w-4 text-blue-600" />
+            <HardDrive className="h-4 w-4 text-[#3882F6]" />
             <span>Supabase Cloud Storage Buckets</span>
           </h3>
 
@@ -100,8 +100,8 @@ export default function StorageFilePoliciesPage() {
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                       b.isPrivate
-                        ? "bg-purple-50 text-purple-700 border border-purple-200"
-                        : "bg-blue-50 text-blue-700 border border-blue-200"
+                        ? "bg-slate-100 text-slate-700 border border-slate-200"
+                        : "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25"
                     }`}
                   >
                     {b.isPrivate ? "Private (Signed URLs)" : "Public CDN"}
@@ -118,7 +118,7 @@ export default function StorageFilePoliciesPage() {
 
         <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-4">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-            <Lock className="h-4 w-4 text-indigo-600" />
+            <Lock className="h-4 w-4 text-[#3882F6]" />
             <span>Security & Upload Restrictions</span>
           </h3>
 

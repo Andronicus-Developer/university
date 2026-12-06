@@ -12,14 +12,14 @@ export default function SuperAdminLandingPageSettingsRoute() {
         <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-[#3882F6] dark:text-[#60A5FA] hover:underline"
           >
             Super Admin
           </Link>
           <span className="text-slate-300 dark:text-slate-700">/</span>
           <Link
             href="/superadmin/settings"
-            className="text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-[#3882F6] dark:text-[#60A5FA] hover:underline"
           >
             System Settings
           </Link>

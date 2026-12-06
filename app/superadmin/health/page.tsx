@@ -29,7 +29,7 @@ export default function PlatformHealthPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -43,7 +43,7 @@ export default function PlatformHealthPage() {
           onClick={handleRefresh}
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer"
         >
-          <RefreshCw className={`h-4 w-4 text-blue-600 ${refreshing ? "animate-spin" : ""}`} />
+          <RefreshCw className={`h-4 w-4 text-[#3882F6] ${refreshing ? "animate-spin" : ""}`} />
           <span>Poll Telemetry</span>
         </button>
       </div>
@@ -62,16 +62,16 @@ export default function PlatformHealthPage() {
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Database Latency</span>
-            <Database className="h-4 w-4 text-blue-600" />
+            <Database className="h-4 w-4 text-[#3882F6]" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 mt-2">1.2 ms</div>
-          <div className="text-[11px] text-blue-600 font-semibold mt-1">In-Memory Engine</div>
+          <div className="text-[11px] text-[#3882F6] font-semibold mt-1">In-Memory Engine</div>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Storage Capacity</span>
-            <HardDrive className="h-4 w-4 text-purple-600" />
+            <HardDrive className="h-4 w-4 text-[#3882F6]" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 mt-2">0.4%</div>
           <div className="text-[11px] text-slate-500 font-medium mt-1">4.2 GB of 1.0 TB Used</div>
@@ -90,7 +90,7 @@ export default function PlatformHealthPage() {
       {/* Telemetry Details */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-6">
         <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-          <Activity className="h-5 w-5 text-blue-600" />
+          <Activity className="h-5 w-5 text-[#3882F6]" />
           <span>Core Infrastructure Subsystem Diagnostics</span>
         </h3>
 

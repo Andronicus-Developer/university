@@ -10,7 +10,7 @@ import { getSchoolFormConfig } from "@/config/schoolFormConfig";
 
 const INVOICE_BADGE: Record<string, string> = {
   paid: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  partial: "border-blue-200 bg-blue-50 text-blue-700",
+  partial: "border-[#3882F6]/25 bg-[#EFF6FF] text-[#3882F6]",
   unpaid: "border-amber-200 bg-amber-50 text-amber-700",
   overdue: "border-rose-200 bg-rose-50 text-rose-700",
   cancelled: "border-slate-200 bg-slate-100 text-slate-600",

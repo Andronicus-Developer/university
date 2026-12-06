@@ -694,9 +694,9 @@ export default function AdminDashboardPage() {
 
   if (tenantError) {
     return (
-      <div className="max-w-xl mx-auto mt-10 rounded-2xl bg-white border border-rose-200 p-6 shadow-xs space-y-3">
-        <h2 className="text-base font-bold text-slate-900">Unable to Load School Dashboard</h2>
-        <p className="text-sm text-slate-600">{tenantError}</p>
+      <div className="max-w-xl mx-auto mt-10 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-800 p-6 shadow-xs space-y-3">
+        <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">Unable to Load School Dashboard</h2>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{tenantError}</p>
       </div>
     );
   }
@@ -706,14 +706,14 @@ export default function AdminDashboardPage() {
       {/* 1. Sub-Header: Breadcrumbs + Action Buttons (NO "Admin Dashboard" title header) */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         {/* Breadcrumb path */}
-        <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-          <Link href="/admin/dashboard" className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer">
+        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+          <Link href="/admin/dashboard" className="text-[#3882F6] dark:text-[#60A5FA] hover:underline cursor-pointer">
             Dashboard
           </Link>
-          <span className="text-slate-300">/</span>
+          <span className="text-slate-300 dark:text-slate-600">/</span>
           <span>Overview</span>
-          <span className="text-slate-300">/</span>
-          <span className="text-slate-800 font-semibold">System Analytics</span>
+          <span className="text-slate-300 dark:text-slate-600">/</span>
+          <span className="text-slate-800 dark:text-slate-200 font-semibold">System Analytics</span>
         </div>
 
         {/* Right Action Buttons */}
@@ -727,10 +727,10 @@ export default function AdminDashboardPage() {
             }}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
-            <MessageSquare className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+            <MessageSquare className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Platform Support</span>
             {supportTickets.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-[10px] font-bold">
+              <span className="px-1.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/20 text-[#2563EB] dark:text-[#93C5FD] text-[10px] font-bold">
                 {supportTickets.length}
               </span>
             )}
@@ -738,7 +738,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/admin/students"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs shadow-[#3882F6]/25 hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add New {portalConfig.learnerSingular}</span>
@@ -746,7 +746,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/admin/fees"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#3882F6] to-[#60A5FA] hover:from-[#2563EB] hover:to-[#3882F6] text-white text-xs font-semibold shadow-xs shadow-[#3882F6]/20 hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <CreditCard className="h-3.5 w-3.5" />
             <span>Fees Details</span>
@@ -765,12 +765,12 @@ export default function AdminDashboardPage() {
             ? "bg-rose-50/90 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/80 text-rose-900 dark:text-rose-100"
             : isHigh
             ? "bg-amber-50/90 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/80 text-amber-900 dark:text-amber-100"
-            : "bg-blue-50/90 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/80 text-blue-900 dark:text-blue-100";
+            : "bg-[#EFF6FF]/90 dark:bg-[#3882F6]/15 border-[#BFDBFE] dark:border-[#3882F6]/30 text-[#1E3A8A] dark:text-[#DBEAFE]";
           const iconBg = isUrgent
             ? "bg-rose-600 text-white"
             : isHigh
             ? "bg-amber-600 text-white"
-            : "bg-blue-600 text-white";
+            : "bg-[#3882F6] text-white";
 
           return (
             <div
@@ -805,15 +805,15 @@ export default function AdminDashboardPage() {
           );
         })}
 
-      {/* 3. Welcome Banner (Modern Deep Indigo/Navy Gradient Card) */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E1B4B] to-[#1E293B] text-white p-6 sm:p-7 shadow-md border border-slate-800/80">
+      {/* 3. Welcome Banner (Modern Deep Blue Gradient Card) */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#1E293B] text-white p-6 sm:p-7 shadow-md border border-[#3882F6]/30">
         {/* Subtle Decorative Elements */}
-        <div className="absolute right-12 top-2 h-44 w-44 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
-        <div className="absolute right-60 -bottom-10 h-36 w-36 rounded-full bg-indigo-500/15 blur-2xl pointer-events-none" />
+        <div className="absolute right-12 top-2 h-44 w-44 rounded-full bg-[#3882F6]/25 blur-3xl pointer-events-none" />
+        <div className="absolute right-60 -bottom-10 h-36 w-36 rounded-full bg-[#60A5FA]/20 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium text-blue-200 mb-2 backdrop-blur-xs">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium text-[#93C5FD] mb-2 backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Academic Term Active
             </div>
@@ -828,7 +828,7 @@ export default function AdminDashboardPage() {
 
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-slate-200 backdrop-blur-xs">
-              <Clock className="h-3.5 w-3.5 text-blue-400" />
+              <Clock className="h-3.5 w-3.5 text-[#60A5FA]" />
               <span>Updated: <strong className="text-white font-medium">{lastUpdated || "Today"}</strong></span>
             </div>
             <button
@@ -845,8 +845,8 @@ export default function AdminDashboardPage() {
 
       {/* 4. Top 5 School-Type Specialized Live KPI Cards */}
       {dashboardError && (
-        <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs font-medium">
-          <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
+        <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 text-xs font-medium">
+          <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0" />
           <span>{dashboardError}</span>
         </div>
       )}
@@ -872,17 +872,15 @@ export default function AdminDashboardPage() {
             : String(rawVal ?? 0);
 
           const iconTone =
-            kpi.tone === "indigo"
-              ? "bg-indigo-50 border-indigo-100 text-indigo-600"
-              : kpi.tone === "blue"
-              ? "bg-blue-50 border-blue-100 text-blue-600"
+            kpi.tone === "indigo" || kpi.tone === "blue"
+              ? "bg-[#EFF6FF] border-[#BFDBFE] text-[#3882F6] dark:bg-[#3882F6]/15 dark:border-[#3882F6]/30 dark:text-[#60A5FA]"
               : kpi.tone === "rose"
-              ? "bg-rose-50 border-rose-100 text-rose-600"
+              ? "bg-rose-50 border-rose-100 text-rose-600 dark:bg-rose-950/50 dark:border-rose-900/60 dark:text-rose-400"
               : kpi.tone === "teal"
-              ? "bg-teal-50 border-teal-100 text-teal-600"
+              ? "bg-teal-50 border-teal-100 text-teal-600 dark:bg-teal-950/50 dark:border-teal-900/60 dark:text-teal-400"
               : kpi.tone === "amber"
-              ? "bg-amber-50 border-amber-100 text-amber-600"
-              : "bg-emerald-50 border-emerald-100 text-emerald-600";
+              ? "bg-amber-50 border-amber-100 text-amber-600 dark:bg-amber-950/50 dark:border-amber-900/60 dark:text-amber-400"
+              : "bg-emerald-50 border-emerald-100 text-emerald-600 dark:bg-emerald-950/50 dark:border-emerald-900/60 dark:text-emerald-400";
 
           const KpiIcon =
             kpi.key === "students"
@@ -898,7 +896,7 @@ export default function AdminDashboardPage() {
           return (
             <div
               key={kpi.key}
-              className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-[#3882F6]/40 transition-all flex flex-col justify-between"
             >
               <div className="flex items-center gap-3.5">
                 <div
@@ -907,19 +905,19 @@ export default function AdminDashboardPage() {
                   <KpiIcon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-2xl font-extrabold text-slate-900 tracking-tight leading-none truncate">
+                  <div className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-none truncate">
                     {loading ? "…" : displayVal}
                   </div>
-                  <div className="text-xs font-semibold text-slate-500 mt-1 truncate">
+                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 truncate">
                     {kpi.label}
                   </div>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] gap-2">
-                <span className="text-slate-500 truncate">{kpi.sublabel}</span>
+              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] gap-2">
+                <span className="text-slate-500 dark:text-slate-400 truncate">{kpi.sublabel}</span>
                 <Link
                   href={kpi.href}
-                  className="text-blue-600 font-semibold hover:text-blue-700 hover:underline shrink-0"
+                  className="text-[#3882F6] dark:text-[#60A5FA] font-semibold hover:text-[#2563EB] hover:underline shrink-0"
                 >
                   View all
                 </Link>
@@ -934,27 +932,27 @@ export default function AdminDashboardPage() {
         {/* Left Column (4 cols): Schedules + Upcoming Events */}
         <div className="lg:col-span-4 space-y-5">
           {/* Schedules Card */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between pb-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">Schedules</h2>
-                <span className="text-[11px] text-slate-500 font-medium">
+                <h2 className="text-sm font-bold text-slate-900 dark:text-white">Schedules</h2>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                   {(currentDate || new Date(2026, 9, 29)).toLocaleDateString("en-US", { month: "long", year: "numeric" })}
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Link
                   href="/admin/routine"
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 text-[11px] font-semibold hover:bg-blue-100 transition-colors cursor-pointer"
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] text-[11px] font-semibold hover:bg-[#DBEAFE] dark:hover:bg-[#3882F6]/25 transition-colors cursor-pointer"
                 >
                   <Plus className="h-3 w-3" />
                   <span>Add New</span>
                 </Link>
                 <div className="flex items-center text-slate-400">
-                  <button className="h-6 w-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                  <button className="h-6 w-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400">
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </button>
-                  <button className="h-6 w-6 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                  <button className="h-6 w-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400">
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -980,8 +978,8 @@ export default function AdminDashboardPage() {
                       item.day === null
                         ? "text-transparent"
                         : item.isCurrent
-                        ? "bg-blue-600 text-white font-bold shadow-xs"
-                        : "text-slate-700 hover:bg-slate-100"
+                        ? "bg-[#3882F6] text-white font-bold shadow-xs"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
                     {item.day}
@@ -991,28 +989,28 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Upcoming Events List */}
-            <div className="mt-5 pt-4 border-t border-slate-100">
-              <div className="text-xs font-bold text-slate-900 mb-3">Upcoming Events</div>
+            <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="text-xs font-bold text-slate-900 dark:text-white mb-3">Upcoming Events</div>
               <div className="space-y-3">
                 {upcomingEvents.length > 0 ? (
                   upcomingEvents.map((ev) => (
                     <div
                       key={ev.id}
-                      className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between"
+                      className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center">
                           <Calendar className="h-4 w-4" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-800">{ev.title}</div>
-                          <div className="text-[10px] text-slate-500 flex items-center gap-1.5 mt-0.5">
+                          <div className="text-xs font-bold text-slate-800 dark:text-slate-100">{ev.title}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
                             <Clock className="h-3 w-3 text-slate-400" />
                             <span>{ev.timeRange}</span>
                           </div>
                         </div>
                       </div>
-                      <div className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">{ev.dateStr}</div>
+                      <div className="text-[10px] font-semibold text-[#3882F6] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#3882F6]/20 px-2 py-0.5 rounded-full">{ev.dateStr}</div>
                     </div>
                   ))
                 ) : (
@@ -1028,25 +1026,25 @@ export default function AdminDashboardPage() {
         {/* Center Column (4 cols): Attendance & Performer Cards */}
         <div className="lg:col-span-4 space-y-5">
           {/* Attendance Card */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between pb-3">
-              <h2 className="text-sm font-bold text-slate-900">Attendance Overview</h2>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 font-medium">
-                <Clock className="h-3 w-3 text-blue-500" />
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">Attendance Overview</h2>
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 font-medium">
+                <Clock className="h-3 w-3 text-[#3882F6] dark:text-[#60A5FA]" />
                 <span>Today</span>
               </div>
             </div>
 
             {/* Sub-Tabs: Students, Teachers, Staff */}
-            <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-medium">
+            <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium">
               {(["Students", "Teachers", "Staff"] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setAttendanceTab(tab)}
                   className={`flex-1 py-1.5 rounded-lg text-center transition-all ${
                     attendanceTab === tab
-                      ? "bg-white text-slate-900 font-bold shadow-2xs"
-                      : "text-slate-500 hover:text-slate-900"
+                      ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold shadow-2xs"
+                      : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   {tab}
@@ -1056,29 +1054,29 @@ export default function AdminDashboardPage() {
 
             {/* Attendance Status Badges */}
             <div className="grid grid-cols-4 gap-2 mt-4 text-center">
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/70">
-                <div className="text-base font-extrabold text-slate-800">
+              <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div className="text-base font-extrabold text-slate-800 dark:text-slate-100">
                   {attendanceStats.emergency}
                 </div>
-                <div className="text-[10px] font-medium text-slate-500">Emergency</div>
+                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400">Emergency</div>
               </div>
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/70">
-                <div className="text-base font-extrabold text-slate-800">
+              <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div className="text-base font-extrabold text-slate-800 dark:text-slate-100">
                   {attendanceStats.medical}
                 </div>
-                <div className="text-[10px] font-medium text-slate-500">Medical</div>
+                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400">Medical</div>
               </div>
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/70">
-                <div className="text-base font-extrabold text-slate-800">
+              <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div className="text-base font-extrabold text-slate-800 dark:text-slate-100">
                   {attendanceStats.absent}
                 </div>
-                <div className="text-[10px] font-medium text-slate-500">Absent</div>
+                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400">Absent</div>
               </div>
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/70">
-                <div className="text-base font-extrabold text-slate-800">
+              <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <div className="text-base font-extrabold text-slate-800 dark:text-slate-100">
                   {attendanceStats.late}
                 </div>
-                <div className="text-[10px] font-medium text-slate-500">Late</div>
+                <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400">Late</div>
               </div>
             </div>
 
@@ -1087,14 +1085,14 @@ export default function AdminDashboardPage() {
               <div className="relative h-36 w-36 flex items-center justify-center">
                 <svg className="h-full w-full transform -rotate-90" viewBox="0 0 36 36">
                   <path
-                    className="text-slate-100"
+                    className="text-slate-100 dark:text-slate-800"
                     strokeWidth="4"
                     stroke="currentColor"
                     fill="none"
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                   <path
-                    className="text-blue-600"
+                    className="text-[#3882F6]"
                     strokeDasharray={`${presentPct}, 100`}
                     strokeWidth="4"
                     strokeLinecap="round"
@@ -1104,7 +1102,7 @@ export default function AdminDashboardPage() {
                   />
                 </svg>
                 <div className="absolute flex flex-col items-center">
-                  <span className="text-xl font-black text-slate-900">
+                  <span className="text-xl font-black text-slate-900 dark:text-white">
                     {attendanceStats.present}
                   </span>
                   <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
@@ -1117,7 +1115,7 @@ export default function AdminDashboardPage() {
             {/* Action link */}
             <Link
               href="/admin/attendance"
-              className="block text-center w-full py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 border border-slate-200/80 transition-colors cursor-pointer"
+              className="block text-center w-full py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-[#3882F6]/15 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-[#3882F6] border border-slate-200/80 dark:border-slate-700 transition-colors cursor-pointer"
             >
               View All {attendanceTab} Attendance
             </Link>
@@ -1125,7 +1123,7 @@ export default function AdminDashboardPage() {
 
           {/* Dual Highlight Cards: Best Performer & Star Student */}
           <div className="grid grid-cols-2 gap-3">
-            {/* Best Performer (Green Card) */}
+            {/* Best Performer */}
             <div className="rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-4 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-[11px] font-bold">
@@ -1152,8 +1150,8 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            {/* Star Students (Blue Card) */}
-            <div className="rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-4 shadow-sm flex flex-col justify-between">
+            {/* Star Students */}
+            <div className="rounded-2xl bg-gradient-to-br from-[#3882F6] to-[#60A5FA] text-white p-4 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-[11px] font-bold">
                   <span className="flex items-center gap-1">
@@ -1176,7 +1174,7 @@ export default function AdminDashboardPage() {
                 <div className="h-12 w-12 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center font-bold text-white text-base">
                   🎓
                 </div>
-                <div className="px-2.5 py-1 rounded-full bg-white text-blue-600 font-black text-xs shadow-xs">
+                <div className="px-2.5 py-1 rounded-full bg-white text-[#3882F6] font-black text-xs shadow-xs">
                   {starStudent?.score || "—"}
                 </div>
               </div>
@@ -1187,14 +1185,14 @@ export default function AdminDashboardPage() {
         {/* Right Column (4 cols): Quick Links + Class Routine + Performance */}
         <div className="lg:col-span-4 space-y-5">
           {/* Quick Links Card */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between pb-3">
-              <h2 className="text-sm font-bold text-slate-900">Quick Links</h2>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">Quick Links</h2>
               <div className="flex items-center text-slate-400">
-                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 flex items-center justify-center">
+                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
-                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 flex items-center justify-center">
+                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -1215,12 +1213,12 @@ export default function AdminDashboardPage() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="p-3 rounded-xl border border-slate-200/80 hover:border-blue-500 hover:bg-blue-50/40 flex flex-col items-center justify-center text-center transition-all group cursor-pointer"
+                    className="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:border-[#3882F6] hover:bg-[#EFF6FF]/60 dark:hover:bg-[#3882F6]/10 flex flex-col items-center justify-center text-center transition-all group cursor-pointer"
                   >
-                    <div className="h-9 w-9 rounded-xl bg-slate-50 group-hover:bg-blue-100/70 text-slate-600 group-hover:text-blue-600 flex items-center justify-center transition-colors">
+                    <div className="h-9 w-9 rounded-xl bg-slate-50 dark:bg-slate-800 group-hover:bg-[#DBEAFE] dark:group-hover:bg-[#3882F6]/20 text-slate-600 dark:text-slate-300 group-hover:text-[#3882F6] dark:group-hover:text-[#60A5FA] flex items-center justify-center transition-colors">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-700 group-hover:text-slate-900 mt-2">
+                    <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white mt-2">
                       {item.label}
                     </span>
                   </Link>
@@ -1230,12 +1228,12 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Class Routine Card */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between pb-3">
-              <h2 className="text-sm font-bold text-slate-900">Class Routine</h2>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">Class Routine</h2>
               <Link
                 href="/admin/routine"
-                className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
+                className="flex items-center gap-1 text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
               >
                 <Plus className="h-3 w-3" />
                 <span>Create New Routine</span>
@@ -1244,11 +1242,11 @@ export default function AdminDashboardPage() {
 
             {/* Filters Row */}
             <div className="flex items-center gap-2 pt-1 pb-3 text-xs">
-              <div className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-600 flex items-center justify-between font-medium">
+              <div className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-between font-medium">
                 <span>Class</span>
                 <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
               </div>
-              <div className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-600 flex items-center justify-between font-medium">
+              <div className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-between font-medium">
                 <span>Section</span>
                 <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
               </div>
@@ -1260,25 +1258,25 @@ export default function AdminDashboardPage() {
                 upcomingEvents.slice(0, 2).map((ev) => (
                   <div
                     key={ev.id}
-                    className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between"
+                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between"
                   >
                     <div>
-                      <div className="text-xs font-bold text-slate-900">{ev.title}</div>
-                      <div className="text-[10px] text-slate-500">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">{ev.title}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400">
                         {ev.dateStr} • {ev.timeRange}
                       </div>
                     </div>
                     <button
                       onClick={() => handleDownloadRoutine(ev.title)}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Download className="h-3 w-3 text-slate-500" />
+                      <Download className="h-3 w-3 text-slate-500 dark:text-slate-400" />
                       <span>Download</span>
                     </button>
                   </div>
                 ))
               ) : (
-                <div className="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-200 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
                   No class routines scheduled yet.
                 </div>
               )}
@@ -1286,14 +1284,14 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Class Wise Performance Card */}
-          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div className="flex items-center justify-between pb-3">
-              <h2 className="text-sm font-bold text-slate-900">Class Wise Performance</h2>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">Class Wise Performance</h2>
               <div className="flex items-center text-slate-400">
-                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 flex items-center justify-center">
+                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
-                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 flex items-center justify-center">
+                <button className="h-6 w-6 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -1304,14 +1302,14 @@ export default function AdminDashboardPage() {
               <div className="relative h-24 w-24 flex items-center justify-center">
                 <svg className="h-full w-full transform -rotate-90" viewBox="0 0 36 36">
                   <path
-                    className="text-slate-100"
+                    className="text-slate-100 dark:text-slate-800"
                     strokeWidth="4"
                     stroke="currentColor"
                     fill="none"
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                   <path
-                    className="text-cyan-500"
+                    className="text-[#60A5FA]"
                     strokeDasharray={`${presentPct}, 100`}
                     strokeWidth="4"
                     strokeLinecap="round"
@@ -1321,7 +1319,7 @@ export default function AdminDashboardPage() {
                   />
                 </svg>
                 <div className="absolute text-center">
-                  <span className="text-xs font-black text-slate-900">
+                  <span className="text-xs font-black text-slate-900 dark:text-white">
                     {totalAttendance > 0
                       ? presentPct >= 80
                         ? "Good"
@@ -1330,27 +1328,27 @@ export default function AdminDashboardPage() {
                         : "Low"
                       : "No Data"}
                   </span>
-                  <div className="text-[10px] text-slate-500 font-bold">{presentPct}%</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">{presentPct}%</div>
                 </div>
               </div>
 
               {/* Stats breakdown */}
               <div className="space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-slate-500">Present Records</span>
-                  <strong className="text-slate-900 font-bold">
+                  <span className="text-slate-500 dark:text-slate-400">Present Records</span>
+                  <strong className="text-slate-900 dark:text-white font-bold">
                     {totalAttendance > 0 ? attendanceStats.present : 0}
                   </strong>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-slate-500">Late Records</span>
-                  <strong className="text-slate-900 font-bold">
+                  <span className="text-slate-500 dark:text-slate-400">Late Records</span>
+                  <strong className="text-slate-900 dark:text-white font-bold">
                     {totalAttendance > 0 ? attendanceStats.late : 0}
                   </strong>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-slate-500">Absent Records</span>
-                  <strong className="text-slate-900 font-bold">
+                  <span className="text-slate-500 dark:text-slate-400">Absent Records</span>
+                  <strong className="text-slate-900 dark:text-white font-bold">
                     {totalAttendance > 0 ? attendanceStats.absent : 0}
                   </strong>
                 </div>
@@ -1363,22 +1361,22 @@ export default function AdminDashboardPage() {
       {/* 6. Row 3: Fees Collection (Wide) + Leave Requests */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Fees Collection Card (8 cols) */}
-        <div className="lg:col-span-8 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4">
             <div>
-              <h2 className="text-sm font-bold text-slate-900">Fees Collection Trends</h2>
-              <div className="flex items-center gap-4 text-[11px] text-slate-500 mt-1">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">Fees Collection Trends</h2>
+              <div className="flex items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-slate-300" /> Total Invoiced
+                  <span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600" /> Total Invoiced
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-blue-600" /> Collected Fee
+                  <span className="h-2 w-2 rounded-full bg-[#3882F6]" /> Collected Fee
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 font-medium flex items-center gap-1.5 shadow-2xs">
+              <div className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 font-medium flex items-center gap-1.5 shadow-2xs">
                 <span>Last 9 Quarters</span>
                 <ChevronDown className="h-3 w-3 text-slate-400" />
               </div>
@@ -1389,31 +1387,31 @@ export default function AdminDashboardPage() {
             {/* Dual Bar Chart (SVG) */}
             <div className="md:col-span-8">
               {fees.quarterData.length > 0 ? (
-                <div className="h-56 flex items-end justify-between gap-2 pt-6 pb-2 px-2 border-b border-slate-100">
+                <div className="h-56 flex items-end justify-between gap-2 pt-6 pb-2 px-2 border-b border-slate-100 dark:border-slate-800">
                   {fees.quarterData.map((q, idx) => (
                     <div key={idx} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
                       <div className="w-full max-w-[20px] flex items-end justify-center gap-1 h-44">
                         {/* Total Invoiced Bar (gray) */}
                         <div
-                          className="w-2.5 bg-slate-200 rounded-t-sm transition-all"
+                          className="w-2.5 bg-slate-200 dark:bg-slate-700 rounded-t-sm transition-all"
                           style={{ height: `${Math.min(100, (q.totalFee / maxQuarterAmount) * 100)}%` }}
                           title={`Total: ${currencyPrefix}${q.totalFee.toLocaleString()}`}
                         />
-                        {/* Collected Bar (blue) */}
+                        {/* Collected Bar (#3882F6) */}
                         <div
-                          className="w-2.5 bg-blue-600 rounded-t-sm transition-all"
+                          className="w-2.5 bg-[#3882F6] rounded-t-sm transition-all"
                           style={{ height: `${Math.min(100, (q.collectedFee / maxQuarterAmount) * 100)}%` }}
                           title={`Collected: ${currencyPrefix}${q.collectedFee.toLocaleString()}`}
                         />
                       </div>
-                      <span className="text-[9px] font-semibold text-slate-400 whitespace-nowrap">
+                      <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-500 whitespace-nowrap">
                         {q.quarter}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="h-56 flex items-center justify-center rounded-xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-500">
+                <div className="h-56 flex items-center justify-center rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
                   No fee collection data recorded for this school yet.
                 </div>
               )}
@@ -1421,65 +1419,65 @@ export default function AdminDashboardPage() {
 
             {/* Right KPI sidebar */}
             <div className="md:col-span-4 space-y-2.5">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 shadow-2xs">
-                <div className="text-base font-extrabold text-slate-900">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+                <div className="text-base font-extrabold text-slate-900 dark:text-white">
                   {currencyPrefix}{fees.totalCollected.toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-500 font-semibold">Total Fees Collected</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Total Fees Collected</div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 shadow-2xs">
-                <div className="text-base font-extrabold text-slate-900">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+                <div className="text-base font-extrabold text-slate-900 dark:text-white">
                   {currencyPrefix}{fees.termCollected.toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-500 font-semibold">Fees Collected This Term</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Fees Collected This Term</div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center justify-between">
                 <div>
-                  <div className="text-base font-extrabold text-slate-900">
+                  <div className="text-base font-extrabold text-slate-900 dark:text-white">
                     {fees.unpaidCount}
                   </div>
-                  <div className="text-[10px] text-slate-500 font-semibold">Students Not Paid</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Students Not Paid</div>
                 </div>
                 <button
                   onClick={() => {
                     alert("Fees reminder queued for all students with outstanding balances.");
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 text-[10px] font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] text-[10px] font-bold hover:bg-[#DBEAFE] dark:hover:bg-[#3882F6]/25 transition-colors cursor-pointer"
                 >
                   Remind All
                 </button>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 shadow-2xs">
-                <div className="text-base font-extrabold text-rose-600">
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+                <div className="text-base font-extrabold text-rose-600 dark:text-rose-400">
                   {currencyPrefix}{fees.totalOutstanding.toLocaleString()}
                 </div>
-                <div className="text-[10px] text-slate-500 font-semibold">Total Outstanding</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Total Outstanding</div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Leave Requests Card (4 cols) */}
-        <div className="lg:col-span-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between pb-3">
-            <h2 className="text-sm font-bold text-slate-900">Leave Requests</h2>
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Leave Requests</h2>
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
               <Calendar className="h-3 w-3 text-slate-400" />
               <span>This Month</span>
             </div>
           </div>
 
           {/* Tabs: Students | Teachers & Staff */}
-          <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-medium mb-3">
+          <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium mb-3">
             <button
               onClick={() => setLeaveTab("Students")}
               className={`flex-1 py-1 rounded-lg text-center transition-all ${
                 leaveTab === "Students"
-                  ? "bg-white text-slate-900 font-bold shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-900 text-[#3882F6] dark:text-[#60A5FA] font-bold shadow-2xs"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
               Students
@@ -1488,8 +1486,8 @@ export default function AdminDashboardPage() {
               onClick={() => setLeaveTab("Staff")}
               className={`flex-1 py-1 rounded-lg text-center transition-all ${
                 leaveTab === "Staff"
-                  ? "bg-white text-slate-900 font-bold shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-900 text-[#3882F6] dark:text-[#60A5FA] font-bold shadow-2xs"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
               }`}
             >
               Teachers & Staff
@@ -1502,16 +1500,16 @@ export default function AdminDashboardPage() {
               leaveRequests.map((req) => (
                 <div
                   key={req.id}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-900">{req.staffName}</span>
-                      <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-rose-50 text-rose-600 border border-rose-200">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">{req.staffName}</span>
+                      <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">
                         {req.leaveType}
                       </span>
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5">
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
                       Leave: {req.startDate} | Applied: {req.appliedOn}
                     </div>
                   </div>
@@ -1520,14 +1518,14 @@ export default function AdminDashboardPage() {
                     <button
                       title="Approve Leave"
                       onClick={() => handleLeaveAction(req.id, "approved")}
-                      className="h-6 w-6 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center text-xs cursor-pointer font-bold"
+                      className="h-6 w-6 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-center text-xs cursor-pointer font-bold"
                     >
                       ✓
                     </button>
                     <button
                       title="Reject Leave"
                       onClick={() => handleLeaveAction(req.id, "rejected")}
-                      className="h-6 w-6 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 flex items-center justify-center text-xs cursor-pointer font-bold"
+                      className="h-6 w-6 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/60 flex items-center justify-center text-xs cursor-pointer font-bold"
                     >
                       ✕
                     </button>
@@ -1535,7 +1533,7 @@ export default function AdminDashboardPage() {
                 </div>
               ))
             ) : (
-              <div className="text-center py-8 text-xs text-slate-400">
+              <div className="text-center py-8 text-xs text-slate-400 dark:text-slate-500">
                 No pending leave requests in database
               </div>
             )}
@@ -1557,7 +1555,7 @@ export default function AdminDashboardPage() {
             <Link
               key={idx}
               href={pill.href}
-              className="px-4 py-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-blue-500 hover:bg-blue-50/50 text-xs font-semibold text-slate-700 flex items-center gap-2 shadow-2xs transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#3882F6] hover:bg-[#EFF6FF] dark:hover:bg-[#3882F6]/15 hover:text-[#3882F6] dark:hover:text-[#60A5FA] text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-2xs transition-all cursor-pointer"
             >
               <span>{pill.label}</span>
               <ArrowRight className="h-3 w-3 text-slate-400" />
@@ -1569,19 +1567,19 @@ export default function AdminDashboardPage() {
       {/* 8. Row 4: Notice Board & Activities / Reports */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Notice Board (6 cols) */}
-        <div className="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="lg:col-span-6 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between pb-3">
-            <h2 className="text-sm font-bold text-slate-900">Notice Board</h2>
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Notice Board</h2>
             <div className="flex items-center gap-2">
               <Link
                 href="/admin/notices"
-                className="flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
+                className="flex items-center gap-1 text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
               >
                 <Plus className="h-3 w-3" />
                 <span>Add New</span>
               </Link>
-              <span className="text-slate-300">|</span>
-              <Link href="/admin/notices" className="text-[11px] font-semibold text-slate-500 hover:text-slate-900">
+              <span className="text-slate-300 dark:text-slate-700">|</span>
+              <Link href="/admin/notices" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
                 View All
               </Link>
             </div>
@@ -1592,26 +1590,26 @@ export default function AdminDashboardPage() {
               notices.map((n) => (
                 <div
                   key={n.id}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                    <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center font-bold">
                       📢
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-slate-900">{n.title}</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">{n.title}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
                         Added on: {n.created_at}
                       </div>
                     </div>
                   </div>
                   <Link href="/admin/notices">
-                    <Eye className="h-4 w-4 text-slate-400 cursor-pointer hover:text-blue-600 transition-colors" />
+                    <Eye className="h-4 w-4 text-slate-400 cursor-pointer hover:text-[#3882F6] dark:hover:text-[#60A5FA] transition-colors" />
                   </Link>
                 </div>
               ))
             ) : (
-              <div className="text-center py-6 text-xs text-slate-400">
+              <div className="text-center py-6 text-xs text-slate-400 dark:text-slate-500">
                 No announcements published in database
               </div>
             )}
@@ -1619,25 +1617,25 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Activities / Reports (6 cols) */}
-        <div className="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="lg:col-span-6 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between pb-3">
-            <h2 className="text-sm font-bold text-slate-900">Activities & Reports</h2>
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 font-medium">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Activities & Reports</h2>
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300 font-medium">
               <Calendar className="h-3 w-3 text-slate-400" />
               <span>2026 - 2027</span>
             </div>
           </div>
 
           {/* Subtabs: Library | Transports | Reports */}
-          <div className="flex border-b border-slate-100 pb-2 text-xs font-semibold gap-6 text-slate-500">
+          <div className="flex border-b border-slate-100 dark:border-slate-800 pb-2 text-xs font-semibold gap-6 text-slate-500 dark:text-slate-400">
             {(["Library", "Transports", "Reports"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActivityTab(tab)}
                 className={`transition-colors pb-1 relative cursor-pointer ${
                   activityTab === tab
-                    ? "text-blue-600 font-bold after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-0.5 after:bg-blue-600"
-                    : "hover:text-slate-900"
+                    ? "text-[#3882F6] dark:text-[#60A5FA] font-bold after:absolute after:bottom-[-9px] after:left-0 after:right-0 after:h-0.5 after:bg-[#3882F6]"
+                    : "hover:text-slate-900 dark:hover:text-slate-200"
                 }`}
               >
                 {tab}
@@ -1651,15 +1649,15 @@ export default function AdminDashboardPage() {
               activities.map((act) => (
                 <div
                   key={act.id}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center">
                       <FileText className="h-4 w-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-slate-900">{act.title}</div>
-                      <div className="text-[10px] text-slate-500 mt-0.5">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white">{act.title}</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
                         Uploaded on: {act.uploadedOn}
                       </div>
                     </div>
@@ -1667,14 +1665,14 @@ export default function AdminDashboardPage() {
                   <button
                     onClick={() => handleDownloadReport(act.title)}
                     title="Download Report"
-                    className="p-1.5 rounded-lg hover:bg-white text-slate-400 hover:text-blue-600 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-400 hover:text-[#3882F6] dark:hover:text-[#60A5FA] transition-colors cursor-pointer"
                   >
                     <Download className="h-4 w-4" />
                   </button>
                 </div>
               ))
             ) : (
-              <div className="text-center py-6 text-xs text-slate-400">
+              <div className="text-center py-6 text-xs text-slate-400 dark:text-slate-500">
                 No generated reports uploaded yet
               </div>
             )}
@@ -1682,7 +1680,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/admin/reports"
-            className="block text-center w-full mt-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="block text-center w-full mt-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             Upload New Report
           </Link>
@@ -1692,10 +1690,10 @@ export default function AdminDashboardPage() {
       {/* 9. Bottom Row (3 Columns: Todo | Inbox | Student Activity) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Todo List (4 cols) */}
-        <div className="lg:col-span-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between pb-3">
-            <h2 className="text-sm font-bold text-slate-900">Todo List</h2>
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Todo List</h2>
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
               <Clock className="h-3 w-3 text-slate-400" />
               <span>Today</span>
             </div>
@@ -1707,28 +1705,28 @@ export default function AdminDashboardPage() {
                 <div
                   key={todo.id}
                   onClick={() => toggleTodo(todo.id)}
-                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer"
                 >
                   <input
                     type="checkbox"
                     checked={todo.completed}
                     onChange={() => toggleTodo(todo.id)}
-                    className="mt-0.5 h-4 w-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="mt-0.5 h-4 w-4 rounded text-[#3882F6] focus:ring-[#3882F6] cursor-pointer"
                   />
                   <div className="flex-1">
                     <div
                       className={`text-xs font-medium ${
-                        todo.completed ? "line-through text-slate-400" : "text-slate-800"
+                        todo.completed ? "line-through text-slate-400 dark:text-slate-500" : "text-slate-800 dark:text-slate-200"
                       }`}
                     >
                       {todo.text}
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">{todo.time}</div>
+                    <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">{todo.time}</div>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
                 No tasks scheduled yet.
               </div>
             )}
@@ -1736,13 +1734,13 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Inbox Messages (4 cols) */}
-        <div className="lg:col-span-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between pb-3">
-            <h2 className="text-sm font-bold text-slate-900">Recent Messages</h2>
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Recent Messages</h2>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-slate-500 font-medium">All Mails</span>
-              <span className="text-slate-300">|</span>
-              <Link href="/admin/settings#messages" className="text-[11px] font-semibold text-blue-600 hover:underline">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">All Mails</span>
+              <span className="text-slate-300 dark:text-slate-700">|</span>
+              <Link href="/admin/settings#messages" className="text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline">
                 View All
               </Link>
             </div>
@@ -1753,26 +1751,26 @@ export default function AdminDashboardPage() {
               notificationsList.map((notif) => (
                 <div
                   key={notif.id}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex items-start gap-3"
                 >
-                  <div className="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700">
+                  <div className="h-8 w-8 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 flex items-center justify-center text-xs font-bold text-[#3882F6] dark:text-[#60A5FA]">
                     {notif.senderName.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 truncate">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {notif.senderName}
                       </span>
-                      <span className="text-[9.5px] text-slate-400">{notif.timeStr}</span>
+                      <span className="text-[9.5px] text-slate-400 dark:text-slate-500">{notif.timeStr}</span>
                     </div>
-                    <p className="text-[11px] text-slate-600 truncate mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate mt-0.5">
                       {notif.message}
                     </p>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="text-center py-8 text-xs text-slate-400">
+              <div className="text-center py-8 text-xs text-slate-400 dark:text-slate-500">
                 No unread messages in inbox
               </div>
             )}
@@ -1780,10 +1778,10 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Student Activity Stream (4 cols) */}
-        <div className="lg:col-span-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between pb-3">
-            <h2 className="text-sm font-bold text-slate-900">System Activity</h2>
-            <span className="text-[11px] text-slate-500 font-medium">Audit Events</span>
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">System Activity</h2>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Audit Events</span>
           </div>
 
           <div className="space-y-3 pt-1">
@@ -1791,26 +1789,26 @@ export default function AdminDashboardPage() {
               studentActivities.map((act) => (
                 <div
                   key={act.id}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start gap-3"
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex items-start gap-3"
                 >
-                  <div className="h-8 w-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold">
+                  <div className="h-8 w-8 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center text-xs font-bold">
                     🎯
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-900 truncate">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {act.title}
                       </span>
-                      <span className="text-[9.5px] text-slate-400">{act.timeAgo}</span>
+                      <span className="text-[9.5px] text-slate-400 dark:text-slate-500">{act.timeAgo}</span>
                     </div>
-                    <p className="text-[11px] text-slate-600 truncate mt-0.5">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate mt-0.5">
                       {act.description}
                     </p>
                   </div>
                 </div>
               ))
             ) : (
-              <div className="text-center py-8 text-xs text-slate-400">
+              <div className="text-center py-8 text-xs text-slate-400 dark:text-slate-500">
                 No system activity logged in audit records
               </div>
             )}
@@ -1868,13 +1866,13 @@ export default function AdminDashboardPage() {
                     value={supportSubject}
                     onChange={(e) => setSupportSubject(e.target.value)}
                     placeholder="Subject..."
-                    className="sm:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
+                    className="sm:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#3882F6]"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <select
                       value={supportCategory}
                       onChange={(e) => setSupportCategory(e.target.value)}
-                      className="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
+                      className="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#3882F6]"
                     >
                       <option value="Support">Support</option>
                       <option value="Billing">Billing</option>
@@ -1883,7 +1881,7 @@ export default function AdminDashboardPage() {
                     <select
                       value={supportPriority}
                       onChange={(e) => setSupportPriority(e.target.value as any)}
-                      className="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
+                      className="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#3882F6]"
                     >
                       <option value="normal">Normal</option>
                       <option value="high">High</option>
@@ -1897,13 +1895,13 @@ export default function AdminDashboardPage() {
                   value={supportBody}
                   onChange={(e) => setSupportBody(e.target.value)}
                   placeholder="Describe your request or question..."
-                  className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
+                  className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#3882F6]"
                 />
                 <div className="flex justify-end">
                   <button
                     type="submit"
                     disabled={sendingSupport}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
                   >
                     {sendingSupport ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1945,7 +1943,7 @@ export default function AdminDashboardPage() {
                           key={rep.id}
                           className={`rounded-xl p-3 text-xs ${
                             rep.sender_role === "superadmin"
-                              ? "bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/60"
+                              ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/30 dark:border-[#3882F6]/40"
                               : "bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700"
                           }`}
                         >
@@ -1966,12 +1964,12 @@ export default function AdminDashboardPage() {
                             setFollowUpDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))
                           }
                           placeholder="Write a follow-up reply..."
-                          className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100"
+                          className="flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#3882F6]"
                         />
                         <button
                           type="button"
                           onClick={() => handleFollowUpSupportReply(t.id)}
-                          className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer transition-colors"
                         >
                           Reply
                         </button>

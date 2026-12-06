@@ -49,10 +49,10 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
     schoolType: "university",
     portalBadge: "University Student Portal",
     badgeClasses:
-      "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/80",
-    accentGradient: "from-blue-600 via-indigo-600 to-sky-600",
+      "bg-[#EFF6FF] text-[#3882F6] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
+    accentGradient: "from-[#2563EB] via-[#3882F6] to-[#60A5FA]",
     activeNavClasses:
-      "bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 font-semibold shadow-xs",
+      "bg-[#3882F6] text-white font-semibold shadow-sm shadow-[#3882F6]/25",
     learnerSingular: "Student",
     idLabel: "Matric Number",
     unitLabel: "Department",
@@ -180,10 +180,10 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
     schoolType: "high_school",
     portalBadge: "High School Student Portal",
     badgeClasses:
-      "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80",
-    accentGradient: "from-emerald-600 via-teal-600 to-cyan-600",
+      "bg-[#EFF6FF] text-[#3882F6] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
+    accentGradient: "from-[#3882F6] via-[#60A5FA] to-[#93C5FD]",
     activeNavClasses:
-      "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold shadow-xs",
+      "bg-[#3882F6] text-white font-semibold shadow-sm shadow-[#3882F6]/25",
     learnerSingular: "Student",
     idLabel: "Index / Admission #",
     unitLabel: "Class / Form",
@@ -303,10 +303,10 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
     schoolType: "vocational",
     portalBadge: "Vocational Trainee Portal",
     badgeClasses:
-      "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/80",
-    accentGradient: "from-amber-600 via-orange-600 to-yellow-600",
+      "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
+    accentGradient: "from-[#2563EB] via-[#3882F6] to-[#60A5FA]",
     activeNavClasses:
-      "bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-semibold shadow-xs",
+      "bg-[#3882F6] text-white font-semibold shadow-sm shadow-[#3882F6]/25",
     learnerSingular: "Trainee",
     idLabel: "Trainee ID",
     unitLabel: "Trade Class / Workshop",

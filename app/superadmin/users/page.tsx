@@ -408,7 +408,7 @@ export default function SuperAdminUsersPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] dark:text-[#60A5FA] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -421,7 +421,7 @@ export default function SuperAdminUsersPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={openProvisionModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Provision User</span>
@@ -432,7 +432,7 @@ export default function SuperAdminUsersPage() {
             className="p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition-colors shadow-2xs cursor-pointer"
             title="Refresh list"
           >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-[#3882F6]" : ""}`} />
           </button>
         </div>
       </div>
@@ -446,7 +446,7 @@ export default function SuperAdminUsersPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, email, role, or school..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
           />
         </div>
 
@@ -454,7 +454,7 @@ export default function SuperAdminUsersPage() {
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer shadow-2xs"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer shadow-2xs"
           >
             <option value="all">All Roles</option>
             {ROLE_OPTIONS.map((r) => (
@@ -467,7 +467,7 @@ export default function SuperAdminUsersPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer shadow-2xs"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer shadow-2xs"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -485,7 +485,7 @@ export default function SuperAdminUsersPage() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-2 text-slate-400">
-            <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#3882F6]" />
             <span className="text-xs">Loading directory records...</span>
           </div>
         ) : filtered.length === 0 ? (
@@ -500,7 +500,7 @@ export default function SuperAdminUsersPage() {
             {!searchTerm && roleFilter === "all" && statusFilter === "all" && (
               <button
                 onClick={openProvisionModal}
-                className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 <span>Provision First User</span>
@@ -527,14 +527,14 @@ export default function SuperAdminUsersPage() {
                     <tr key={u.id} className="hover:bg-slate-50/60 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#3882F6] to-[#60A5FA] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
                             {u.full_name?.slice(0, 2).toUpperCase() || "US"}
                           </div>
                           <div className="min-w-0">
                             <div className="font-semibold text-slate-900 truncate flex items-center gap-1.5">
                               <span>{u.full_name}</span>
                               {isSuperAdmin(u) && (
-                                <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                                <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25">
                                   MASTER
                                 </span>
                               )}
@@ -546,7 +546,7 @@ export default function SuperAdminUsersPage() {
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-semibold uppercase">
+                        <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 font-semibold uppercase">
                           {u.role.replace(/_/g, " ")}
                         </span>
                       </td>
@@ -589,7 +589,7 @@ export default function SuperAdminUsersPage() {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => openManageModal(u)}
-                          className="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] dark:bg-[#3882F6]/15 dark:hover:bg-[#3882F6]/25 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 text-[11px] font-semibold transition-colors cursor-pointer"
                         >
                           Manage
                         </button>
@@ -610,14 +610,14 @@ export default function SuperAdminUsersPage() {
             {/* Header */}
             <div className="p-5 border-b border-slate-100 flex items-start justify-between bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
+                <div className="h-11 w-11 rounded-full bg-gradient-to-tr from-[#3882F6] to-[#60A5FA] text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                   {selectedUser.full_name?.slice(0, 2).toUpperCase() || "US"}
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                     <span>{selectedUser.full_name}</span>
                     {isSuperAdmin(selectedUser) && (
-                      <span className="px-2 py-0.5 text-[9px] font-bold bg-purple-50 text-purple-700 border border-purple-200 rounded-full">
+                      <span className="px-2 py-0.5 text-[9px] font-bold bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 rounded-full">
                         PROTECTED
                       </span>
                     )}
@@ -642,7 +642,7 @@ export default function SuperAdminUsersPage() {
                 }}
                 className={`px-3 py-2 text-xs font-semibold border-b-2 cursor-pointer transition-colors ${
                   activeTab === "overview"
-                    ? "border-blue-600 text-blue-600"
+                    ? "border-[#3882F6] text-[#3882F6] dark:text-[#60A5FA]"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -655,7 +655,7 @@ export default function SuperAdminUsersPage() {
                 }}
                 className={`px-3 py-2 text-xs font-semibold border-b-2 cursor-pointer transition-colors ${
                   activeTab === "edit"
-                    ? "border-blue-600 text-blue-600"
+                    ? "border-[#3882F6] text-[#3882F6] dark:text-[#60A5FA]"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -668,7 +668,7 @@ export default function SuperAdminUsersPage() {
                 }}
                 className={`px-3 py-2 text-xs font-semibold border-b-2 cursor-pointer transition-colors ${
                   activeTab === "security"
-                    ? "border-blue-600 text-blue-600"
+                    ? "border-[#3882F6] text-[#3882F6] dark:text-[#60A5FA]"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -816,7 +816,7 @@ export default function SuperAdminUsersPage() {
                       value={editFullName}
                       onChange={(e) => setEditFullName(e.target.value)}
                       required
-                      className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -844,7 +844,7 @@ export default function SuperAdminUsersPage() {
                       value={editPhone}
                       onChange={(e) => setEditPhone(e.target.value)}
                       placeholder="+233 XX XXX XXXX"
-                      className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -857,7 +857,7 @@ export default function SuperAdminUsersPage() {
                         <select
                           value={editRole}
                           onChange={(e) => setEditRole(e.target.value)}
-                          className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                          className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                         >
                           {ROLE_OPTIONS.filter((r) => r.code !== "superadmin").map((r) => (
                             <option key={r.code} value={r.code}>
@@ -874,7 +874,7 @@ export default function SuperAdminUsersPage() {
                         <select
                           value={editSchoolId}
                           onChange={(e) => setEditSchoolId(e.target.value)}
-                          className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                          className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                         >
                           <option value="">No School Assigned (Unassigned)</option>
                           {schools.map((s) => (
@@ -891,7 +891,7 @@ export default function SuperAdminUsersPage() {
                     <button
                       type="submit"
                       disabled={actionLoading}
-                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors disabled:opacity-50"
                     >
                       {actionLoading ? "Saving..." : "Save Profile Changes"}
                     </button>
@@ -902,11 +902,11 @@ export default function SuperAdminUsersPage() {
               {/* TAB 3: SECURITY & PASSWORD */}
               {activeTab === "security" && (
                 <form onSubmit={handleResetPassword} className="space-y-4">
-                  <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
-                    <KeyRound className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+                  <div className="p-4 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 flex items-start gap-3">
+                    <KeyRound className="h-5 w-5 text-[#3882F6] dark:text-[#60A5FA] shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-xs font-bold text-slate-800">Direct Password Reset</h4>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">Direct Password Reset</h4>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                         Set a new password directly for this user. The new credentials will apply immediately across both local virtual storage and authenticated sessions.
                       </p>
                     </div>
@@ -922,7 +922,7 @@ export default function SuperAdminUsersPage() {
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Minimum 6 characters..."
                       required
-                      className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs font-mono"
+                      className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs font-mono"
                     />
                   </div>
 
@@ -930,7 +930,7 @@ export default function SuperAdminUsersPage() {
                     <button
                       type="submit"
                       disabled={actionLoading || !newPassword}
-                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs cursor-pointer transition-colors disabled:opacity-50"
                     >
                       {actionLoading ? "Resetting..." : "Update Password"}
                     </button>
@@ -942,12 +942,12 @@ export default function SuperAdminUsersPage() {
               {activeTab === "danger" && (
                 <div className="space-y-4">
                   {isSuperAdmin(selectedUser) ? (
-                    <div className="p-4 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900">
+                    <div className="p-4 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 text-xs text-slate-900 dark:text-slate-100">
                       <p className="font-bold flex items-center gap-1.5">
-                        <Shield className="h-4 w-4 text-purple-600" />
+                        <Shield className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
                         Master Super Administrator Protected
                       </p>
-                      <p className="mt-1 text-purple-700 text-[11px]">
+                      <p className="mt-1 text-slate-700 dark:text-slate-300 text-[11px]">
                         The primary super administrator account cannot be deleted or suspended. This safety guard guarantees continuous platform accessibility.
                       </p>
                     </div>
@@ -1010,7 +1010,7 @@ export default function SuperAdminUsersPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center font-bold">
                   <Plus className="h-5 w-5" />
                 </div>
                 <div>
@@ -1058,7 +1058,7 @@ export default function SuperAdminUsersPage() {
                   placeholder="e.g. Dr. Kwesi Appiah"
                   value={provisionFullName}
                   onChange={(e) => setProvisionFullName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1073,7 +1073,7 @@ export default function SuperAdminUsersPage() {
                     placeholder="e.g. kwesi.appiah@university.edu.gh"
                     value={provisionEmail}
                     onChange={(e) => setProvisionEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6]"
                   />
                 </div>
 
@@ -1086,7 +1086,7 @@ export default function SuperAdminUsersPage() {
                     placeholder="e.g. +233 24 123 4567"
                     value={provisionPhone}
                     onChange={(e) => setProvisionPhone(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6]"
                   />
                 </div>
               </div>
@@ -1100,7 +1100,7 @@ export default function SuperAdminUsersPage() {
                   placeholder="Defaults to Pass@123456"
                   value={provisionPassword}
                   onChange={(e) => setProvisionPassword(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-mono focus:bg-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-mono focus:bg-white focus:outline-none focus:border-[#3882F6]"
                 />
                 <p className="text-[10.5px] text-slate-400 mt-1">
                   Leave blank to auto-assign default temporary password: <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-600 font-mono text-[10px]">Pass@123456</code>
@@ -1115,7 +1115,7 @@ export default function SuperAdminUsersPage() {
                   <select
                     value={provisionRole}
                     onChange={(e) => setProvisionRole(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer"
                   >
                     {ROLE_OPTIONS.map((r) => (
                       <option key={r.code} value={r.code}>
@@ -1132,7 +1132,7 @@ export default function SuperAdminUsersPage() {
                   <select
                     value={provisionSchoolId}
                     onChange={(e) => setProvisionSchoolId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer"
                   >
                     <option value="">UMS Central Platform (Global)</option>
                     {schools.map((s) => (
@@ -1165,7 +1165,7 @@ export default function SuperAdminUsersPage() {
                 <button
                   type="submit"
                   disabled={provisionLoading}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
                 >
                   {provisionLoading ? (
                     <>

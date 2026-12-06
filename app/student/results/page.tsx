@@ -76,7 +76,7 @@ export default function UniversityResultsTranscriptPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-xs cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Print Transcript</span>
@@ -89,9 +89,9 @@ export default function UniversityResultsTranscriptPage() {
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5">
           <div className="text-xs font-semibold text-slate-500 flex items-center justify-between">
             <span>Cumulative CGPA</span>
-            <Award className="h-4 w-4 text-indigo-600" />
+            <Award className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
-          <div className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1.5">
+          <div className="text-2xl font-extrabold text-[#3882F6] dark:text-[#60A5FA] mt-1.5">
             {cumulativeGpa.toFixed(2)}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">Out of 4.00 scale</div>
@@ -100,7 +100,7 @@ export default function UniversityResultsTranscriptPage() {
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5">
           <div className="text-xs font-semibold text-slate-500 flex items-center justify-between">
             <span>Filtered Semester GPA</span>
-            <TrendingUp className="h-4 w-4 text-blue-600" />
+            <TrendingUp className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1.5">
             {termGpa.toFixed(2)}
@@ -181,7 +181,7 @@ export default function UniversityResultsTranscriptPage() {
                       {Number(g.total_score ?? 0)}
                     </td>
                     <td className="px-4 py-3.5 text-center">
-                      <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 font-bold">
                         {g.grade_letter}
                       </span>
                     </td>

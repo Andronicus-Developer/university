@@ -424,7 +424,7 @@ export default function SuperAdminRolesPage() {
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link
               href="/superadmin/dashboard"
-              className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+              className="text-[#3882F6] dark:text-[#60A5FA] hover:text-[#2563EB] hover:underline cursor-pointer"
             >
               Super Admin
             </Link>
@@ -448,7 +448,7 @@ export default function SuperAdminRolesPage() {
             className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition-colors shadow-2xs cursor-pointer"
             title="Refresh Directory"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin text-[#3882F6]" : ""}`} />
           </button>
 
           {activeTab === "roles" ? (
@@ -465,7 +465,7 @@ export default function SuperAdminRolesPage() {
                 });
                 setShowCreateRoleModal(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Custom Role</span>
@@ -476,7 +476,7 @@ export default function SuperAdminRolesPage() {
                 setPermForm({ id: "", code: "", module: "General", description: "" });
                 setShowCreatePermModal(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Permission</span>
@@ -517,7 +517,7 @@ export default function SuperAdminRolesPage() {
           onClick={() => setActiveTab("roles")}
           className={`pb-3 text-xs font-bold transition-all relative flex items-center gap-2 cursor-pointer ${
             activeTab === "roles"
-              ? "text-blue-600 border-b-2 border-blue-600"
+              ? "text-[#3882F6] dark:text-[#60A5FA] border-b-2 border-[#3882F6]"
               : "text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -529,7 +529,7 @@ export default function SuperAdminRolesPage() {
           onClick={() => setActiveTab("permissions")}
           className={`pb-3 text-xs font-bold transition-all relative flex items-center gap-2 cursor-pointer ${
             activeTab === "permissions"
-              ? "text-blue-600 border-b-2 border-blue-600"
+              ? "text-[#3882F6] dark:text-[#60A5FA] border-b-2 border-[#3882F6]"
               : "text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -548,7 +548,7 @@ export default function SuperAdminRolesPage() {
             <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
               <div className="flex items-center justify-between text-slate-500 text-xs">
                 <span>Total Governed Roles</span>
-                <ShieldCheck className="h-4 w-4 text-blue-600" />
+                <ShieldCheck className="h-4 w-4 text-[#3882F6]" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-2">{roles.length}</div>
               <div className="text-[11px] text-slate-500 mt-1">Multi-tenant role catalogue</div>
@@ -557,7 +557,7 @@ export default function SuperAdminRolesPage() {
             <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
               <div className="flex items-center justify-between text-slate-500 text-xs">
                 <span>Core System Roles</span>
-                <Lock className="h-4 w-4 text-indigo-600" />
+                <Lock className="h-4 w-4 text-[#60A5FA]" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-2">
                 {roles.filter((r) => r.is_system_role).length}
@@ -568,7 +568,7 @@ export default function SuperAdminRolesPage() {
             <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
               <div className="flex items-center justify-between text-slate-500 text-xs">
                 <span>Custom Defined Roles</span>
-                <Sparkles className="h-4 w-4 text-purple-600" />
+                <Sparkles className="h-4 w-4 text-[#3882F6]" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-2">
                 {roles.filter((r) => !r.is_system_role).length}
@@ -597,7 +597,7 @@ export default function SuperAdminRolesPage() {
                 value={searchRole}
                 onChange={(e) => setSearchRole(e.target.value)}
                 placeholder="Search role by name, code, or description..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
               />
             </div>
 
@@ -637,7 +637,7 @@ export default function SuperAdminRolesPage() {
                   onClick={() => setRoleViewMode("table")}
                   className={`p-1 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     roleViewMode === "table"
-                      ? "bg-white text-blue-700 shadow-2xs"
+                      ? "bg-white text-[#3882F6] shadow-2xs"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                   title="Arranged in a tabular format"
@@ -650,7 +650,7 @@ export default function SuperAdminRolesPage() {
                   onClick={() => setRoleViewMode("grid")}
                   className={`p-1 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     roleViewMode === "grid"
-                      ? "bg-white text-blue-700 shadow-2xs"
+                      ? "bg-white text-[#3882F6] shadow-2xs"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                   title="Arranged in card grid format"
@@ -665,7 +665,7 @@ export default function SuperAdminRolesPage() {
           {/* Roles Display: Tabular Format (Default) or Grid */}
           {loading ? (
             <div className="p-12 text-center bg-white rounded-2xl border border-slate-200">
-              <Loader2 className="h-8 w-8 animate-spin text-blue-600 mx-auto mb-2" />
+              <Loader2 className="h-8 w-8 animate-spin text-[#3882F6] mx-auto mb-2" />
               <p className="text-xs text-slate-500">Loading RBAC roles and permissions...</p>
             </div>
           ) : filteredRoles.length === 0 ? (
@@ -703,9 +703,9 @@ export default function SuperAdminRolesPage() {
                               <div
                                 className={`h-9 w-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs ${
                                   r.code === "superadmin"
-                                    ? "bg-purple-100 text-purple-700 border border-purple-200"
+                                    ? "bg-[#EFF6FF] dark:bg-[#3882F6]/20 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/30"
                                     : r.is_system_role
-                                    ? "bg-blue-100 text-blue-700 border border-blue-200"
+                                    ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] border border-[#3882F6]/25"
                                     : "bg-emerald-100 text-emerald-700 border border-emerald-200"
                                 }`}
                               >
@@ -713,7 +713,7 @@ export default function SuperAdminRolesPage() {
                               </div>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="font-bold text-slate-900 hover:text-blue-600 transition-colors text-[13px]">
+                                  <span className="font-bold text-slate-900 hover:text-[#3882F6] transition-colors text-[13px]">
                                     {r.name}
                                   </span>
                                   <span className="font-mono text-[10px] font-extrabold text-slate-700 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded-full">
@@ -727,7 +727,7 @@ export default function SuperAdminRolesPage() {
                           {/* Role Type */}
                           <td className="py-3.5 px-3">
                             {r.is_system_role ? (
-                              <span className="inline-flex items-center gap-1 text-[10.5px] font-extrabold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                              <span className="inline-flex items-center gap-1 text-[10.5px] font-extrabold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25">
                                 <Lock className="h-2.5 w-2.5" />
                                 System
                               </span>
@@ -757,7 +757,7 @@ export default function SuperAdminRolesPage() {
 
                           {/* Permissions Count */}
                           <td className="py-3.5 px-3 text-center">
-                            <span className="inline-flex items-center font-bold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg text-xs">
+                            <span className="inline-flex items-center font-bold text-[#3882F6] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 px-2.5 py-1 rounded-lg text-xs">
                               {r.permissions_count} Perms
                             </span>
                           </td>
@@ -775,7 +775,7 @@ export default function SuperAdminRolesPage() {
                             <div className="flex items-center justify-end gap-1.5">
                               <button
                                 onClick={() => openEditRole(r)}
-                                className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#3882F6] text-slate-700 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                                 title="Edit Role Scope & Permissions"
                               >
                                 <Edit2 className="h-3.5 w-3.5" />
@@ -815,7 +815,7 @@ export default function SuperAdminRolesPage() {
                 </span>
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1.5 text-[11px]">
-                    <span className="h-2 w-2 rounded-full bg-blue-500" />
+                    <span className="h-2 w-2 rounded-full bg-[#3882F6]" />
                     <span>{roles.filter((r) => r.is_system_role).length} System Roles</span>
                   </span>
                   <span className="flex items-center gap-1.5 text-[11px]">
@@ -833,7 +833,7 @@ export default function SuperAdminRolesPage() {
               {filteredRoles.map((r) => (
                 <div
                   key={r.id}
-                  className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                  className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-[#60A5FA] hover:shadow-md transition-all flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -841,9 +841,9 @@ export default function SuperAdminRolesPage() {
                         <div
                           className={`h-9 w-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
                             r.code === "superadmin"
-                              ? "bg-purple-50 text-purple-600 border border-purple-100"
+                              ? "bg-[#EFF6FF] dark:bg-[#3882F6]/20 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/30"
                               : r.is_system_role
-                              ? "bg-blue-50 text-blue-600 border border-blue-100"
+                              ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] border border-[#3882F6]/25"
                               : "bg-emerald-50 text-emerald-600 border border-emerald-100"
                           }`}
                         >
@@ -855,7 +855,7 @@ export default function SuperAdminRolesPage() {
                               {r.code}
                             </span>
                             {r.is_system_role ? (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 flex items-center gap-1">
                                 <Lock className="h-2.5 w-2.5" />
                                 System
                               </span>
@@ -872,7 +872,7 @@ export default function SuperAdminRolesPage() {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => openEditRole(r)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-[#3882F6] hover:bg-[#EFF6FF] transition-colors cursor-pointer"
                           title="Edit Role & Permissions"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
@@ -911,7 +911,7 @@ export default function SuperAdminRolesPage() {
 
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-100 text-[11px]">
+                      <span className="font-semibold text-[#3882F6] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#3882F6]/15 px-2 py-0.5 rounded-md border border-[#3882F6]/25 text-[11px]">
                         {r.permissions_count} Permissions
                       </span>
                       <span className="text-[11px] text-slate-500 flex items-center gap-1">
@@ -922,7 +922,7 @@ export default function SuperAdminRolesPage() {
 
                     <button
                       onClick={() => openEditRole(r)}
-                      className="text-slate-600 hover:text-blue-600 font-semibold text-[11px] flex items-center gap-1 cursor-pointer"
+                      className="text-slate-600 hover:text-[#3882F6] font-semibold text-[11px] flex items-center gap-1 cursor-pointer"
                     >
                       <span>Edit Scope</span>
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -945,7 +945,7 @@ export default function SuperAdminRolesPage() {
             <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
               <div className="flex items-center justify-between text-slate-500 text-xs">
                 <span>Granular Permissions</span>
-                <KeyRound className="h-4 w-4 text-indigo-600" />
+                <KeyRound className="h-4 w-4 text-[#3882F6]" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-2">{permissions.length}</div>
               <div className="text-[11px] text-slate-500 mt-1">Section 4.1 permission matrix</div>
@@ -954,7 +954,7 @@ export default function SuperAdminRolesPage() {
             <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
               <div className="flex items-center justify-between text-slate-500 text-xs">
                 <span>Functional Modules</span>
-                <Layers className="h-4 w-4 text-blue-600" />
+                <Layers className="h-4 w-4 text-[#60A5FA]" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-2">{uniqueModules.length}</div>
               <div className="text-[11px] text-slate-500 mt-1">Domain security boundaries</div>
@@ -974,7 +974,7 @@ export default function SuperAdminRolesPage() {
             <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
               <div className="flex items-center justify-between text-slate-500 text-xs">
                 <span>Active Role Bindings</span>
-                <Users className="h-4 w-4 text-purple-600" />
+                <Users className="h-4 w-4 text-[#3882F6]" />
               </div>
               <div className="text-2xl font-bold text-slate-900 mt-2">
                 {permissions.reduce((acc, p) => acc + (p.roles_count || 0), 0)}
@@ -992,7 +992,7 @@ export default function SuperAdminRolesPage() {
                 value={searchPerm}
                 onChange={(e) => setSearchPerm(e.target.value)}
                 placeholder="Search permission code or description..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
               />
             </div>
 
@@ -1001,7 +1001,7 @@ export default function SuperAdminRolesPage() {
               <select
                 value={selectedModule}
                 onChange={(e) => setSelectedModule(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-blue-500"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6]"
               >
                 <option value="all">All Modules ({permissions.length})</option>
                 {uniqueModules.map((m) => (
@@ -1030,7 +1030,7 @@ export default function SuperAdminRolesPage() {
                   {loading ? (
                     <tr>
                       <td colSpan={5} className="py-8 text-center text-slate-400">
-                        <Loader2 className="h-6 w-6 animate-spin mx-auto mb-2 text-blue-600" />
+                        <Loader2 className="h-6 w-6 animate-spin mx-auto mb-2 text-[#3882F6]" />
                         Loading permissions registry...
                       </td>
                     </tr>
@@ -1055,7 +1055,7 @@ export default function SuperAdminRolesPage() {
                           {p.description || "Grants functional access within domain."}
                         </td>
                         <td className="py-3 px-4 text-center font-semibold text-slate-700">
-                          <span className="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 text-[11px]">
+                          <span className="inline-block px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 text-[11px]">
                             {p.roles_count || 0} roles
                           </span>
                         </td>
@@ -1063,7 +1063,7 @@ export default function SuperAdminRolesPage() {
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => openEditPerm(p)}
-                              className="p-1.5 rounded-lg hover:bg-blue-50 text-slate-500 hover:text-blue-600 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg hover:bg-[#EFF6FF] text-slate-500 hover:text-[#3882F6] transition-colors cursor-pointer"
                               title="Edit Permission"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
@@ -1095,7 +1095,7 @@ export default function SuperAdminRolesPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center font-bold">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <div>
@@ -1125,7 +1125,7 @@ export default function SuperAdminRolesPage() {
                     placeholder="e.g. exams_officer"
                     value={roleForm.code}
                     onChange={(e) => setRoleForm({ ...roleForm, code: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-[#3882F6]"
                   />
                   <p className="text-[10px] text-slate-400 mt-1">Lowercase alphanumeric with underscores</p>
                 </div>
@@ -1140,7 +1140,7 @@ export default function SuperAdminRolesPage() {
                     placeholder="e.g. Examinations Officer"
                     value={roleForm.name}
                     onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                   />
                 </div>
               </div>
@@ -1152,7 +1152,7 @@ export default function SuperAdminRolesPage() {
                   placeholder="Summarize the core duties and authority of this role..."
                   value={roleForm.description}
                   onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1163,7 +1163,7 @@ export default function SuperAdminRolesPage() {
                   placeholder="e.g. No direct access to financial transactions; marks lock upon senate submission"
                   value={roleForm.typical_restrictions}
                   onChange={(e) => setRoleForm({ ...roleForm, typical_restrictions: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1182,7 +1182,7 @@ export default function SuperAdminRolesPage() {
                           permission_ids: permissions.map((p) => p.id),
                         })
                       }
-                      className="text-blue-600 hover:underline cursor-pointer"
+                      className="text-[#3882F6] dark:text-[#60A5FA] hover:underline cursor-pointer"
                     >
                       Select All
                     </button>
@@ -1207,7 +1207,7 @@ export default function SuperAdminRolesPage() {
                           <button
                             type="button"
                             onClick={() => toggleModulePermissions(modName)}
-                            className="text-[10px] text-blue-600 hover:underline font-medium cursor-pointer"
+                            className="text-[10px] text-[#3882F6] dark:text-[#60A5FA] hover:underline font-medium cursor-pointer"
                           >
                             {allSelected ? "Deselect All" : "Select All"}
                           </button>
@@ -1220,7 +1220,7 @@ export default function SuperAdminRolesPage() {
                                 key={p.id}
                                 className={`flex items-start gap-2 p-1.5 rounded-lg border text-[11px] cursor-pointer transition-all ${
                                   checked
-                                    ? "bg-blue-50/80 border-blue-200 text-blue-900 font-medium"
+                                    ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 border-[#3882F6]/30 text-slate-900 dark:text-white font-medium"
                                     : "bg-white border-slate-200/70 text-slate-600 hover:bg-slate-50"
                                 }`}
                               >
@@ -1228,7 +1228,7 @@ export default function SuperAdminRolesPage() {
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => togglePermission(p.id)}
-                                  className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                                  className="mt-0.5 rounded accent-[#3882F6]"
                                 />
                                 <div className="min-w-0">
                                   <div className="font-mono truncate">{p.code}</div>
@@ -1255,7 +1255,7 @@ export default function SuperAdminRolesPage() {
                 <button
                   type="submit"
                   disabled={isSubmittingRole}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
                 >
                   {isSubmittingRole && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Save & Provision Role</span>
@@ -1274,12 +1274,12 @@ export default function SuperAdminRolesPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center font-bold">
                   <Edit2 className="h-4 w-4" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">
-                    Edit Role: <span className="text-blue-600 font-mono">{roleForm.code}</span>
+                    Edit Role: <span className="text-[#3882F6] dark:text-[#60A5FA] font-mono">{roleForm.code}</span>
                   </h3>
                   <p className="text-[11px] text-slate-500">
                     Update role identity and adjust granular permission assignments
@@ -1316,7 +1316,7 @@ export default function SuperAdminRolesPage() {
                     required
                     value={roleForm.name}
                     onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                   />
                 </div>
               </div>
@@ -1327,7 +1327,7 @@ export default function SuperAdminRolesPage() {
                   rows={2}
                   value={roleForm.description}
                   onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1337,7 +1337,7 @@ export default function SuperAdminRolesPage() {
                   type="text"
                   value={roleForm.typical_restrictions}
                   onChange={(e) => setRoleForm({ ...roleForm, typical_restrictions: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1356,7 +1356,7 @@ export default function SuperAdminRolesPage() {
                           permission_ids: permissions.map((p) => p.id),
                         })
                       }
-                      className="text-blue-600 hover:underline cursor-pointer"
+                      className="text-[#3882F6] dark:text-[#60A5FA] hover:underline cursor-pointer"
                     >
                       Select All
                     </button>
@@ -1381,7 +1381,7 @@ export default function SuperAdminRolesPage() {
                           <button
                             type="button"
                             onClick={() => toggleModulePermissions(modName)}
-                            className="text-[10px] text-blue-600 hover:underline font-medium cursor-pointer"
+                            className="text-[10px] text-[#3882F6] dark:text-[#60A5FA] hover:underline font-medium cursor-pointer"
                           >
                             {allSelected ? "Deselect All" : "Select All"}
                           </button>
@@ -1394,7 +1394,7 @@ export default function SuperAdminRolesPage() {
                                 key={p.id}
                                 className={`flex items-start gap-2 p-1.5 rounded-lg border text-[11px] cursor-pointer transition-all ${
                                   checked
-                                    ? "bg-blue-50/80 border-blue-200 text-blue-900 font-medium"
+                                    ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 border-[#3882F6]/30 text-slate-900 dark:text-white font-medium"
                                     : "bg-white border-slate-200/70 text-slate-600 hover:bg-slate-50"
                                 }`}
                               >
@@ -1402,7 +1402,7 @@ export default function SuperAdminRolesPage() {
                                   type="checkbox"
                                   checked={checked}
                                   onChange={() => togglePermission(p.id)}
-                                  className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                                  className="mt-0.5 rounded accent-[#3882F6]"
                                 />
                                 <div className="min-w-0">
                                   <div className="font-mono truncate">{p.code}</div>
@@ -1429,7 +1429,7 @@ export default function SuperAdminRolesPage() {
                 <button
                   type="submit"
                   disabled={isSubmittingRole}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
                 >
                   {isSubmittingRole && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Save Changes</span>
@@ -1503,7 +1503,7 @@ export default function SuperAdminRolesPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center font-bold">
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <div>
@@ -1530,7 +1530,7 @@ export default function SuperAdminRolesPage() {
                   placeholder="e.g. scholarship.award.approve"
                   value={permForm.code}
                   onChange={(e) => setPermForm({ ...permForm, code: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-[#3882F6]"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">
                   Format: `domain.entity.action` (e.g. `results.marks.submit`)
@@ -1547,7 +1547,7 @@ export default function SuperAdminRolesPage() {
                   placeholder="e.g. Finance, Admissions, Registry"
                   value={permForm.module}
                   onChange={(e) => setPermForm({ ...permForm, module: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1558,7 +1558,7 @@ export default function SuperAdminRolesPage() {
                   placeholder="State the exact capability and boundary of this permission..."
                   value={permForm.description}
                   onChange={(e) => setPermForm({ ...permForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1573,7 +1573,7 @@ export default function SuperAdminRolesPage() {
                 <button
                   type="submit"
                   disabled={isSubmittingPerm}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
                 >
                   {isSubmittingPerm && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Register Permission</span>
@@ -1592,7 +1592,7 @@ export default function SuperAdminRolesPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center font-bold">
                   <Edit2 className="h-4 w-4" />
                 </div>
                 <div>
@@ -1618,7 +1618,7 @@ export default function SuperAdminRolesPage() {
                   required
                   value={permForm.code}
                   onChange={(e) => setPermForm({ ...permForm, code: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1631,7 +1631,7 @@ export default function SuperAdminRolesPage() {
                   required
                   value={permForm.module}
                   onChange={(e) => setPermForm({ ...permForm, module: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1641,7 +1641,7 @@ export default function SuperAdminRolesPage() {
                   rows={2}
                   value={permForm.description}
                   onChange={(e) => setPermForm({ ...permForm, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -1656,7 +1656,7 @@ export default function SuperAdminRolesPage() {
                 <button
                   type="submit"
                   disabled={isSubmittingPerm}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
                 >
                   {isSubmittingPerm && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Save Permission</span>

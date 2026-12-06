@@ -293,7 +293,7 @@ export default function StudentProfileAndSettingsPage() {
           className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 space-y-4"
         >
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-            <User className="h-4 w-4 text-blue-600" />
+            <User className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Contact &amp; Emergency Details</span>
           </h2>
 
@@ -370,7 +370,7 @@ export default function StudentProfileAndSettingsPage() {
           <button
             type="submit"
             disabled={savingContact}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-bold cursor-pointer"
           >
             {savingContact ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -387,7 +387,7 @@ export default function StudentProfileAndSettingsPage() {
           className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 space-y-4"
         >
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-            <KeyRound className="h-4 w-4 text-indigo-600" />
+            <KeyRound className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Change Account Password</span>
           </h2>
 

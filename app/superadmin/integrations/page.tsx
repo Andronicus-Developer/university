@@ -152,7 +152,7 @@ export default function IntegrationsPage() {
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link
               href="/superadmin/dashboard"
-              className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+              className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
             >
               Super Admin
             </Link>
@@ -186,7 +186,7 @@ export default function IntegrationsPage() {
               setCustomError(null);
               setShowCustomModal(true);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Custom Integration</span>
@@ -280,11 +280,11 @@ export default function IntegrationsPage() {
             return (
               <div
                 key={item.slug}
-                className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+                className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-[#60A5FA] hover:shadow-md transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/20 flex items-center justify-center shrink-0">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap justify-end">
@@ -292,7 +292,7 @@ export default function IntegrationsPage() {
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                             item.mode === "live"
-                              ? "bg-blue-50 text-blue-700 border-blue-200"
+                              ? "bg-[#EFF6FF] text-[#3882F6] border-[#3882F6]/25"
                               : "bg-slate-50 text-slate-600 border-slate-200"
                           }`}
                         >
@@ -314,12 +314,12 @@ export default function IntegrationsPage() {
                         {item.name}
                       </h3>
                       {item.isCustom && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/25">
                           Custom
                         </span>
                       )}
                     </div>
-                    <span className="text-[10.5px] font-semibold text-blue-600">
+                    <span className="text-[10.5px] font-semibold text-[#3882F6]">
                       {item.category}
                     </span>
                   </div>
@@ -340,7 +340,7 @@ export default function IntegrationsPage() {
 
                   <Link
                     href={`/superadmin/integrations/${item.slug}`}
-                    className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700 font-semibold text-[11px] hover:underline"
+                    className="inline-flex items-center gap-1 text-[#3882F6] hover:text-[#2563EB] font-semibold text-[11px] hover:underline"
                   >
                     <span>Settings</span>
                     <ArrowRight className="h-3 w-3" />
@@ -446,7 +446,7 @@ export default function IntegrationsPage() {
                 <button
                   type="submit"
                   disabled={creatingCustom}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
                 >
                   {creatingCustom ? (
                     <>

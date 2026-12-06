@@ -170,13 +170,14 @@ export default function FinanceSettingsPage() {
                 type="checkbox"
                 checked={onlinePaymentsEnabled}
                 onChange={(e) => setOnlinePaymentsEnabled(e.target.checked)}
+                className="accent-[#3882F6]"
               />
               <span>Enable Parent Portal online fee payment submissions</span>
             </label>
             <button
               type="submit"
               disabled={saving === "settings"}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20 font-medium cursor-pointer"
             >
               {saving === "settings" ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />

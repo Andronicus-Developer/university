@@ -218,7 +218,7 @@ export default function SystemAdminsPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -231,7 +231,7 @@ export default function SystemAdminsPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={openAddModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Provision Administrator</span>
@@ -242,7 +242,7 @@ export default function SystemAdminsPage() {
             className="p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition-colors shadow-2xs cursor-pointer"
             title="Refresh list"
           >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-indigo-600" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-[#3882F6]" : ""}`} />
           </button>
         </div>
       </div>
@@ -269,7 +269,7 @@ export default function SystemAdminsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, email, school..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 shadow-2xs"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
           />
         </div>
 
@@ -277,7 +277,7 @@ export default function SystemAdminsPage() {
           <select
             value={selectedUnivFilter}
             onChange={(e) => setSelectedUnivFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-indigo-500 cursor-pointer shadow-2xs"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer shadow-2xs"
           >
             <option value="all">All Schools</option>
             {universities.map((u) => (
@@ -296,7 +296,7 @@ export default function SystemAdminsPage() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-2 text-slate-400">
-            <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#3882F6]" />
             <span className="text-xs">Loading administrators from database...</span>
           </div>
         ) : filtered.length === 0 ? (
@@ -320,7 +320,7 @@ export default function SystemAdminsPage() {
                   <tr key={adm.id} className="hover:bg-slate-50/60 transition-colors">
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
+                        <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-[#3882F6] to-[#60A5FA] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-2xs">
                           {adm.full_name?.slice(0, 2).toUpperCase() || "SA"}
                         </div>
                         <div className="min-w-0">
@@ -331,7 +331,7 @@ export default function SystemAdminsPage() {
                             <span>{adm.email}</span>
                             <button
                               onClick={() => copyToClipboard(adm.email, adm.id)}
-                              className="text-slate-400 hover:text-indigo-600 cursor-pointer"
+                              className="text-slate-400 hover:text-[#3882F6] cursor-pointer"
                               title="Copy email"
                             >
                               {copiedId === adm.id ? (
@@ -373,7 +373,7 @@ export default function SystemAdminsPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => openEditModal(adm)}
-                          className="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#3882F6] text-slate-600 transition-colors cursor-pointer"
                           title="Edit Administrator"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
@@ -408,7 +408,7 @@ export default function SystemAdminsPage() {
           <div className="relative w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-slate-800 animate-in fade-in zoom-in-95 duration-150">
             <div className="h-14 px-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                <ShieldCheck className="h-5 w-5 text-indigo-600" />
+                <ShieldCheck className="h-5 w-5 text-[#3882F6]" />
                 <span>{editingId ? "Edit System Administrator" : "Provision System Administrator"}</span>
               </div>
               <button
@@ -438,7 +438,7 @@ export default function SystemAdminsPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Dr. Kwame Mensah"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-indigo-500 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                   />
                 </div>
 
@@ -452,7 +452,7 @@ export default function SystemAdminsPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="kwame.admin@institution.edu.gh"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-indigo-500 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                   />
                 </div>
 
@@ -466,7 +466,7 @@ export default function SystemAdminsPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={editingId ? "Leave blank to preserve password" : "••••••••••••"}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-indigo-500 shadow-2xs"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                   />
                 </div>
 
@@ -477,7 +477,7 @@ export default function SystemAdminsPage() {
                   <select
                     value={univId}
                     onChange={(e) => setUnivId(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-500 shadow-2xs cursor-pointer"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                   >
                     {universities.map((u) => (
                       <option key={u.id} value={u.id}>
@@ -495,7 +495,7 @@ export default function SystemAdminsPage() {
                     <select
                       value={accountStatus}
                       onChange={(e) => setAccountStatus(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-500 shadow-2xs cursor-pointer"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                     >
                       <option value="active">Active</option>
                       <option value="suspended">Suspended</option>
@@ -511,7 +511,7 @@ export default function SystemAdminsPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+233 24 000 0000"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-indigo-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
                 </div>
@@ -528,7 +528,7 @@ export default function SystemAdminsPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
+                  className="px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
                 >
                   {isSubmitting ? (
                     <>

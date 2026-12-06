@@ -36,10 +36,10 @@ export default function TeacherDashboardPage() {
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
               <Wrench className="h-4 w-4" />
               <span>{data?.school?.name || "Vocational Center"} · Trade Workshop</span>
-              <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-[11px]">
+              <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#93C5FD]/50 text-[11px]">
                 {kpis.workshopName}
               </span>
             </div>
@@ -61,7 +61,7 @@ export default function TeacherDashboardPage() {
             </Link>
             <Link
               href="/teacher/logbooks"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs"
             >
               <NotebookPen className="h-3.5 w-3.5" />
               <span>Review Logbooks</span>
@@ -72,11 +72,11 @@ export default function TeacherDashboardPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Link
             href="/teacher/modules"
-            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-amber-300"
+            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-[#60A5FA] transition-colors"
           >
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>Assigned Trade Workshop</span>
-              <Wrench className="h-4 w-4 text-amber-500" />
+              <Wrench className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             </div>
             <p className="text-lg font-bold text-slate-900 dark:text-white mt-2 truncate">
               {kpis.workshopName}
@@ -86,7 +86,7 @@ export default function TeacherDashboardPage() {
 
           <Link
             href="/teacher/attendance"
-            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-emerald-300"
+            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-emerald-300 transition-colors"
           >
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>Active Trainees</span>
@@ -100,7 +100,7 @@ export default function TeacherDashboardPage() {
 
           <Link
             href="/teacher/logbooks"
-            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-rose-300"
+            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-rose-300 transition-colors"
           >
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>Pending Logbook Sign-Offs</span>
@@ -114,11 +114,11 @@ export default function TeacherDashboardPage() {
 
           <Link
             href="/teacher/competencies"
-            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-indigo-300"
+            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-[#60A5FA] transition-colors"
           >
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span>Modules Taught</span>
-              <ClipboardCheck className="h-4 w-4 text-indigo-500" />
+              <ClipboardCheck className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             </div>
             <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
               {kpis.modulesTaughtCount}
@@ -139,7 +139,7 @@ export default function TeacherDashboardPage() {
                 {data.modulesSummary.map((m: any) => (
                   <div key={m.id} className="py-2.5 flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-bold text-amber-700 dark:text-amber-400 mr-2">
+                      <span className="font-bold text-[#3882F6] dark:text-[#60A5FA] mr-2">
                         {m.code}
                       </span>
                       <span className="font-semibold text-slate-900 dark:text-white">{m.name}</span>
@@ -160,7 +160,7 @@ export default function TeacherDashboardPage() {
               </h2>
               <Link
                 href="/teacher/logbooks"
-                className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+                className="text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
               >
                 Open Sign-Off Queue →
               </Link>
@@ -203,11 +203,11 @@ export default function TeacherDashboardPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
             <School className="h-4 w-4" />
             <span>{data?.school?.name || "High School"} · Teacher Workspace</span>
             {data?.assignedClass?.name && (
-              <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[11px]">
+              <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#93C5FD]/50 text-[11px]">
                 {data.assignedClass.name}
                 {data.isClassTeacher ? " (Class Teacher)" : ""}
               </span>
@@ -231,7 +231,7 @@ export default function TeacherDashboardPage() {
           </Link>
           <Link
             href="/teacher/report-cards"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs"
           >
             <ClipboardCheck className="h-3.5 w-3.5" />
             <span>Enter Term Scores</span>
@@ -242,11 +242,11 @@ export default function TeacherDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href="/teacher/classes"
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-emerald-300"
+          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-[#60A5FA] transition-colors"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Assigned Subjects &amp; Forms</span>
-            <BookOpen className="h-4 w-4 text-emerald-500" />
+            <BookOpen className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
           <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
             {kpis.assignedUnitsCount}
@@ -256,7 +256,7 @@ export default function TeacherDashboardPage() {
 
         <Link
           href="/teacher/attendance"
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-teal-300"
+          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-teal-300 transition-colors"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Total Students</span>
@@ -270,11 +270,11 @@ export default function TeacherDashboardPage() {
 
         <Link
           href="/teacher/timetable"
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-indigo-300"
+          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-[#60A5FA] transition-colors"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Today&apos;s Periods</span>
-            <CalendarDays className="h-4 w-4 text-indigo-500" />
+            <CalendarDays className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
           <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
             {kpis.todaysPeriodsCount}
@@ -284,7 +284,7 @@ export default function TeacherDashboardPage() {
 
         <Link
           href="/teacher/homework"
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-amber-300"
+          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-amber-300 transition-colors"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Active Homework</span>
@@ -312,7 +312,7 @@ export default function TeacherDashboardPage() {
                     <span className="font-bold text-slate-900 dark:text-white">{c.name}</span>
                     <span className="ml-2 text-slate-400 font-mono">({c.code})</span>
                   </div>
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="font-semibold text-[#3882F6] dark:text-[#60A5FA]">
                     {c.studentCount} students
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export default function TeacherDashboardPage() {
             </h2>
             <Link
               href="/teacher/timetable"
-              className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+              className="text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
             >
               Weekly Grid →
             </Link>
@@ -350,7 +350,7 @@ export default function TeacherDashboardPage() {
                       {p.class_name || ""} {p.room ? `· ${p.room}` : ""}
                     </p>
                   </div>
-                  <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="font-mono font-semibold text-[#3882F6] dark:text-[#60A5FA]">
                     {String(p.start_time || "").slice(0, 5)}–{String(p.end_time || "").slice(0, 5)}
                   </span>
                 </div>

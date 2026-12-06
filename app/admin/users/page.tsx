@@ -359,16 +359,16 @@ export default function UsersRBACPage() {
         return "bg-rose-50 text-rose-700 border-rose-200";
       case "vice_chancellor":
       case "registrar":
-        return "bg-purple-50 text-purple-700 border-purple-200";
+        return "bg-[#EFF6FF] text-[#2563EB] border-[#60A5FA]/40";
       case "academic_affairs_officer":
       case "dean":
       case "head_of_department":
-        return "bg-indigo-50 text-indigo-700 border-indigo-200";
+        return "bg-[#EFF6FF] text-[#3882F6] border-[#3882F6]/30";
       case "finance_officer":
         return "bg-cyan-50 text-cyan-700 border-cyan-200";
       case "lecturer":
       case "academic_advisor":
-        return "bg-blue-50 text-blue-700 border-blue-200";
+        return "bg-[#EFF6FF] text-[#1D4ED8] border-[#93C5FD]/50";
       case "librarian":
       case "hostel_officer":
       case "hr_officer":
@@ -388,7 +388,7 @@ export default function UsersRBACPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-            <span className="text-blue-600 font-semibold">Dashboard</span>
+            <span className="text-[#3882F6] font-semibold">Dashboard</span>
             <span className="text-slate-300">/</span>
             <span className="text-slate-700 font-semibold">Security & System</span>
           </div>
@@ -406,13 +406,13 @@ export default function UsersRBACPage() {
             disabled={loading}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin text-[#3882F6]" : ""}`} />
             <span>Sync</span>
           </button>
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm shadow-blue-500/25 transition-all active:scale-[0.98] cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-sm shadow-[#3882F6]/25 transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Create User & Assign Role</span>
@@ -461,14 +461,14 @@ export default function UsersRBACPage() {
         </div>
 
         <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="text-2xl font-black text-blue-600 leading-tight">
+          <div className="text-2xl font-black text-[#3882F6] leading-tight">
             {users.filter((u) => u.role_code === "system_admin" || u.role_code === "registrar").length}
           </div>
           <div className="text-xs font-semibold text-slate-500 mt-1">Administrators</div>
         </div>
 
         <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div className="text-2xl font-black text-purple-600 leading-tight">
+          <div className="text-2xl font-black text-[#2563EB] leading-tight">
             {roles.length}
           </div>
           <div className="text-xs font-semibold text-slate-500 mt-1">RBAC Roles Defined</div>
@@ -485,7 +485,7 @@ export default function UsersRBACPage() {
             placeholder="Search by name, email, or role..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all"
+            className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all"
           />
         </div>
 
@@ -551,7 +551,7 @@ export default function UsersRBACPage() {
                             className="h-9 w-9 rounded-xl object-cover border border-slate-200"
                           />
                         ) : (
-                          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs">
+                          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-[#3882F6] to-[#60A5FA] text-white flex items-center justify-center font-bold text-xs shadow-2xs">
                             {u.full_name.slice(0, 2).toUpperCase()}
                           </div>
                         )}
@@ -607,7 +607,7 @@ export default function UsersRBACPage() {
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           onClick={() => openEditModal(u)}
-                          className="p-1.5 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 border border-transparent hover:border-blue-200 transition-all cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-600 hover:text-[#3882F6] hover:bg-[#EFF6FF] border border-transparent hover:border-[#3882F6]/30 transition-all cursor-pointer"
                           title="Edit User & Reassign Role"
                         >
                           <Edit2 className="h-4 w-4" />
@@ -629,7 +629,7 @@ export default function UsersRBACPage() {
                   <td colSpan={6} className="py-12 text-center text-xs text-slate-400">
                     {loading ? (
                       <div className="flex items-center justify-center gap-2">
-                        <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+                        <Loader2 className="h-4 w-4 animate-spin text-[#3882F6]" />
                         <span>Querying Supabase Auth and Profiles...</span>
                       </div>
                     ) : (
@@ -652,7 +652,7 @@ export default function UsersRBACPage() {
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="h-8 w-8 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold">
                   <Plus className="h-4 w-4" />
                 </div>
                 <div>
@@ -680,7 +680,7 @@ export default function UsersRBACPage() {
                     value={createForm.fullName}
                     onChange={(e) => setCreateForm({ ...createForm, fullName: e.target.value })}
                     placeholder="e.g. Dr. Kwame Mensah"
-                    className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none"
+                    className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -695,7 +695,7 @@ export default function UsersRBACPage() {
                     value={createForm.email}
                     onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
                     placeholder={formCfg.auxiliary.emailDomainPlaceholder}
-                    className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none font-mono"
+                    className="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none font-mono"
                   />
                 </div>
               </div>
@@ -710,7 +710,7 @@ export default function UsersRBACPage() {
                     value={createForm.password}
                     onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
                     placeholder="Minimum 8 characters"
-                    className="w-full pl-9 pr-10 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none"
+                    className="w-full pl-9 pr-10 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -730,7 +730,7 @@ export default function UsersRBACPage() {
                     value={createForm.phone}
                     onChange={(e) => setCreateForm({ ...createForm, phone: e.target.value })}
                     placeholder="+233..."
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none font-mono"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none font-mono"
                   />
                 </div>
 
@@ -739,7 +739,7 @@ export default function UsersRBACPage() {
                   <select
                     value={createForm.accountStatus}
                     onChange={(e) => setCreateForm({ ...createForm, accountStatus: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none"
                   >
                     <option value="active">Active</option>
                     <option value="suspended">Suspended</option>
@@ -752,11 +752,11 @@ export default function UsersRBACPage() {
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Assigned Institutional Role *</label>
                 <div className="relative">
-                  <Shield className="absolute left-3.5 top-3 h-4 w-4 text-blue-600" />
+                  <Shield className="absolute left-3.5 top-3 h-4 w-4 text-[#3882F6]" />
                   <select
                     value={createForm.roleCode}
                     onChange={(e) => setCreateForm({ ...createForm, roleCode: e.target.value })}
-                    className="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none cursor-pointer"
+                    className="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none cursor-pointer"
                   >
                     {tailoredRoles.map((r) => (
                       <option key={r.code} value={r.code}>
@@ -782,7 +782,7 @@ export default function UsersRBACPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>{submitting ? "Creating User..." : "Save to Database"}</span>
@@ -802,7 +802,7 @@ export default function UsersRBACPage() {
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                <div className="h-8 w-8 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold">
                   <Edit2 className="h-4 w-4" />
                 </div>
                 <div>
@@ -827,7 +827,7 @@ export default function UsersRBACPage() {
                   required
                   value={editForm.fullName}
                   onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none"
                 />
               </div>
 
@@ -872,7 +872,7 @@ export default function UsersRBACPage() {
                 <select
                   value={editForm.roleCode}
                   onChange={(e) => setEditForm({ ...editForm, roleCode: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-blue-700 focus:bg-white focus:border-blue-600 focus:outline-none cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-[#2563EB] focus:bg-white focus:border-[#3882F6] focus:outline-none cursor-pointer"
                 >
                   {tailoredRoles.map((r) => (
                     <option key={r.code} value={r.code}>
@@ -893,7 +893,7 @@ export default function UsersRBACPage() {
                     value={editForm.password}
                     onChange={(e) => setEditForm({ ...editForm, password: e.target.value })}
                     placeholder="Enter new password (optional)"
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none pr-10"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none pr-10"
                   />
                   <button
                     type="button"
@@ -917,7 +917,7 @@ export default function UsersRBACPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>{submitting ? "Saving Updates..." : "Save Changes"}</span>

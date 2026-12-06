@@ -182,7 +182,7 @@ export function IdNumberingSettingsPanel({
       <div className="bg-white dark:bg-slate-900 p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-start gap-3">
-            <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center shrink-0">
               <Hash className="h-5 w-5" />
             </div>
             <div>
@@ -215,7 +215,7 @@ export function IdNumberingSettingsPanel({
               type="button"
               onClick={handleSave}
               disabled={loading || saving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white text-xs font-semibold shadow-xs shadow-blue-500/20 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:bg-[#60A5FA] text-white text-xs font-semibold shadow-xs shadow-[#3882F6]/20 cursor-pointer"
             >
               {saving ? (
                 <>
@@ -267,7 +267,7 @@ export function IdNumberingSettingsPanel({
 
         {loading ? (
           <div className="py-12 flex items-center justify-center gap-2 text-xs text-slate-500">
-            <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+            <Loader2 className="h-4 w-4 animate-spin text-[#3882F6]" />
             <span>Loading ID numbering configuration...</span>
           </div>
         ) : (
@@ -287,11 +287,11 @@ export function IdNumberingSettingsPanel({
                     </p>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-blue-800/70 shadow-2xs self-start sm:self-auto">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-[#3882F6]/30 shadow-2xs self-start sm:self-auto">
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                       Preview:
                     </span>
-                    <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">
+                    <span className="font-mono text-xs font-bold text-[#3882F6] dark:text-[#60A5FA]">
                       {formatIdFromRule(row, previewYear)}
                     </span>
                   </div>
@@ -312,7 +312,7 @@ export function IdNumberingSettingsPanel({
                         })
                       }
                       placeholder="e.g. ACH-STU"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono uppercase text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono uppercase text-slate-900 dark:text-white focus:border-[#3882F6] focus:outline-none"
                     />
                   </div>
 
@@ -327,7 +327,7 @@ export function IdNumberingSettingsPanel({
                           separator: sanitizeSeparator(e.target.value),
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:border-[#3882F6] focus:outline-none"
                     >
                       <option value="-">Hyphen (-)</option>
                       <option value="/">Slash (/)</option>
@@ -348,7 +348,7 @@ export function IdNumberingSettingsPanel({
                       }
                       className={`w-full px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
                         row.include_year
-                          ? "bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300"
+                          ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 border-[#3882F6]/30 text-[#3882F6] dark:text-[#60A5FA]"
                           : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-500"
                       }`}
                     >
@@ -368,7 +368,7 @@ export function IdNumberingSettingsPanel({
                           year_format: sanitizeYearFormat(e.target.value),
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-50 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 disabled:opacity-50 text-xs text-slate-900 dark:text-white focus:border-[#3882F6] focus:outline-none"
                     >
                       <option value="YYYY">4-Digit ({previewYear})</option>
                       <option value="YY">
@@ -388,7 +388,7 @@ export function IdNumberingSettingsPanel({
                           padding_length: sanitizePaddingLength(e.target.value),
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:border-[#3882F6] focus:outline-none"
                     >
                       <option value={3}>3 Digits (001)</option>
                       <option value={4}>4 Digits (0001)</option>
@@ -410,7 +410,7 @@ export function IdNumberingSettingsPanel({
                           next_number: sanitizeNextNumber(e.target.value || 1),
                         })
                       }
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono text-slate-900 dark:text-white focus:border-[#3882F6] focus:outline-none"
                     />
                   </div>
                 </div>

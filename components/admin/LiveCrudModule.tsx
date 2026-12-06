@@ -120,13 +120,20 @@ export interface LiveCrudModuleProps {
 }
 
 const KPI_TONE_CLASSES: Record<NonNullable<KpiCardConfig["tone"]>, string> = {
-  indigo: "border-indigo-100 bg-indigo-50/50 text-indigo-700",
-  emerald: "border-emerald-100 bg-emerald-50/50 text-emerald-700",
-  amber: "border-amber-100 bg-amber-50/50 text-amber-700",
-  rose: "border-rose-100 bg-rose-50/50 text-rose-700",
-  slate: "border-slate-200 bg-slate-50/60 text-slate-700",
-  blue: "border-blue-100 bg-blue-50/50 text-blue-700",
-  purple: "border-purple-100 bg-purple-50/50 text-purple-700",
+  indigo:
+    "border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB] dark:border-[#3882F6]/30 dark:bg-[#3882F6]/15 dark:text-[#93C5FD]",
+  emerald:
+    "border-emerald-100 bg-emerald-50/50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300",
+  amber:
+    "border-amber-100 bg-amber-50/50 text-amber-700 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300",
+  rose:
+    "border-rose-100 bg-rose-50/50 text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-300",
+  slate:
+    "border-slate-200 bg-slate-50/60 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
+  blue:
+    "border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB] dark:border-[#3882F6]/30 dark:bg-[#3882F6]/15 dark:text-[#93C5FD]",
+  purple:
+    "border-[#BFDBFE] bg-[#EFF6FF] text-[#3882F6] dark:border-[#60A5FA]/30 dark:bg-[#60A5FA]/15 dark:text-[#93C5FD]",
 };
 
 function formatLookupItemLabel(item: any, preferredKey?: string): string {
@@ -508,21 +515,21 @@ export default function LiveCrudModule({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{title}</h1>
             {badge && (
-              <span className="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+              <span className="inline-flex items-center rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#2563EB] dark:border-[#3882F6]/35 dark:bg-[#3882F6]/15 dark:text-[#93C5FD]">
                 {badge}
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => fetchAllData(true)}
             disabled={refreshing || loading}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 shadow-xs transition hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
             Refresh
@@ -531,7 +538,7 @@ export default function LiveCrudModule({
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#3882F6] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#3882F6]/20 transition hover:bg-[#2563EB]"
             >
               <Plus className="h-4 w-4" />
               Add {activeTab.singularLabel}
@@ -542,7 +549,7 @@ export default function LiveCrudModule({
 
       {/* Info Banner */}
       {infoBanner && (
-        <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-sm text-blue-800">
+        <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-sm text-[#1E40AF] dark:border-[#3882F6]/30 dark:bg-[#3882F6]/10 dark:text-[#93C5FD]">
           {infoBanner}
         </div>
       )}
@@ -552,22 +559,22 @@ export default function LiveCrudModule({
         <div
           className={`flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-medium shadow-sm ${
             toast.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-rose-200 bg-rose-50 text-rose-800"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200"
+              : "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
           }`}
         >
           <div className="flex items-center gap-2">
             {toast.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
             )}
             <span>{toast.text}</span>
           </div>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="rounded p-1 hover:bg-black/5"
+            className="rounded p-1 hover:bg-black/5 dark:hover:bg-white/10"
             aria-label="Dismiss notification"
           >
             <X className="h-4 w-4" />
@@ -577,22 +584,22 @@ export default function LiveCrudModule({
 
       {/* Migration Required Warning */}
       {migrationWarning && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <Database className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <Database className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
           <div>
             <p className="font-semibold">Database Migration Required</p>
-            <p className="mt-0.5 text-amber-800">{migrationWarning}</p>
+            <p className="mt-0.5 text-amber-800 dark:text-amber-300">{migrationWarning}</p>
           </div>
         </div>
       )}
 
       {/* API Error */}
       {errorMsg && (
-        <div className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+        <div className="flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
           <div>
             <p className="font-semibold">Unable to Load Data</p>
-            <p className="mt-0.5 text-rose-800">{errorMsg}</p>
+            <p className="mt-0.5 text-rose-800 dark:text-rose-300">{errorMsg}</p>
           </div>
         </div>
       )}
@@ -605,13 +612,13 @@ export default function LiveCrudModule({
             return (
               <div
                 key={`${card.label}-${idx}`}
-                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs"
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {card.label}
                 </p>
                 <div className="mt-2 flex items-baseline justify-between gap-2">
-                  <p className="text-2xl font-bold text-slate-900">{card.value}</p>
+                  <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{card.value}</p>
                   {card.subtext && (
                     <span
                       className={`inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${toneClass}`}
@@ -628,7 +635,7 @@ export default function LiveCrudModule({
 
       {/* Multi-Tab Navigation */}
       {tabs.length > 1 && (
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
           {tabs.map((t) => {
             const isActive = t.key === activeTab?.key;
             const count = (recordsByTab[t.key] || []).length;
@@ -639,14 +646,16 @@ export default function LiveCrudModule({
                 onClick={() => handleTabSwitch(t.key)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
                   isActive
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "bg-[#3882F6] text-white shadow-sm shadow-[#3882F6]/20"
+                    : "border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >
                 <span>{t.label}</span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs ${
-                    isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                   }`}
                 >
                   {count}
@@ -659,15 +668,15 @@ export default function LiveCrudModule({
 
       {/* Main Table Card */}
       {activeTab && (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
           {/* Toolbar */}
-          <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-slate-100 dark:border-slate-800 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {activeTab.pluralLabel}
               </h2>
               {activeTab.description && (
-                <p className="text-xs text-slate-500">{activeTab.description}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{activeTab.description}</p>
               )}
             </div>
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
@@ -677,7 +686,7 @@ export default function LiveCrudModule({
                   <select
                     value={filterValue}
                     onChange={(e) => setFilterValue(e.target.value)}
-                    className="h-9 rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-8 text-xs font-medium text-slate-700 outline-none focus:border-indigo-500 focus:bg-white"
+                    className="h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-8 text-xs font-medium text-slate-700 dark:text-slate-200 outline-none focus:border-[#3882F6] focus:bg-white dark:focus:bg-slate-900"
                     aria-label={activeTab.filterField.label}
                   >
                     <option value="all">All {activeTab.filterField.label}</option>
@@ -696,7 +705,7 @@ export default function LiveCrudModule({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={`Search ${activeTab.pluralLabel.toLowerCase()}...`}
-                  className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white sm:w-64"
+                  className="h-9 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-3 text-sm text-slate-800 dark:text-slate-100 outline-none transition focus:border-[#3882F6] focus:bg-white dark:focus:bg-slate-900 sm:w-64"
                 />
               </div>
             </div>
@@ -704,19 +713,19 @@ export default function LiveCrudModule({
 
           {/* Data Table */}
           {loading ? (
-            <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-slate-500">
-              <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+            <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-slate-500 dark:text-slate-400">
+              <Loader2 className="h-5 w-5 animate-spin text-[#3882F6] dark:text-[#60A5FA]" />
               <span>Loading live records from Supabase...</span>
             </div>
           ) : filteredRecords.length === 0 ? (
             <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA]">
                 <Database className="h-6 w-6" />
               </div>
-              <p className="mt-3 text-sm font-semibold text-slate-800">
+              <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">
                 No {activeTab.pluralLabel.toLowerCase()} found
               </p>
-              <p className="mt-1 max-w-md text-xs text-slate-500">
+              <p className="mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
                 {searchQuery || filterValue !== "all"
                   ? "Try clearing your search or filter criteria."
                   : `Get started by adding your first ${activeTab.singularLabel.toLowerCase()} for this institution.`}
@@ -725,7 +734,7 @@ export default function LiveCrudModule({
                 <button
                   type="button"
                   onClick={openCreateModal}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#3882F6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
                 >
                   <Plus className="h-4 w-4" />
                   Add {activeTab.singularLabel}
@@ -734,8 +743,8 @@ export default function LiveCrudModule({
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-200 text-sm">
-                <thead className="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                <thead className="bg-slate-50/80 dark:bg-slate-800/60 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <tr>
                     {activeTab.columns.map((col) => (
                       <th
@@ -756,16 +765,16 @@ export default function LiveCrudModule({
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 bg-white">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
                   {filteredRecords.map((row, idx) => (
                     <tr
                       key={row.id || `row-${idx}`}
-                      className="transition hover:bg-slate-50/70"
+                      className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/60"
                     >
                       {activeTab.columns.map((col) => (
                         <td
                           key={`${row.id || idx}-${col.key}`}
-                          className={`whitespace-nowrap px-5 py-3.5 text-slate-700 ${
+                          className={`whitespace-nowrap px-5 py-3.5 text-slate-700 dark:text-slate-300 ${
                             col.align === "right"
                               ? "text-right"
                               : col.align === "center"
@@ -787,7 +796,7 @@ export default function LiveCrudModule({
                               <button
                                 type="button"
                                 onClick={() => openEditModal(row)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+                                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-slate-700"
                               >
                                 <Edit2 className="h-3.5 w-3.5" />
                                 Edit
@@ -797,7 +806,7 @@ export default function LiveCrudModule({
                               <button
                                 type="button"
                                 onClick={() => setDeletingRow(row)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50/60 px-2.5 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100"
+                                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/40 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300 transition hover:bg-rose-100 dark:hover:bg-rose-950/70"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                                 Delete
@@ -829,22 +838,22 @@ export default function LiveCrudModule({
       {/* Create / Edit Modal */}
       {modalOpen && activeTab && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-6 py-4">
               <div>
-                <h3 className="text-lg font-bold text-slate-900">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                   {editingRow
                     ? `Edit ${activeTab.singularLabel}`
                     : `New ${activeTab.singularLabel}`}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Scoped to your school workspace in Supabase.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -852,8 +861,8 @@ export default function LiveCrudModule({
 
             <form onSubmit={handleSubmit} className="space-y-4 p-6">
               {formError && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-800">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs font-medium text-rose-800 dark:text-rose-200">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
                   <span>{formError}</span>
                 </div>
               )}
@@ -877,17 +886,17 @@ export default function LiveCrudModule({
                           type="checkbox"
                           checked={Boolean(val)}
                           onChange={(e) => handleFieldChange(field.name, e.target.checked)}
-                          className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                          className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-[#3882F6] focus:ring-[#3882F6]"
                         />
                         <div>
                           <label
                             htmlFor={`field-${field.name}`}
-                            className="text-sm font-medium text-slate-800"
+                            className="text-sm font-medium text-slate-800 dark:text-slate-200"
                           >
                             {field.label}
                           </label>
                           {field.helperText && (
-                            <p className="text-xs text-slate-500">{field.helperText}</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">{field.helperText}</p>
                           )}
                         </div>
                       </div>
@@ -904,7 +913,7 @@ export default function LiveCrudModule({
 
                     return (
                       <div key={field.name} className={spanClass}>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                           {field.label}
                           {field.required && <span className="ml-1 text-rose-500">*</span>}
                         </label>
@@ -912,7 +921,7 @@ export default function LiveCrudModule({
                           value={val ?? ""}
                           onChange={(e) => handleFieldChange(field.name, e.target.value)}
                           required={field.required}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white"
+                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 outline-none transition focus:border-[#3882F6] focus:bg-white dark:focus:bg-slate-900"
                         >
                           <option value="">
                             {field.placeholder || `Select ${field.label}`}
@@ -924,7 +933,7 @@ export default function LiveCrudModule({
                           ))}
                         </select>
                         {field.helperText && (
-                          <p className="mt-1 text-xs text-slate-500">{field.helperText}</p>
+                          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{field.helperText}</p>
                         )}
                       </div>
                     );
@@ -933,7 +942,7 @@ export default function LiveCrudModule({
                   if (field.type === "textarea") {
                     return (
                       <div key={field.name} className={spanClass}>
-                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                           {field.label}
                           {field.required && <span className="ml-1 text-rose-500">*</span>}
                         </label>
@@ -943,10 +952,10 @@ export default function LiveCrudModule({
                           onChange={(e) => handleFieldChange(field.name, e.target.value)}
                           placeholder={field.placeholder}
                           required={field.required}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white"
+                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 outline-none transition focus:border-[#3882F6] focus:bg-white dark:focus:bg-slate-900"
                         />
                         {field.helperText && (
-                          <p className="mt-1 text-xs text-slate-500">{field.helperText}</p>
+                          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{field.helperText}</p>
                         )}
                       </div>
                     );
@@ -954,7 +963,7 @@ export default function LiveCrudModule({
 
                   return (
                     <div key={field.name} className={spanClass}>
-                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
                         {field.label}
                         {field.required && <span className="ml-1 text-rose-500">*</span>}
                       </label>
@@ -967,28 +976,28 @@ export default function LiveCrudModule({
                         step={field.step}
                         min={field.min}
                         max={field.max}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white"
+                        className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 outline-none transition focus:border-[#3882F6] focus:bg-white dark:focus:bg-slate-900"
                       />
                       {field.helperText && (
-                        <p className="mt-1 text-xs text-slate-500">{field.helperText}</p>
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{field.helperText}</p>
                       )}
                     </div>
                   );
                 })}
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+              <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800 pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#3882F6] px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-[#3882F6]/20 hover:bg-[#2563EB] disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   {editingRow ? "Save Changes" : `Create ${activeTab.singularLabel}`}
@@ -1002,16 +1011,16 @@ export default function LiveCrudModule({
       {/* Delete Confirmation Modal */}
       {deletingRow && activeTab && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xl">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">
                 <Trash2 className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
                   Delete {activeTab.singularLabel}?
                 </h3>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                   This action permanently removes this record from Supabase for your school.
                 </p>
               </div>
@@ -1021,7 +1030,7 @@ export default function LiveCrudModule({
                 type="button"
                 onClick={() => setDeletingRow(null)}
                 disabled={deleting}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>

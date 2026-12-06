@@ -45,12 +45,12 @@ export function ClassicKpiCard({
     success: "text-emerald-700 dark:text-emerald-400",
     warning: "text-amber-700 dark:text-amber-400",
     danger: "text-rose-700 dark:text-rose-400",
-    info: "text-blue-700 dark:text-blue-400",
+    info: "text-[#3882F6] dark:text-[#60A5FA]",
   }[tone];
 
   const iconTone = {
-    neutral: "bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400",
-    info: "bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400",
+    neutral: "bg-[#EFF6FF] text-[#3882F6] dark:bg-[#3882F6]/15 dark:text-[#60A5FA]",
+    info: "bg-[#EFF6FF] text-[#3882F6] dark:bg-[#3882F6]/15 dark:text-[#60A5FA]",
     success: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400",
     warning: "bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400",
     danger: "bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400",
@@ -121,7 +121,7 @@ export function ClassicStatusBadge({ status }: { status?: string | null }) {
       "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800";
   } else if (["excused", "deferred"].includes(s)) {
     cls =
-      "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800";
+      "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] dark:bg-[#3882F6]/15 dark:text-[#93C5FD] dark:border-[#3882F6]/30";
   }
 
   return (
@@ -136,7 +136,7 @@ export function ClassicStatusBadge({ status }: { status?: string | null }) {
 export function ClassicLoading({ label = "Loading records..." }: { label?: string }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[40vh] gap-2.5">
-      <Loader2 className="h-7 w-7 animate-spin text-blue-600 dark:text-blue-400" />
+      <Loader2 className="h-7 w-7 animate-spin text-[#3882F6] dark:text-[#60A5FA]" />
       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
     </div>
   );
@@ -187,7 +187,7 @@ export function ClassicEmpty({
 }) {
   return (
     <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center flex flex-col items-center justify-center gap-2">
-      <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+      <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center">
         <Icon className="h-5 w-5" />
       </div>
       <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">{title}</h3>

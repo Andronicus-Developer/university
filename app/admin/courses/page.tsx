@@ -117,7 +117,7 @@ export default function CoursesPage() {
           key: "course_type",
           label: "Type",
           render: (row) => (
-            <span className="inline-flex rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold capitalize text-indigo-700">
+            <span className="inline-flex rounded-full border border-[#3882F6]/25 bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold capitalize text-[#3882F6]">
               {row.course_type || "core"}
             </span>
           ),

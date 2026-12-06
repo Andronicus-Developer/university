@@ -160,10 +160,10 @@ function statusBadgeStyle(status: string) {
     case "active":
       return "bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]";
     case "admitted":
-      return "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]";
+      return "bg-[#EFF6FF] text-[#3882F6] border-[#3882F6]/25";
     case "graduated":
     case "completed":
-      return "bg-purple-50 text-purple-700 border-purple-200";
+      return "bg-[#EFF6FF] text-[#2563EB] border-[#60A5FA]/40";
     case "deferred":
     case "leave_of_absence":
       return "bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]";
@@ -718,7 +718,7 @@ export default function StudentsManagementPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#64748B] font-medium">
-            <Link href="/admin/dashboard" className="text-[#3B82F6] hover:underline">
+            <Link href="/admin/dashboard" className="text-[#3882F6] hover:underline">
               Dashboard
             </Link>
             <span>/</span>
@@ -761,7 +761,7 @@ export default function StudentsManagementPage() {
 
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{formSpec.addTitle}</span>
@@ -779,7 +779,7 @@ export default function StudentsManagementPage() {
             <p className="text-2xl font-bold text-[#1E293B] mt-1">{stats.total}</p>
             <p className="text-[11px] text-[#64748B] mt-0.5">Registered in database</p>
           </div>
-          <div className="h-11 w-11 rounded-xl bg-blue-50 text-[#3B82F6] flex items-center justify-center">
+          <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
             <Users className="h-5 w-5" />
           </div>
         </div>
@@ -806,12 +806,12 @@ export default function StudentsManagementPage() {
             <p className="text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
               Graduated / Completed
             </p>
-            <p className="text-2xl font-bold text-purple-600 mt-1">{stats.graduated}</p>
+            <p className="text-2xl font-bold text-[#2563EB] mt-1">{stats.graduated}</p>
             <p className="text-[11px] text-[#64748B] mt-0.5">
               {stats.inactive} deferred / inactive
             </p>
           </div>
-          <div className="h-11 w-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+          <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
             <GraduationCap className="h-5 w-5" />
           </div>
         </div>
@@ -865,7 +865,7 @@ export default function StudentsManagementPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search by ${formSpec.idLabel.toLowerCase()}, name, email, or placement...`}
-            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
           />
         </div>
 
@@ -1002,7 +1002,7 @@ export default function StudentsManagementPage() {
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-xs text-[#64748B]">
                     <div className="inline-flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-[#3B82F6]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#3882F6]" />
                       <span>Loading live records from Supabase...</span>
                     </div>
                   </td>
@@ -1023,7 +1023,7 @@ export default function StudentsManagementPage() {
                     <tr key={s.id} className="hover:bg-[#F8FAFC]/80 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-9 w-9 rounded-full bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="h-9 w-9 rounded-full bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold text-xs shrink-0">
                             {initials}
                           </div>
                           <div>
@@ -1096,7 +1096,7 @@ export default function StudentsManagementPage() {
                             <span
                               className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                                 meta.boarding_status === "Boarding"
-                                  ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                                  ? "bg-[#EFF6FF] text-[#3882F6] border-[#3882F6]/25"
                                   : "bg-slate-50 text-slate-700 border-slate-200"
                               }`}
                             >
@@ -1176,7 +1176,7 @@ export default function StudentsManagementPage() {
                         <div className="inline-flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => openEditModal(s)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#334155] hover:text-[#2563EB] border border-[#E2E8F0] text-xs font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#334155] hover:text-[#3882F6] border border-[#E2E8F0] text-xs font-semibold transition-colors cursor-pointer"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                             <span>Edit</span>
@@ -1248,7 +1248,7 @@ export default function StudentsManagementPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, full_name: e.target.value })
                     }
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
                   />
                 </div>
 
@@ -1259,7 +1259,7 @@ export default function StudentsManagementPage() {
                       {manualIdOverride || modalMode === "edit" ? (
                         <span className="text-red-500">*</span>
                       ) : (
-                        <span className="text-[10px] font-semibold text-blue-600">
+                        <span className="text-[10px] font-semibold text-[#3882F6]">
                           (Auto)
                         </span>
                       )}
@@ -1285,7 +1285,7 @@ export default function StudentsManagementPage() {
                             return next;
                           });
                         }}
-                        className="text-[10px] font-semibold text-blue-600 hover:underline cursor-pointer"
+                        className="text-[10px] font-semibold text-[#3882F6] hover:underline cursor-pointer"
                       >
                         {manualIdOverride ? "Use auto-ID" : "Manual override"}
                       </button>
@@ -1307,7 +1307,7 @@ export default function StudentsManagementPage() {
                         student_number: e.target.value.toUpperCase(),
                       })
                     }
-                    className={`w-full px-3 py-2 border border-[#E2E8F0] rounded-xl text-xs font-mono text-[#1E293B] focus:outline-none focus:border-[#3B82F6] ${
+                    className={`w-full px-3 py-2 border border-[#E2E8F0] rounded-xl text-xs font-mono text-[#1E293B] focus:outline-none focus:border-[#3882F6] ${
                       modalMode === "create" && !manualIdOverride
                         ? "bg-slate-100/80 text-slate-600 cursor-default"
                         : "bg-[#F8FAFC] focus:bg-white"
@@ -1333,7 +1333,7 @@ export default function StudentsManagementPage() {
                     placeholder={formSpec.emailPlaceholder}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
                   />
                 </div>
 
@@ -1346,7 +1346,7 @@ export default function StudentsManagementPage() {
                     placeholder="e.g. +233 24 000 0000"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
                   />
                 </div>
 
@@ -1357,7 +1357,7 @@ export default function StudentsManagementPage() {
                   <select
                     value={formData.gender}
                     onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
                   >
                     <option value="female">Female</option>
                     <option value="male">Male</option>
@@ -1379,7 +1379,7 @@ export default function StudentsManagementPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, department_id: e.target.value })
                         }
-                        className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+                        className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
                       >
                         <option value="">Select faculty / department...</option>
                         {departments.map((d) => (
@@ -1400,7 +1400,7 @@ export default function StudentsManagementPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, programme_id: e.target.value })
                         }
-                        className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3B82F6] focus:bg-white"
+                        className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6] focus:bg-white"
                       >
                         <option value="">Select program...</option>
                         {programmes.map((p) => (
@@ -1997,7 +1997,7 @@ export default function StudentsManagementPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 disabled:opacity-60 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-semibold shadow-xs cursor-pointer"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>

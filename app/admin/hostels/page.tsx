@@ -5,7 +5,7 @@ import LiveCrudModule, { LiveCrudTabConfig } from "@/components/admin/LiveCrudMo
 
 const ALLOCATION_BADGE: Record<string, string> = {
   occupied: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  reserved: "border-blue-200 bg-blue-50 text-blue-700",
+  reserved: "border-[#3882F6]/25 bg-[#EFF6FF] text-[#3882F6]",
   checked_out: "border-slate-200 bg-slate-100 text-slate-600",
 };
 

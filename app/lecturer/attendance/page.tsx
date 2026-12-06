@@ -99,7 +99,7 @@ export default function LecturerAttendancePage() {
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       <div>
-        <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
           <Users className="h-3.5 w-3.5" />
           <span>Course Enrolments &amp; Lecture Attendance</span>
         </div>
@@ -202,7 +202,7 @@ export default function LecturerAttendancePage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
                   >
                     {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                     <span>Save Attendance Session</span>
@@ -249,7 +249,7 @@ export default function LecturerAttendancePage() {
                                         ? "bg-amber-500 text-white border-amber-500"
                                         : opt === "absent"
                                         ? "bg-rose-600 text-white border-rose-600"
-                                        : "bg-indigo-600 text-white border-indigo-600"
+                                        : "bg-[#3882F6] text-white border-[#3882F6]"
                                       : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                                   }`}
                                 >

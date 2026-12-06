@@ -141,7 +141,7 @@ export default function LeaveRequestsPage() {
           <button
             type="button"
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Log Leave Request</span>
@@ -316,7 +316,7 @@ export default function LeaveRequestsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white font-semibold cursor-pointer"
                 >
                   {saving ? "Saving..." : "Submit Request"}
                 </button>

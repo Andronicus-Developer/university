@@ -118,7 +118,7 @@ export default function TransportationPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-            <Link href="/admin/dashboard" className="text-blue-600 hover:underline">
+            <Link href="/admin/dashboard" className="text-[#3882F6] hover:underline">
               Admin Portal
             </Link>
             <span className="text-slate-300">/</span>
@@ -144,7 +144,7 @@ export default function TransportationPage() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add New Entry</span>
@@ -170,7 +170,7 @@ export default function TransportationPage() {
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Total Records</span>
-            <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">
+            <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold text-xs">
               <Boxes className="h-4 w-4" />
             </div>
           </div>
@@ -207,11 +207,11 @@ export default function TransportationPage() {
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Completed</span>
-            <div className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xs">
+            <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold text-xs">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
-          <div className="text-2xl font-extrabold text-indigo-700 mt-2">
+          <div className="text-2xl font-extrabold text-[#2563EB] mt-2">
             {records.filter((r) => r.status === "completed").length}
           </div>
           <div className="text-[11px] text-slate-400 mt-1">Closed successfully</div>
@@ -227,7 +227,7 @@ export default function TransportationPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search entries, codes, coordinators..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
           />
         </div>
 
@@ -235,7 +235,7 @@ export default function TransportationPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active Only</option>
@@ -287,7 +287,7 @@ export default function TransportationPage() {
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : rec.status === "in_review"
                             ? "bg-amber-50 text-amber-700 border-amber-200"
-                            : "bg-blue-50 text-blue-700 border-blue-200"
+                            : "bg-[#EFF6FF] text-[#3882F6] border-[#3882F6]/25"
                         }`}
                       >
                         {rec.status.replace("_", " ").toUpperCase()}
@@ -315,7 +315,7 @@ export default function TransportationPage() {
           <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div className="flex items-center gap-2">
-                <Boxes className="h-5 w-5 text-blue-600" />
+                <Boxes className="h-5 w-5 text-[#3882F6]" />
                 <h3 className="text-sm font-bold text-slate-900">Add Entry to Transportation</h3>
               </div>
               <button
@@ -335,7 +335,7 @@ export default function TransportationPage() {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Workshop Session Alpha"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6]"
                 />
               </div>
 
@@ -346,7 +346,7 @@ export default function TransportationPage() {
                     type="text"
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -355,7 +355,7 @@ export default function TransportationPage() {
                     type="text"
                     value={newAssigned}
                     onChange={(e) => setNewAssigned(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6]"
                   />
                 </div>
               </div>
@@ -367,7 +367,7 @@ export default function TransportationPage() {
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
                   placeholder="Additional specifications or context..."
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 resize-none"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] resize-none"
                 />
               </div>
 
@@ -381,7 +381,7 @@ export default function TransportationPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs"
                 >
                   Save Entry
                 </button>

@@ -61,7 +61,7 @@ export default function RegistrarDashboardPage() {
             </Link>
             <Link
               href="/registrar/transcripts"
-              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 text-xs font-medium"
+              className="px-3 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/25 text-xs font-medium transition-colors"
             >
               Generate {terms.certificateLabel}
             </Link>
@@ -106,7 +106,7 @@ export default function RegistrarDashboardPage() {
           <h2 className="text-sm font-semibold">Pending Admissions Queue</h2>
           <Link
             href="/registrar/admissions"
-            className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-xs font-medium text-[#3882F6] dark:text-[#60A5FA] hover:underline"
           >
             Manage all admissions
           </Link>

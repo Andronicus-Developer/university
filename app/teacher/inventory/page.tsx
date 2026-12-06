@@ -195,7 +195,7 @@ export default function InstructorInventoryPage() {
         {[
           { label: "Workshop Stock Items", val: stats.totalItems, tone: "text-slate-900 dark:text-slate-100" },
           { label: "Low Stock Alerts", val: stats.lowStock, tone: "text-amber-600 dark:text-amber-400" },
-          { label: "Pending Requisitions", val: stats.pendingReqs, tone: "text-blue-600 dark:text-blue-400" },
+          { label: "Pending Requisitions", val: stats.pendingReqs, tone: "text-[#3882F6] dark:text-[#60A5FA]" },
           { label: "Fulfilled Requests", val: stats.fulfilledReqs, tone: "text-emerald-600 dark:text-emerald-400" },
         ].map((kpi) => (
           <div
@@ -395,7 +395,7 @@ export default function InstructorInventoryPage() {
                   <p className="text-xs text-slate-600 dark:text-slate-300">{req.description}</p>
                 )}
                 {req.admin_notes && (
-                  <p className="text-[11px] text-blue-700 dark:text-blue-300 font-medium">
+                  <p className="text-[11px] text-[#3882F6] dark:text-[#60A5FA] font-medium">
                     Admin Note: {req.admin_notes}
                   </p>
                 )}

@@ -115,7 +115,7 @@ export function ThemeToggle({
             ? `System (${resolvedTheme || "light"})`
             : theme || "system"
         }`}
-        className="h-8 w-8 rounded-lg border border-slate-200/90 dark:border-slate-700/90 bg-white/90 dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+        className="h-8 w-8 rounded-lg border border-slate-200/90 dark:border-slate-700/90 bg-white/90 dark:bg-slate-800/90 hover:bg-[#EFF6FF] dark:hover:bg-[#1E3A8A]/40 hover:border-[#93C5FD] dark:hover:border-[#60A5FA] text-slate-600 dark:text-slate-200 hover:text-[#3882F6] dark:hover:text-[#93C5FD] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
       >
         <ActiveIcon className="h-4 w-4" />
       </button>
@@ -144,7 +144,7 @@ export function ThemeToggle({
                 }}
                 className={`w-full px-3 py-1.5 text-left text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
                   active
-                    ? "bg-purple-50/80 dark:bg-purple-950/60 text-[#7C3AED] dark:text-[#C4B5FD] font-semibold"
+                    ? "bg-[#EFF6FF] dark:bg-[#1E3A8A]/50 text-[#3882F6] dark:text-[#93C5FD] font-semibold"
                     : "text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >

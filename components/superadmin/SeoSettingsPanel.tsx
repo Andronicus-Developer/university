@@ -208,7 +208,7 @@ export function SeoSettingsPanel() {
   if (loading) {
     return (
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-12 flex flex-col items-center justify-center gap-3">
-        <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+        <Loader2 className="h-6 w-6 animate-spin text-[#3882F6]" />
         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
           Loading SEO &amp; Search Visibility configuration...
         </p>
@@ -318,7 +318,7 @@ export function SeoSettingsPanel() {
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Globe className="h-4 w-4 text-blue-600" />
+                  <Globe className="h-4 w-4 text-[#3882F6]" />
                   <span>Search Engine Meta Tags</span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -433,7 +433,7 @@ export function SeoSettingsPanel() {
                   {seo.keywords.map((kw, idx) => (
                     <span
                       key={`${kw}-${idx}`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/70 text-[11px] font-semibold text-blue-700 dark:text-blue-300"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 dark:border-[#3882F6]/40 text-[11px] font-semibold text-[#3882F6] dark:text-[#93C5FD]"
                     >
                       <Tag className="h-3 w-3" />
                       <span>{kw}</span>
@@ -456,7 +456,7 @@ export function SeoSettingsPanel() {
           <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
             <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Share2 className="h-4 w-4 text-purple-600" />
+                <Share2 className="h-4 w-4 text-[#3882F6]" />
                 <span>Social Share &amp; Open Graph Card</span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -656,7 +656,7 @@ export function SeoSettingsPanel() {
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Search className="h-3.5 w-3.5 text-blue-600" />
+                <Search className="h-3.5 w-3.5 text-[#3882F6]" />
                 <span>Live Google Search Preview</span>
               </span>
               <span className="text-[10px] font-semibold text-slate-400">Desktop SERP</span>
@@ -664,7 +664,7 @@ export function SeoSettingsPanel() {
 
             <div className="p-4 rounded-xl bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800 space-y-1.5">
               <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400">
-                <span className="h-5 w-5 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center">
+                <span className="h-5 w-5 rounded-full bg-[#3882F6] text-white text-[10px] font-bold flex items-center justify-center">
                   E
                 </span>
                 <div className="leading-tight min-w-0">
@@ -687,7 +687,7 @@ export function SeoSettingsPanel() {
           <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <ImageIcon className="h-3.5 w-3.5 text-purple-600" />
+                <ImageIcon className="h-3.5 w-3.5 text-[#3882F6]" />
                 <span>Social Share / Open Graph Card</span>
               </span>
               <span className="text-[10px] font-semibold text-slate-400">1.91:1 Summary Card</span>

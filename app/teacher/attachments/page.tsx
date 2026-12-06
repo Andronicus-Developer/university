@@ -182,7 +182,7 @@ export default function InstructorAttachmentsPage() {
           <span className="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
             {stats.pendingReports} Unreviewed Log{stats.pendingReports === 1 ? "" : "s"}
           </span>
-          <span className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
+          <span className="px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25">
             {stats.placed} Active
           </span>
           <span className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300">
@@ -267,7 +267,7 @@ export default function InstructorAttachmentsPage() {
                         att.status === "completed"
                           ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300"
                           : att.status === "placed"
-                          ? "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300"
+                          ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD]"
                           : att.status === "terminated"
                           ? "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300"
                           : "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
@@ -354,7 +354,7 @@ export default function InstructorAttachmentsPage() {
                                 rep.status === "approved"
                                   ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300"
                                   : rep.status === "reviewed"
-                                  ? "bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300"
+                                  ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD]"
                                   : "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300"
                               }`}
                             >
@@ -516,7 +516,7 @@ export default function InstructorAttachmentsPage() {
                   type="button"
                   disabled={saving}
                   onClick={() => submitReportReview("reviewed")}
-                  className="px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2 rounded-xl border border-[#3882F6]/25 dark:border-[#3882F6]/30 bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-xs font-semibold cursor-pointer disabled:opacity-50"
                 >
                   Mark Reviewed
                 </button>

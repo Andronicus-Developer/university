@@ -60,7 +60,7 @@ export default function StudentNotificationsPage() {
             onClick={handleMarkAllRead}
             className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl text-xs font-semibold cursor-pointer"
           >
-            <Check className="h-3.5 w-3.5 text-blue-600" />
+            <Check className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>{marking ? "Updating..." : "Mark All as Read"}</span>
           </button>
         )}
@@ -80,7 +80,7 @@ export default function StudentNotificationsPage() {
             <div key={n.id} className="p-4 flex items-start justify-between gap-3 text-xs">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  {!n.is_read && <span className="h-2 w-2 rounded-full bg-blue-600" />}
+                  {!n.is_read && <span className="h-2 w-2 rounded-full bg-[#3882F6]" />}
                   <p className="font-semibold text-slate-900 dark:text-slate-100">{n.title}</p>
                 </div>
                 {n.body && <p className="text-slate-600 dark:text-slate-300">{n.body}</p>}

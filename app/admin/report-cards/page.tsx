@@ -6,8 +6,8 @@ import LiveCrudModule, { LiveCrudTabConfig } from "@/components/admin/LiveCrudMo
 function scoreGradeBadge(grade: string | null | undefined) {
   const g = (grade || "").toUpperCase();
   if (g === "A" || g === "A+") return "border-emerald-200 bg-emerald-50 text-emerald-700";
-  if (g === "B") return "border-blue-200 bg-blue-50 text-blue-700";
-  if (g === "C") return "border-indigo-200 bg-indigo-50 text-indigo-700";
+  if (g === "B") return "border-[#3882F6]/30 bg-[#EFF6FF] text-[#2563EB] dark:bg-[#3882F6]/15 dark:text-[#93C5FD]";
+  if (g === "C") return "border-[#60A5FA]/40 bg-[#EFF6FF] text-[#3882F6] dark:bg-[#3882F6]/15 dark:text-[#93C5FD]";
   if (g === "D" || g === "E") return "border-amber-200 bg-amber-50 text-amber-700";
   return "border-rose-200 bg-rose-50 text-rose-700";
 }
@@ -232,7 +232,7 @@ export default function ReportCardsPage() {
               <select
                 value={selectedTermId}
                 onChange={(e) => setSelectedTermId(e.target.value)}
-                className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-700 outline-none focus:border-indigo-500"
+                className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-700 outline-none focus:border-[#3882F6]"
               >
                 <option value="all">All Academic Terms</option>
                 {termOptions.map((t: any) => (

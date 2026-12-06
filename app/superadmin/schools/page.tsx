@@ -473,7 +473,7 @@ export default function SchoolsPage() {
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link
               href="/superadmin/dashboard"
-              className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+              className="text-[#3882F6] dark:text-[#60A5FA] hover:text-[#2563EB] hover:underline cursor-pointer"
             >
               Super Admin
             </Link>
@@ -491,7 +491,7 @@ export default function SchoolsPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={openAddModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Register A School</span>
@@ -502,7 +502,7 @@ export default function SchoolsPage() {
             className="p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition-colors shadow-2xs cursor-pointer"
             title="Refresh list"
           >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin text-[#3882F6]" : ""}`} />
           </button>
         </div>
       </div>
@@ -529,7 +529,7 @@ export default function SchoolsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search school, code, city, country..."
-            className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+            className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
           />
           {searchTerm && (
             <button
@@ -547,7 +547,7 @@ export default function SchoolsPage() {
           <select
             value={filterCountry}
             onChange={(e) => setFilterCountry(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer shadow-2xs"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer shadow-2xs"
           >
             <option value="all">All Countries</option>
             {availableCountries.map((c) => (
@@ -561,7 +561,7 @@ export default function SchoolsPage() {
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value as any)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer shadow-2xs"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer shadow-2xs"
           >
             <option value="all">All School Types</option>
             <option value="university">University</option>
@@ -573,7 +573,7 @@ export default function SchoolsPage() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer shadow-2xs"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer shadow-2xs"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active Only</option>
@@ -585,7 +585,7 @@ export default function SchoolsPage() {
           <select
             value={filterAccess}
             onChange={(e) => setFilterAccess(e.target.value as any)}
-            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 cursor-pointer shadow-2xs"
+            className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs font-medium focus:bg-white focus:outline-none focus:border-[#3882F6] cursor-pointer shadow-2xs"
           >
             <option value="all">All Access Tiers</option>
             <option value="full">Full Access</option>
@@ -602,7 +602,7 @@ export default function SchoolsPage() {
       {/* Schools Display: Tabular Format (Default) or Cards Grid */}
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center space-y-2 text-slate-400 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
-          <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#3882F6]" />
           <span className="text-xs">Fetching schools and telemetry...</span>
         </div>
       ) : filtered.length === 0 ? (
@@ -643,17 +643,17 @@ export default function SchoolsPage() {
                                 ? "bg-gradient-to-tr from-emerald-600 to-teal-700"
                                 : sType === "vocational_school"
                                 ? "bg-gradient-to-tr from-amber-600 to-orange-700"
-                                : "bg-gradient-to-tr from-blue-600 to-indigo-700"
+                                : "bg-gradient-to-tr from-[#3882F6] to-[#60A5FA]"
                             }`}
                           >
                             {u.code.slice(0, 3)}
                           </div>
                           <div className="min-w-0 max-w-[280px]">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-bold text-slate-900 hover:text-blue-600 transition-colors text-[13px] truncate">
+                              <span className="font-bold text-slate-900 hover:text-[#3882F6] transition-colors text-[13px] truncate">
                                 {u.name}
                               </span>
-                              <span className="font-mono text-[10px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">
+                              <span className="font-mono text-[10px] font-extrabold text-[#3882F6] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 px-1.5 py-0.5 rounded">
                                 {u.code}
                               </span>
                             </div>
@@ -678,7 +678,7 @@ export default function SchoolsPage() {
                               ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                               : sType === "vocational_school"
                               ? "bg-amber-50 text-amber-900 border border-amber-200"
-                              : "bg-blue-50 text-blue-800 border border-blue-200"
+                              : "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25"
                           }`}
                         >
                           {sType === "high_school"
@@ -744,7 +744,7 @@ export default function SchoolsPage() {
                           {!isFull && u.max_users && (
                             <div className="w-16 h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
                               <div
-                                className="h-full bg-blue-600 rounded-full"
+                                className="h-full bg-[#3882F6] rounded-full"
                                 style={{
                                   width: `${Math.min(
                                     100,
@@ -774,15 +774,15 @@ export default function SchoolsPage() {
                               Full Access
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                              <ShieldAlert className="h-2.5 w-2.5 text-indigo-600" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25">
+                              <ShieldAlert className="h-2.5 w-2.5 text-[#3882F6] dark:text-[#60A5FA]" />
                               {u.allowed_roles?.length || 0} Roles Permitted
                             </span>
                           )}
                           <button
                             type="button"
                             onClick={() => setInspectUniv(u)}
-                            className="text-[10px] font-semibold text-blue-600 hover:text-blue-800 hover:underline cursor-pointer"
+                            className="text-[10px] font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:text-[#2563EB] hover:underline cursor-pointer"
                           >
                             Inspect Limits
                           </button>
@@ -794,7 +794,7 @@ export default function SchoolsPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => openEditModal(u)}
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#3882F6] text-slate-600 transition-colors cursor-pointer"
                             title="Edit School & Governance Limits"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
@@ -855,7 +855,7 @@ export default function SchoolsPage() {
                 </span>
               </span>
               <span className="flex items-center gap-1.5 text-[11px]">
-                <span className="h-2 w-2 rounded-full bg-blue-500" />
+                <span className="h-2 w-2 rounded-full bg-[#3882F6]" />
                 <span>
                   {
                     filtered.filter(
@@ -879,18 +879,18 @@ export default function SchoolsPage() {
             return (
               <div
                 key={u.id}
-                className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-4 hover:border-blue-300 transition-all hover:shadow-md"
+                className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-4 hover:border-[#60A5FA] transition-all hover:shadow-md"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-sm shrink-0 shadow-xs">
+                      <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-[#3882F6] to-[#60A5FA] flex items-center justify-center text-white font-extrabold text-sm shrink-0 shadow-xs">
                         {u.code.slice(0, 3)}
                       </div>
                       <div>
                         <h3 className="text-base font-bold text-slate-900 leading-tight">{u.name}</h3>
                         <div className="flex items-center gap-1.5 flex-wrap mt-1">
-                          <span className="text-xs font-mono font-bold text-blue-600">{u.code}</span>
+                          <span className="text-xs font-mono font-bold text-[#3882F6] dark:text-[#60A5FA]">{u.code}</span>
                           {u.short_name && <span className="text-xs text-slate-500">• {u.short_name}</span>}
                           <span
                             className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider ${
@@ -898,7 +898,7 @@ export default function SchoolsPage() {
                                 ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                 : (u.school_type || u.institution_type) === "vocational_school"
                                 ? "bg-amber-50 text-amber-700 border border-amber-200"
-                                : "bg-blue-50 text-blue-700 border border-blue-200"
+                                : "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25"
                             }`}
                           >
                             {(u.school_type || u.institution_type) === "high_school"
@@ -930,15 +930,15 @@ export default function SchoolsPage() {
                         Full Access (Unrestricted)
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                        <ShieldAlert className="h-3 w-3 text-indigo-600" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25">
+                        <ShieldAlert className="h-3 w-3 text-[#3882F6] dark:text-[#60A5FA]" />
                         Custom Quotas & Roles
                       </span>
                     )}
 
                     <button
                       onClick={() => setInspectUniv(u)}
-                      className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:text-[#2563EB] hover:underline cursor-pointer"
                     >
                       Inspect Limits
                     </button>
@@ -970,7 +970,7 @@ export default function SchoolsPage() {
                   </div>
 
                   {u.motto && (
-                    <p className="text-[11px] text-slate-500 italic border-l-2 border-blue-400 pl-2">
+                    <p className="text-[11px] text-slate-500 italic border-l-2 border-[#60A5FA] pl-2">
                       &ldquo;{u.motto}&rdquo;
                     </p>
                   )}
@@ -1019,7 +1019,7 @@ export default function SchoolsPage() {
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => openEditModal(u)}
-                      className="p-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#3882F6] text-slate-600 transition-colors cursor-pointer"
                       title="Edit School & Governance Limits"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
@@ -1056,7 +1056,7 @@ export default function SchoolsPage() {
             {/* Modal Header */}
             <div className="h-14 px-6 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                <Building2 className="h-5 w-5 text-blue-600" />
+                <Building2 className="h-5 w-5 text-[#3882F6]" />
                 <span>{editingId ? `Edit ${name || "School"}` : "Register New School"}</span>
               </div>
               <button
@@ -1074,7 +1074,7 @@ export default function SchoolsPage() {
                 onClick={() => setModalTab("general")}
                 className={`py-3 text-xs font-bold transition-all relative flex items-center gap-2 cursor-pointer ${
                   modalTab === "general"
-                    ? "text-blue-600 border-b-2 border-blue-600"
+                    ? "text-[#3882F6] dark:text-[#60A5FA] border-b-2 border-[#3882F6]"
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -1087,7 +1087,7 @@ export default function SchoolsPage() {
                 onClick={() => setModalTab("governance")}
                 className={`py-3 text-xs font-bold transition-all relative flex items-center gap-2 cursor-pointer ${
                   modalTab === "governance"
-                    ? "text-blue-600 border-b-2 border-blue-600"
+                    ? "text-[#3882F6] dark:text-[#60A5FA] border-b-2 border-[#3882F6]"
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -1121,12 +1121,12 @@ export default function SchoolsPage() {
                         onClick={() => setSchoolType("university")}
                         className={`p-3 rounded-xl border text-left flex flex-col gap-1 transition-all cursor-pointer ${
                           schoolType === "university"
-                            ? "border-blue-500 bg-blue-50/70 text-blue-900 shadow-2xs ring-1 ring-blue-500"
+                            ? "border-[#3882F6] bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-slate-900 dark:text-white shadow-2xs ring-1 ring-[#3882F6]"
                             : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700"
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <Building2 className={`h-4 w-4 ${schoolType === "university" ? "text-blue-600" : "text-slate-500"}`} />
+                          <Building2 className={`h-4 w-4 ${schoolType === "university" ? "text-[#3882F6]" : "text-slate-500"}`} />
                           <span className="text-xs font-bold">University</span>
                         </div>
                         <span className="text-[10px] text-slate-500 leading-tight">
@@ -1182,7 +1182,7 @@ export default function SchoolsPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Accra Metropolitan University"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -1196,7 +1196,7 @@ export default function SchoolsPage() {
                       value={code}
                       onChange={(e) => setCode(e.target.value.toUpperCase())}
                       placeholder="e.g. AMU"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-mono text-xs uppercase focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-mono text-xs uppercase focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -1209,7 +1209,7 @@ export default function SchoolsPage() {
                       value={shortName}
                       onChange={(e) => setShortName(e.target.value)}
                       placeholder="e.g. Metro Uni"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -1220,7 +1220,7 @@ export default function SchoolsPage() {
                     <select
                       value={status}
                       onChange={(e) => setStatus(e.target.value as any)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     >
                       <option value="active">Active (Operational)</option>
                       <option value="maintenance">Maintenance Mode</option>
@@ -1235,7 +1235,7 @@ export default function SchoolsPage() {
                     <select
                       value={currency}
                       onChange={(e) => setCurrency(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     >
                       <option value="GHS">GHS (GH₵ - Ghanaian Cedi)</option>
                       <option value="USD">USD ($ - US Dollar)</option>
@@ -1265,7 +1265,7 @@ export default function SchoolsPage() {
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -1278,7 +1278,7 @@ export default function SchoolsPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="info@university.edu"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-xs focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -1291,7 +1291,7 @@ export default function SchoolsPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+233 24 000 0000"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -1304,7 +1304,7 @@ export default function SchoolsPage() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="Main Campus Boulevard"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                     />
                   </div>
 
@@ -1364,20 +1364,20 @@ export default function SchoolsPage() {
                         onClick={() => setFullAccess(false)}
                         className={`p-3.5 rounded-xl border-2 cursor-pointer transition-all ${
                           !fullAccess
-                            ? "border-indigo-600 bg-indigo-50/40 text-indigo-950 shadow-xs"
+                            ? "border-[#3882F6] bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-slate-900 dark:text-white shadow-xs"
                             : "border-slate-200 hover:border-slate-300 bg-white text-slate-700"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="font-bold text-xs flex items-center gap-1.5 text-indigo-800">
-                            <ShieldAlert className="h-4 w-4 text-indigo-600" />
+                          <span className="font-bold text-xs flex items-center gap-1.5 text-[#3882F6] dark:text-[#93C5FD]">
+                            <ShieldAlert className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
                             Custom Restrictions & Quotas
                           </span>
                           <input
                             type="radio"
                             checked={!fullAccess}
                             onChange={() => setFullAccess(false)}
-                            className="text-indigo-600 focus:ring-indigo-500"
+                            className="accent-[#3882F6]"
                           />
                         </div>
                         <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -1391,8 +1391,8 @@ export default function SchoolsPage() {
                   {/* Restrictive Quota Inputs (Shown only if Full Access is false) */}
                   {!fullAccess ? (
                     <div className="space-y-4 pt-3 border-t border-slate-200">
-                      <div className="bg-indigo-50/60 border border-indigo-200 p-3 rounded-xl text-xs text-indigo-900 flex items-start gap-2">
-                        <Info className="h-4 w-4 text-indigo-600 shrink-0 mt-0.5" />
+                      <div className="bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 p-3 rounded-xl text-xs text-slate-900 dark:text-slate-100 flex items-start gap-2">
+                        <Info className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA] shrink-0 mt-0.5" />
                         <div>
                           <strong>Multi-Tenant Quota Enforcement:</strong> The limits configured below
                           will be enforced across the tenant. Attempting to exceed these quotas will
@@ -1404,7 +1404,7 @@ export default function SchoolsPage() {
                       <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                         <div className="flex items-center justify-between">
                           <label className="text-xs font-bold text-slate-900 flex items-center gap-2">
-                            <Users className="h-4 w-4 text-blue-600" />
+                            <Users className="h-4 w-4 text-[#3882F6]" />
                             <span>Maximum Allowed Users</span>
                           </label>
                           <label className="flex items-center gap-2 text-xs cursor-pointer">
@@ -1416,7 +1416,7 @@ export default function SchoolsPage() {
                                 if (!e.target.checked) setMaxUsers("");
                                 else if (!maxUsers) setMaxUsers("100");
                               }}
-                              className="rounded text-blue-600 focus:ring-blue-500"
+                              className="rounded accent-[#3882F6]"
                             />
                             <span className="text-slate-600 font-medium">Enforce User Limit</span>
                           </label>
@@ -1431,7 +1431,7 @@ export default function SchoolsPage() {
                                 placeholder="e.g. 100"
                                 value={maxUsers}
                                 onChange={(e) => setMaxUsers(e.target.value)}
-                                className="w-40 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                                className="w-40 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#3882F6]"
                               />
                               <span className="text-xs text-slate-500">total accounts (admins, faculty, students)</span>
                             </div>
@@ -1442,7 +1442,7 @@ export default function SchoolsPage() {
                                   type="button"
                                   key={preset}
                                   onClick={() => setMaxUsers(String(preset))}
-                                  className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-600 transition-colors"
+                                  className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600 hover:border-[#60A5FA] hover:text-[#3882F6] transition-colors"
                                 >
                                   {preset}
                                 </button>
@@ -1460,7 +1460,7 @@ export default function SchoolsPage() {
                       <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                         <div className="flex items-center justify-between">
                           <label className="text-xs font-bold text-slate-900 flex items-center gap-2">
-                            <Layers className="h-4 w-4 text-purple-600" />
+                            <Layers className="h-4 w-4 text-[#3882F6]" />
                             <span>Maximum Allowed Departments</span>
                           </label>
                           <label className="flex items-center gap-2 text-xs cursor-pointer">
@@ -1472,7 +1472,7 @@ export default function SchoolsPage() {
                                 if (!e.target.checked) setMaxDepartments("");
                                 else if (!maxDepartments) setMaxDepartments("10");
                               }}
-                              className="rounded text-purple-600 focus:ring-purple-500"
+                              className="rounded accent-[#3882F6]"
                             />
                             <span className="text-slate-600 font-medium">Enforce Department Limit</span>
                           </label>
@@ -1487,7 +1487,7 @@ export default function SchoolsPage() {
                                 placeholder="e.g. 10"
                                 value={maxDepartments}
                                 onChange={(e) => setMaxDepartments(e.target.value)}
-                                className="w-40 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                                className="w-40 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#3882F6]"
                               />
                               <span className="text-xs text-slate-500">academic departments</span>
                             </div>
@@ -1498,7 +1498,7 @@ export default function SchoolsPage() {
                                   type="button"
                                   key={preset}
                                   onClick={() => setMaxDepartments(String(preset))}
-                                  className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600 hover:border-purple-300 hover:text-purple-600 transition-colors"
+                                  className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-600 hover:border-[#60A5FA] hover:text-[#3882F6] transition-colors"
                                 >
                                   {preset}
                                 </button>
@@ -1516,7 +1516,7 @@ export default function SchoolsPage() {
                       <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                         <div className="flex items-center justify-between">
                           <label className="text-xs font-bold text-slate-900 flex items-center gap-2">
-                            <Lock className="h-4 w-4 text-indigo-600" />
+                            <Lock className="h-4 w-4 text-[#60A5FA]" />
                             <span>Maximum Distinct Roles</span>
                           </label>
                           <label className="flex items-center gap-2 text-xs cursor-pointer">
@@ -1528,7 +1528,7 @@ export default function SchoolsPage() {
                                 if (!e.target.checked) setMaxRoles("");
                                 else if (!maxRoles) setMaxRoles("6");
                               }}
-                              className="rounded text-indigo-600 focus:ring-indigo-500"
+                              className="rounded accent-[#3882F6]"
                             />
                             <span className="text-slate-600 font-medium">Enforce Roles Count Limit</span>
                           </label>
@@ -1543,7 +1543,7 @@ export default function SchoolsPage() {
                               placeholder="e.g. 6"
                               value={maxRoles}
                               onChange={(e) => setMaxRoles(e.target.value)}
-                              className="w-40 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-500"
+                              className="w-40 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#3882F6]"
                             />
                             <span className="text-xs text-slate-500">max distinct roles assigned simultaneously</span>
                           </div>
@@ -1569,7 +1569,7 @@ export default function SchoolsPage() {
                             <button
                               type="button"
                               onClick={() => setAllowedRoles(AVAILABLE_UNIVERSITY_ROLES.map((r) => r.code))}
-                              className="text-blue-600 hover:underline cursor-pointer font-medium"
+                              className="text-[#3882F6] dark:text-[#60A5FA] hover:underline cursor-pointer font-medium"
                             >
                               All Roles
                             </button>
@@ -1577,7 +1577,7 @@ export default function SchoolsPage() {
                             <button
                               type="button"
                               onClick={selectCoreAcademicRoles}
-                              className="text-indigo-600 hover:underline cursor-pointer font-medium"
+                              className="text-[#3882F6] dark:text-[#60A5FA] hover:underline cursor-pointer font-medium"
                             >
                               Core Academic Only
                             </button>
@@ -1600,7 +1600,7 @@ export default function SchoolsPage() {
                                 key={r.code}
                                 className={`flex items-start gap-2.5 p-2 rounded-lg border text-xs cursor-pointer transition-all ${
                                   isChecked
-                                    ? "bg-indigo-50/80 border-indigo-200 text-indigo-950 font-medium"
+                                    ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 border-[#3882F6]/30 text-slate-900 dark:text-white font-medium"
                                     : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
                                 }`}
                               >
@@ -1608,7 +1608,7 @@ export default function SchoolsPage() {
                                   type="checkbox"
                                   checked={isChecked}
                                   onChange={() => toggleRoleSelection(r.code)}
-                                  className="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500"
+                                  className="mt-0.5 rounded accent-[#3882F6]"
                                 />
                                 <div className="min-w-0">
                                   <div className="font-semibold text-slate-900 truncate flex items-center justify-between">
@@ -1649,7 +1649,7 @@ export default function SchoolsPage() {
                     <button
                       type="button"
                       onClick={() => setModalTab("governance")}
-                      className="text-blue-600 hover:underline font-semibold"
+                      className="text-[#3882F6] dark:text-[#60A5FA] hover:underline font-semibold"
                     >
                       Next: Configure Quotas & Roles →
                     </button>
@@ -1657,7 +1657,7 @@ export default function SchoolsPage() {
                     <button
                       type="button"
                       onClick={() => setModalTab("general")}
-                      className="text-blue-600 hover:underline font-semibold"
+                      className="text-[#3882F6] dark:text-[#60A5FA] hover:underline font-semibold"
                     >
                       ← Back to General Info
                     </button>
@@ -1675,7 +1675,7 @@ export default function SchoolsPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
+                    className="px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
                   >
                     {isSubmitting ? (
                       <>
@@ -1701,7 +1701,7 @@ export default function SchoolsPage() {
           <div className="relative w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 text-slate-800 animate-in fade-in zoom-in-95 duration-150 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] border border-[#3882F6]/25 flex items-center justify-center">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
@@ -1714,7 +1714,7 @@ export default function SchoolsPage() {
                           ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                           : (inspectUniv.school_type || inspectUniv.institution_type) === "vocational_school"
                           ? "bg-amber-50 text-amber-700 border border-amber-200"
-                          : "bg-blue-50 text-blue-700 border border-blue-200"
+                          : "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25"
                       }`}
                     >
                       {(inspectUniv.school_type || inspectUniv.institution_type) === "high_school"
@@ -1739,14 +1739,14 @@ export default function SchoolsPage() {
               className={`p-3 rounded-xl border flex items-center justify-between text-xs ${
                 inspectUniv.full_access !== false
                   ? "bg-emerald-50 border-emerald-200 text-emerald-900"
-                  : "bg-indigo-50 border-indigo-200 text-indigo-900"
+                  : "bg-[#EFF6FF] dark:bg-[#3882F6]/15 border-[#3882F6]/25 text-slate-900 dark:text-slate-100"
               }`}
             >
               <div className="flex items-center gap-2">
                 {inspectUniv.full_access !== false ? (
                   <Sparkles className="h-4 w-4 text-emerald-600" />
                 ) : (
-                  <ShieldAlert className="h-4 w-4 text-indigo-600" />
+                  <ShieldAlert className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
                 )}
                 <span className="font-bold">
                   {inspectUniv.full_access !== false
@@ -1857,7 +1857,7 @@ export default function SchoolsPage() {
                   setInspectUniv(null);
                   openEditModal(target);
                 }}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs cursor-pointer"
               >
                 Modify Quotas & Limits
               </button>

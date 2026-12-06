@@ -5,17 +5,17 @@ import LiveCrudModule, { LiveCrudTabConfig } from "@/components/admin/LiveCrudMo
 
 const GRADE_STYLE: Record<string, string> = {
   A: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  "B+": "border-blue-200 bg-blue-50 text-blue-700",
-  B: "border-blue-200 bg-blue-50 text-blue-700",
-  "C+": "border-indigo-200 bg-indigo-50 text-indigo-700",
-  C: "border-indigo-200 bg-indigo-50 text-indigo-700",
+  "B+": "border-[#3882F6]/25 bg-[#EFF6FF] text-[#2563EB]",
+  B: "border-[#3882F6]/25 bg-[#EFF6FF] text-[#2563EB]",
+  "C+": "border-[#60A5FA]/35 bg-[#EFF6FF] text-[#3882F6]",
+  C: "border-[#60A5FA]/35 bg-[#EFF6FF] text-[#3882F6]",
   D: "border-amber-200 bg-amber-50 text-amber-700",
   F: "border-rose-200 bg-rose-50 text-rose-700",
 };
 
 const PUBLISH_STYLE: Record<string, string> = {
   published: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  moderated: "border-blue-200 bg-blue-50 text-blue-700",
+  moderated: "border-[#3882F6]/25 bg-[#EFF6FF] text-[#3882F6]",
   draft: "border-amber-200 bg-amber-50 text-amber-700",
 };
 
@@ -246,7 +246,7 @@ export default function ExamsAndGradesPage() {
               <select
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
-                className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-700 outline-none focus:border-indigo-500"
+                className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-700 outline-none focus:border-[#3882F6]"
               >
                 <option value="all">All Students</option>
                 {(lookups.students || []).map((st: any) => (
@@ -285,7 +285,7 @@ export default function ExamsAndGradesPage() {
                           {tr.weightedPoints.toFixed(1)}
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <span className="inline-flex rounded-full border border-indigo-200 bg-indigo-50 px-3 py-0.5 text-xs font-bold text-indigo-700">
+                          <span className="inline-flex rounded-full border border-[#3882F6]/25 bg-[#EFF6FF] px-3 py-0.5 text-xs font-bold text-[#3882F6]">
                             {tr.cgpa.toFixed(2)} / 4.00
                           </span>
                         </td>

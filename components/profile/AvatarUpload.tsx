@@ -117,7 +117,7 @@ export function AvatarUpload({
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading || removing}
             aria-label="Upload profile photo"
-            className="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md border-2 border-white dark:border-slate-900 cursor-pointer disabled:opacity-50"
+            className="absolute -bottom-1 -right-1 h-7 w-7 rounded-full bg-[#3882F6] hover:bg-[#2563EB] text-white flex items-center justify-center shadow-md border-2 border-white dark:border-slate-900 cursor-pointer disabled:opacity-50"
           >
             {uploading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -159,7 +159,7 @@ export function AvatarUpload({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading || removing}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-semibold cursor-pointer"
         >
           {uploading ? (
             <>

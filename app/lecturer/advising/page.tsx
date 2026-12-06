@@ -101,7 +101,7 @@ export default function LecturerAdvisingPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
             <GraduationCap className="h-3.5 w-3.5" />
             <span>Academic Advising &amp; Project Supervision</span>
           </div>
@@ -117,7 +117,7 @@ export default function LecturerAdvisingPage() {
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer self-start"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer self-start"
           >
             {showForm ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
             <span>{showForm ? "Close Form" : "Log Advising Note"}</span>
@@ -143,7 +143,7 @@ export default function LecturerAdvisingPage() {
       {showForm && (
         <form
           onSubmit={handleSaveNote}
-          className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 p-6 space-y-4"
+          className="rounded-2xl border border-[#3882F6]/30 dark:border-[#3882F6]/40 bg-white dark:bg-slate-900 p-6 space-y-4"
         >
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             Record Mentorship / Advising Session
@@ -261,7 +261,7 @@ export default function LecturerAdvisingPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
             >
               {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>Save Note</span>
@@ -286,7 +286,7 @@ export default function LecturerAdvisingPage() {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD]">
                       {n.advising_type}
                     </span>
                     <span className="text-xs font-bold text-slate-900 dark:text-white">

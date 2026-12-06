@@ -340,7 +340,7 @@ export default function TransportManagementPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#64748B] font-medium">
-            <span className="text-[#3B82F6] hover:underline cursor-pointer">Dashboard</span>
+            <span className="text-[#3882F6] hover:underline cursor-pointer">Dashboard</span>
             <span>/</span>
             <span className="text-[#1E293B] font-semibold">Campus Transport & Fleet</span>
           </div>
@@ -354,7 +354,7 @@ export default function TransportManagementPage() {
 
         <button
           onClick={openAddModal}
-          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Add Shuttle Route</span>
@@ -373,7 +373,7 @@ export default function TransportManagementPage() {
             </h3>
             <span className="text-[11px] text-emerald-600 font-medium">Mapped campus corridors</span>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
             <RouteIcon className="h-5 w-5" />
           </div>
         </div>
@@ -403,7 +403,7 @@ export default function TransportManagementPage() {
             </h3>
             <span className="text-[11px] text-[#64748B] font-medium">Total passenger seats</span>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
             <Users className="h-5 w-5" />
           </div>
         </div>
@@ -433,7 +433,7 @@ export default function TransportManagementPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by route name, code (e.g. TR-001), bus plate, station, or driver..."
-            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#2563EB]"
+            className="w-full pl-9 pr-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:outline-none focus:border-[#3882F6]"
           />
         </div>
 
@@ -499,7 +499,7 @@ export default function TransportManagementPage() {
                   <tr key={r.id} className="hover:bg-[#F8FAFC]/80 transition-colors">
                     <td className="py-3.5 px-4 font-bold text-[#1E293B]">
                       <div className="flex items-center gap-1.5">
-                        <Compass className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                        <Compass className="h-3.5 w-3.5 text-[#3882F6] shrink-0" />
                         <span>{r.route_name}</span>
                       </div>
                       <div className="text-[11px] text-[#64748B] font-normal mt-0.5 flex items-center gap-1">
@@ -510,7 +510,7 @@ export default function TransportManagementPage() {
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#2563EB]">
+                    <td className="py-3.5 px-4 font-mono font-bold text-[#3882F6]">
                       {r.route_code}
                     </td>
 
@@ -569,7 +569,7 @@ export default function TransportManagementPage() {
                         <button
                           onClick={() => openEditModal(r)}
                           title="Edit Route & Vehicle"
-                          className="p-1.5 rounded-lg text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-600 hover:text-[#3882F6] hover:bg-[#EFF6FF] transition-colors cursor-pointer"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </button>
@@ -604,7 +604,7 @@ export default function TransportManagementPage() {
           <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden max-h-[90vh] flex flex-col">
             <div className="px-6 py-4 border-b border-[#F1F5F9] flex items-center justify-between bg-[#F8FAFC]">
               <div className="flex items-center gap-2">
-                <BusFront className="h-5 w-5 text-[#2563EB]" />
+                <BusFront className="h-5 w-5 text-[#3882F6]" />
                 <h3 className="text-sm font-bold text-[#1E293B]">Provision Shuttle Route & Vehicle</h3>
               </div>
               <button
@@ -624,7 +624,7 @@ export default function TransportManagementPage() {
                   placeholder="e.g. Campus Terminal → Downtown Station"
                   value={formData.routeName}
                   onChange={(e) => setFormData({ ...formData, routeName: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                 />
               </div>
 
@@ -637,7 +637,7 @@ export default function TransportManagementPage() {
                     placeholder="TR-004"
                     value={formData.routeCode}
                     onChange={(e) => setFormData({ ...formData, routeCode: e.target.value.toUpperCase() })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono uppercase focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono uppercase focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -647,7 +647,7 @@ export default function TransportManagementPage() {
                     required
                     value={formData.departureTime}
                     onChange={(e) => setFormData({ ...formData, departureTime: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -661,7 +661,7 @@ export default function TransportManagementPage() {
                     placeholder={auxSpec.transportDeparturePlaceholder}
                     value={formData.departureLocation}
                     onChange={(e) => setFormData({ ...formData, departureLocation: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -672,7 +672,7 @@ export default function TransportManagementPage() {
                     placeholder="e.g. Downtown Central Station"
                     value={formData.arrivalLocation}
                     onChange={(e) => setFormData({ ...formData, arrivalLocation: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -692,7 +692,7 @@ export default function TransportManagementPage() {
                     placeholder="UMS-BUS-04"
                     value={formData.busNumber}
                     onChange={(e) => setFormData({ ...formData, busNumber: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -703,7 +703,7 @@ export default function TransportManagementPage() {
                     min={1}
                     value={formData.capacity}
                     onChange={(e) => setFormData({ ...formData, capacity: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -714,7 +714,7 @@ export default function TransportManagementPage() {
                     min={0}
                     value={formData.fareAmount}
                     onChange={(e) => setFormData({ ...formData, fareAmount: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -727,7 +727,7 @@ export default function TransportManagementPage() {
                     placeholder="e.g. Mercedes-Benz Sprinter 516"
                     value={formData.model}
                     onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -735,7 +735,7 @@ export default function TransportManagementPage() {
                   <select
                     value={formData.isActive ? "true" : "false"}
                     onChange={(e) => setFormData({ ...formData, isActive: e.target.value === "true" })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   >
                     <option value="true">Active in Service</option>
                     <option value="false">Offline / Maintenance</option>
@@ -752,7 +752,7 @@ export default function TransportManagementPage() {
                     placeholder="Driver full name"
                     value={formData.driverName}
                     onChange={(e) => setFormData({ ...formData, driverName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -762,7 +762,7 @@ export default function TransportManagementPage() {
                     placeholder="+233 24 555 0100"
                     value={formData.driverPhone}
                     onChange={(e) => setFormData({ ...formData, driverPhone: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -778,7 +778,7 @@ export default function TransportManagementPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Saving to Database..." : "Save Route to Database"}
                 </button>
@@ -794,7 +794,7 @@ export default function TransportManagementPage() {
           <div className="bg-white w-full max-w-xl rounded-2xl shadow-2xl border border-[#E2E8F0] overflow-hidden max-h-[90vh] flex flex-col">
             <div className="px-6 py-4 border-b border-[#F1F5F9] flex items-center justify-between bg-[#F8FAFC]">
               <div className="flex items-center gap-2">
-                <Edit2 className="h-5 w-5 text-[#2563EB]" />
+                <Edit2 className="h-5 w-5 text-[#3882F6]" />
                 <div>
                   <h3 className="text-sm font-bold text-[#1E293B]">
                     Edit Route: {selectedRoute.route_code}
@@ -820,7 +820,7 @@ export default function TransportManagementPage() {
                   required
                   value={formData.routeName}
                   onChange={(e) => setFormData({ ...formData, routeName: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                 />
               </div>
 
@@ -832,7 +832,7 @@ export default function TransportManagementPage() {
                     required
                     value={formData.routeCode}
                     onChange={(e) => setFormData({ ...formData, routeCode: e.target.value.toUpperCase() })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono uppercase focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono uppercase focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -842,7 +842,7 @@ export default function TransportManagementPage() {
                     required
                     value={formData.departureTime}
                     onChange={(e) => setFormData({ ...formData, departureTime: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -855,7 +855,7 @@ export default function TransportManagementPage() {
                     required
                     value={formData.departureLocation}
                     onChange={(e) => setFormData({ ...formData, departureLocation: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -865,7 +865,7 @@ export default function TransportManagementPage() {
                     required
                     value={formData.arrivalLocation}
                     onChange={(e) => setFormData({ ...formData, arrivalLocation: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -884,7 +884,7 @@ export default function TransportManagementPage() {
                     required
                     value={formData.busNumber}
                     onChange={(e) => setFormData({ ...formData, busNumber: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs font-mono focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -895,7 +895,7 @@ export default function TransportManagementPage() {
                     min={1}
                     value={formData.capacity}
                     onChange={(e) => setFormData({ ...formData, capacity: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -906,7 +906,7 @@ export default function TransportManagementPage() {
                     min={0}
                     value={formData.fareAmount}
                     onChange={(e) => setFormData({ ...formData, fareAmount: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -918,7 +918,7 @@ export default function TransportManagementPage() {
                     type="text"
                     value={formData.model}
                     onChange={(e) => setFormData({ ...formData, model: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -926,7 +926,7 @@ export default function TransportManagementPage() {
                   <select
                     value={formData.isActive ? "true" : "false"}
                     onChange={(e) => setFormData({ ...formData, isActive: e.target.value === "true" })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs text-[#1E293B] focus:border-[#3882F6] focus:outline-none"
                   >
                     <option value="true">Active in Service</option>
                     <option value="false">Offline / Maintenance</option>
@@ -942,7 +942,7 @@ export default function TransportManagementPage() {
                     required
                     value={formData.driverName}
                     onChange={(e) => setFormData({ ...formData, driverName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -951,7 +951,7 @@ export default function TransportManagementPage() {
                     type="text"
                     value={formData.driverPhone}
                     onChange={(e) => setFormData({ ...formData, driverPhone: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#2563EB] focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs focus:border-[#3882F6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -967,7 +967,7 @@ export default function TransportManagementPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? "Updating Database..." : "Save Changes"}
                 </button>

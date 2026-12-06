@@ -119,13 +119,13 @@ export default function UniversityCourseRegistrationPage() {
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 min-w-[230px]">
           <div className="flex items-center justify-between text-xs font-bold mb-1.5">
             <span className="text-slate-600 dark:text-slate-300">Credit Load</span>
-            <span className="text-blue-600 dark:text-blue-400">
+            <span className="text-[#3882F6] dark:text-[#60A5FA]">
               {registeredCredits} / {maxCredits} Credits
             </span>
           </div>
           <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
             <div
-              className="h-full rounded-full bg-blue-600 transition-all"
+              className="h-full rounded-full bg-[#3882F6] transition-all"
               style={{ width: `${creditPct}%` }}
             />
           </div>
@@ -153,7 +153,7 @@ export default function UniversityCourseRegistrationPage() {
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <ClipboardList className="h-4 w-4 text-blue-600" />
+            <ClipboardList className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Registered Courses ({enrolments.length})</span>
           </h2>
           <span className="text-xs font-semibold text-slate-500">
@@ -209,7 +209,7 @@ export default function UniversityCourseRegistrationPage() {
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-indigo-600" />
+            <BookOpen className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Available Semester Courses ({availableCourses.length})</span>
           </h2>
 
@@ -219,7 +219,7 @@ export default function UniversityCourseRegistrationPage() {
                 type="checkbox"
                 checked={onlyMyProgram}
                 onChange={(e) => setOnlyMyProgram(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600"
+                className="rounded border-slate-300 accent-[#3882F6] text-[#3882F6]"
               />
               <span>My Department / Program only</span>
             </label>
@@ -231,7 +231,7 @@ export default function UniversityCourseRegistrationPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search code or course title..."
-                className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:border-blue-500"
+                className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:border-[#3882F6]"
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export default function UniversityCourseRegistrationPage() {
               >
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[10px] font-bold">
                       {course.code}
                     </span>
                     <span className="text-[11px] font-bold text-slate-500">
@@ -266,7 +266,7 @@ export default function UniversityCourseRegistrationPage() {
                       `${course.department_name || "General"} · ${course.programme_name || "All Programs"}`}
                   </p>
                   {course.lecturer_name && (
-                    <div className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">
+                    <div className="text-[11px] font-medium text-[#3882F6] dark:text-[#60A5FA]">
                       Lecturer: {course.lecturer_name}
                     </div>
                   )}
@@ -276,7 +276,7 @@ export default function UniversityCourseRegistrationPage() {
                   type="button"
                   disabled={busyId === `add-${course.id}`}
                   onClick={() => handleRegister(course.id)}
-                  className="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="w-full py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
                   {busyId === `add-${course.id}` ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

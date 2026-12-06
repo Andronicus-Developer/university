@@ -63,7 +63,8 @@ export const SCHOOL_PORTAL_CONFIG: Record<PortalSchoolType, SchoolPortalConfig> 
   university: {
     schoolType: "university",
     portalBadge: "University Portal",
-    badgeClasses: "bg-blue-50 text-blue-700 border-blue-200",
+    badgeClasses:
+      "bg-[#EFF6FF] text-[#3882F6] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
     learnerSingular: "Student",
     learnerPlural: "Students",
     instructorSingular: "Lecturer",
@@ -143,7 +144,8 @@ export const SCHOOL_PORTAL_CONFIG: Record<PortalSchoolType, SchoolPortalConfig> 
   high_school: {
     schoolType: "high_school",
     portalBadge: "High School Portal",
-    badgeClasses: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    badgeClasses:
+      "bg-[#EFF6FF] text-[#3882F6] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
     learnerSingular: "Student",
     learnerPlural: "Students",
     instructorSingular: "Teacher",
@@ -223,7 +225,8 @@ export const SCHOOL_PORTAL_CONFIG: Record<PortalSchoolType, SchoolPortalConfig> 
   vocational: {
     schoolType: "vocational",
     portalBadge: "Vocational Portal",
-    badgeClasses: "bg-amber-50 text-amber-800 border-amber-200",
+    badgeClasses:
+      "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
     learnerSingular: "Trainee",
     learnerPlural: "Trainees / Students",
     instructorSingular: "Instructor",

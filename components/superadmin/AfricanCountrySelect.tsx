@@ -191,10 +191,10 @@ export function AfricanCountrySelect({
                     onClick={() => handleSelect(opt)}
                     className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-xs text-left transition-colors ${
                       isSelected
-                        ? "bg-blue-50 text-blue-700 font-semibold"
+                        ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] font-semibold"
                         : isOther
-                        ? "text-slate-600 hover:bg-slate-50 border-t border-slate-100"
-                        : "text-slate-800 hover:bg-slate-50"
+                        ? "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 border-t border-slate-100 dark:border-slate-800"
+                        : "text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                   >
                     <span className="flex items-center gap-2 min-w-0">
@@ -205,7 +205,7 @@ export function AfricanCountrySelect({
                       {!isOther && (
                         <span className="text-[10px] font-mono text-slate-400">{opt.code}</span>
                       )}
-                      {isSelected && <Check className="h-3.5 w-3.5 text-blue-600" />}
+                      {isSelected && <Check className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />}
                     </span>
                   </button>
                 );

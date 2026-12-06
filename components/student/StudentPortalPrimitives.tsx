@@ -7,7 +7,7 @@ import { AlertCircle, ArrowRight, Database, Loader2, RefreshCw } from "lucide-re
 export function StudentPageLoading({ label = "Loading live records..." }: { label?: string }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[45vh] gap-3">
-      <Loader2 className="h-8 w-8 animate-spin text-blue-600 dark:text-blue-400" />
+      <Loader2 className="h-8 w-8 animate-spin text-[#3882F6] dark:text-[#60A5FA]" />
       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</p>
     </div>
   );
@@ -90,7 +90,7 @@ export function StudentEmptyState({
       {actionHref && actionLabel && (
         <Link
           href={actionHref}
-          className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
+          className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold transition-colors shadow-xs shadow-[#3882F6]/20"
         >
           <span>{actionLabel}</span>
           <ArrowRight className="h-3.5 w-3.5" />

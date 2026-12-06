@@ -134,7 +134,7 @@ function IntegrationConfigContent() {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto py-16 flex flex-col items-center justify-center gap-3 text-slate-500">
-        <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+        <Loader2 className="h-7 w-7 animate-spin text-[#3882F6]" />
         <p className="text-xs font-medium">Loading integration configuration...</p>
       </div>
     );
@@ -145,7 +145,7 @@ function IntegrationConfigContent() {
       <div className="max-w-3xl mx-auto py-10 space-y-4">
         <Link
           href="/superadmin/integrations"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3882F6] hover:text-[#2563EB]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Integrations &amp; APIs</span>
@@ -196,14 +196,14 @@ function IntegrationConfigContent() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium flex-wrap">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline"
           >
             Super Admin
           </Link>
           <span className="text-slate-300">/</span>
           <Link
             href="/superadmin/integrations"
-            className="text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline"
           >
             Integrations &amp; APIs
           </Link>
@@ -225,7 +225,7 @@ function IntegrationConfigContent() {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-[10.5px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#3882F6]/20 text-[#3882F6] text-[10.5px] font-bold">
                 {record.category}
               </span>
               <span
@@ -250,7 +250,7 @@ function IntegrationConfigContent() {
         </div>
 
         <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-[11.5px] text-slate-600 flex items-start gap-2">
-          <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
+          <ShieldCheck className="h-4 w-4 text-[#3882F6] shrink-0 mt-0.5" />
           <span>{record.docsHint}</span>
         </div>
       </div>
@@ -273,7 +273,7 @@ function IntegrationConfigContent() {
         {/* Activation & Mode Card */}
         <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-5">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-            <Sliders className="h-4 w-4 text-blue-600" />
+            <Sliders className="h-4 w-4 text-[#3882F6]" />
             <span>Environment &amp; Activation Controls</span>
           </h2>
 
@@ -325,7 +325,7 @@ function IntegrationConfigContent() {
                   onClick={() => setMode("live")}
                   className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                     mode === "live"
-                      ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                      ? "bg-[#3882F6] text-white border-[#3882F6] shadow-2xs"
                       : "bg-transparent text-slate-500 border-transparent hover:text-slate-800"
                   }`}
                 >
@@ -340,7 +340,7 @@ function IntegrationConfigContent() {
         <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-blue-600" />
+              <KeyRound className="h-4 w-4 text-[#3882F6]" />
               <span>API Keys &amp; Provider Credentials</span>
             </h2>
             <span className="text-[11px] font-medium text-slate-400">
@@ -554,12 +554,12 @@ function IntegrationConfigContent() {
           </div>
 
           {fullWebhookUrl && (
-            <div className="p-4 rounded-xl bg-blue-50/60 border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-xl bg-[#EFF6FF]/70 border border-[#3882F6]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-[11px] font-bold text-blue-900">
+                <div className="text-[11px] font-bold text-slate-900">
                   Inbound Webhook Callback Endpoint
                 </div>
-                <div className="text-[11px] font-mono text-blue-700 truncate mt-0.5">
+                <div className="text-[11px] font-mono text-[#3882F6] truncate mt-0.5">
                   {fullWebhookUrl}
                 </div>
               </div>
@@ -570,7 +570,7 @@ function IntegrationConfigContent() {
                   setCopiedWebhook(true);
                   setTimeout(() => setCopiedWebhook(false), 1800);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 text-[11px] font-semibold hover:bg-blue-50 cursor-pointer shrink-0 w-fit"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#3882F6]/30 text-[#3882F6] text-[11px] font-semibold hover:bg-[#EFF6FF] cursor-pointer shrink-0 w-fit"
               >
                 {copiedWebhook ? (
                   <>
@@ -600,7 +600,7 @@ function IntegrationConfigContent() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm hover:shadow-md transition-all cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-sm hover:shadow-md transition-all cursor-pointer disabled:opacity-60"
           >
             {saving ? (
               <>
@@ -625,7 +625,7 @@ export default function IntegrationConfigPage() {
     <React.Suspense
       fallback={
         <div className="max-w-4xl mx-auto py-16 flex flex-col items-center justify-center gap-3 text-slate-500">
-          <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#3882F6]" />
           <p className="text-xs font-medium">Loading integration configuration...</p>
         </div>
       }

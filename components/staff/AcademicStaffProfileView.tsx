@@ -238,7 +238,7 @@ export default function AcademicStaffProfileView() {
                   data.assignedCourses.map((c) => (
                     <span
                       key={c.id}
-                      className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold text-[11px]"
+                      className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] font-semibold text-[11px]"
                     >
                       {c.code}
                     </span>
@@ -284,7 +284,7 @@ export default function AcademicStaffProfileView() {
           className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4"
         >
           <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <User className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Contact &amp; Academic Bio
             </h3>
@@ -322,7 +322,7 @@ export default function AcademicStaffProfileView() {
           <button
             type="submit"
             disabled={savingProfile}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
           >
             {savingProfile ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -338,7 +338,7 @@ export default function AcademicStaffProfileView() {
           className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4"
         >
           <div className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <KeyRound className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               Account Password Security
             </h3>

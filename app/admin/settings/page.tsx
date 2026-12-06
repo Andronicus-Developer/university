@@ -511,7 +511,7 @@ export default function SettingsPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-            <span className="text-blue-600 font-semibold">Dashboard</span>
+            <span className="text-[#3882F6] font-semibold">Dashboard</span>
             <span className="text-slate-300">/</span>
             <span className="text-slate-700 font-semibold">System Configuration</span>
           </div>
@@ -530,14 +530,14 @@ export default function SettingsPage() {
             title="Reload from Database"
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin text-[#3882F6]" : ""}`} />
             <span>Sync</span>
           </button>
 
           <button
             onClick={handleSaveAll}
             disabled={saving || loading}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white text-xs font-semibold shadow-sm shadow-blue-500/25 hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:bg-[#93C5FD] text-white text-xs font-semibold shadow-sm shadow-[#3882F6]/25 hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             {saving ? (
               <>
@@ -589,11 +589,11 @@ export default function SettingsPage() {
               onClick={() => setActiveTab(tab.id as SettingsTab)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
-                  ? "bg-white text-blue-600 shadow-xs shadow-slate-200"
+                  ? "bg-white text-[#3882F6] shadow-xs shadow-slate-200"
                   : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
               }`}
             >
-              <Icon className={`h-4 w-4 ${isActive ? "text-blue-600" : "text-slate-400"}`} />
+              <Icon className={`h-4 w-4 ${isActive ? "text-[#3882F6]" : "text-slate-400"}`} />
               <span>{tab.label}</span>
             </button>
           );
@@ -609,7 +609,7 @@ export default function SettingsPage() {
           <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
                   <User className="h-5 w-5" />
                 </div>
                 <div>
@@ -617,7 +617,7 @@ export default function SettingsPage() {
                   <p className="text-[11px] text-slate-500">Official system administrator credentials and role assignments.</p>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200">
+              <span className="px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#3882F6] text-[10px] font-bold border border-[#3882F6]/25">
                 Super Administrator
               </span>
             </div>
@@ -642,7 +642,7 @@ export default function SettingsPage() {
                     type="text"
                     value={accountForm.fullName}
                     onChange={(e) => setAccountForm({ ...accountForm, fullName: e.target.value })}
-                    className="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all font-medium"
+                    className="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all font-medium"
                     placeholder="Enter full name"
                   />
                 </div>
@@ -670,7 +670,7 @@ export default function SettingsPage() {
                     type="text"
                     value={accountForm.phone}
                     onChange={(e) => setAccountForm({ ...accountForm, phone: e.target.value })}
-                    className="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all font-medium"
+                    className="w-full pl-10 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all font-medium"
                     placeholder="+233..."
                   />
                 </div>
@@ -682,7 +682,7 @@ export default function SettingsPage() {
                   type="text"
                   value={accountForm.jobTitle}
                   onChange={(e) => setAccountForm({ ...accountForm, jobTitle: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all font-medium"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all font-medium"
                 />
               </div>
 
@@ -692,7 +692,7 @@ export default function SettingsPage() {
                   type="text"
                   value={accountForm.department}
                   onChange={(e) => setAccountForm({ ...accountForm, department: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all font-medium"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all font-medium"
                 />
               </div>
 
@@ -702,7 +702,7 @@ export default function SettingsPage() {
                   rows={3}
                   value={accountForm.bio}
                   onChange={(e) => setAccountForm({ ...accountForm, bio: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all"
                   placeholder="Operational responsibilities and key notes..."
                 />
               </div>
@@ -714,7 +714,7 @@ export default function SettingsPage() {
             {/* Change Password Card */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
               <div className="flex items-center gap-2.5 pb-2 border-b border-slate-100">
-                <div className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <div>
@@ -732,7 +732,7 @@ export default function SettingsPage() {
                       value={passwordState.newPassword}
                       onChange={(e) => setPasswordState({ ...passwordState, newPassword: e.target.value })}
                       placeholder="Min 8 characters"
-                      className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all pr-10"
+                      className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all pr-10"
                     />
                     <button
                       type="button"
@@ -751,14 +751,14 @@ export default function SettingsPage() {
                     value={passwordState.confirmPassword}
                     onChange={(e) => setPasswordState({ ...passwordState, confirmPassword: e.target.value })}
                     placeholder="Repeat new password"
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={passwordState.updating || !passwordState.newPassword}
-                  className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer"
                 >
                   {passwordState.updating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Lock className="h-3.5 w-3.5" />}
                   <span>{passwordState.updating ? "Updating..." : "Update Password"}</span>
@@ -824,7 +824,7 @@ export default function SettingsPage() {
           <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div>
@@ -842,7 +842,7 @@ export default function SettingsPage() {
                   {schoolForm.logoUrl ? (
                     <img src={schoolForm.logoUrl} alt="School Logo" className="h-full w-full object-contain" />
                   ) : (
-                    <div className="h-full w-full rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm">
+                    <div className="h-full w-full rounded-lg bg-[#3882F6] text-white flex items-center justify-center font-extrabold text-sm">
                       {schoolForm.abbreviation || "UMS"}
                     </div>
                   )}
@@ -863,7 +863,7 @@ export default function SettingsPage() {
                       type="button"
                       onClick={() => logoInputRef.current?.click()}
                       disabled={uploadingLogo}
-                      className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white text-[11px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                       {uploadingLogo ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
                       <span>{uploadingLogo ? "Uploading..." : "Upload Logo"}</span>
@@ -909,7 +909,7 @@ export default function SettingsPage() {
                       type="button"
                       onClick={() => sealInputRef.current?.click()}
                       disabled={uploadingSeal}
-                      className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white text-[11px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                       {uploadingSeal ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
                       <span>{uploadingSeal ? "Uploading..." : "Upload Seal"}</span>
@@ -937,7 +937,7 @@ export default function SettingsPage() {
                   type="text"
                   value={schoolForm.name}
                   onChange={(e) => setSchoolForm({ ...schoolForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-blue-600 focus:outline-none transition-all font-semibold"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:border-[#3882F6] focus:outline-none transition-all font-semibold"
                 />
               </div>
 
@@ -1074,7 +1074,7 @@ export default function SettingsPage() {
                   type="url"
                   value={schoolForm.website}
                   onChange={(e) => setSchoolForm({ ...schoolForm, website: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-blue-600 font-mono"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#3882F6] font-mono"
                 />
               </div>
             </div>
@@ -1136,7 +1136,7 @@ export default function SettingsPage() {
           <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div>
@@ -1232,7 +1232,7 @@ export default function SettingsPage() {
                   step="0.05"
                   value={academicForm.secondClassUpperGpa}
                   onChange={(e) => setAcademicForm({ ...academicForm, secondClassUpperGpa: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-blue-600"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-[#3882F6]"
                 />
               </div>
 
@@ -1319,7 +1319,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={academicForm.enableSelfRegistration}
                   onChange={(e) => setAcademicForm({ ...academicForm, enableSelfRegistration: e.target.checked })}
-                  className="h-4 w-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  className="h-4 w-4 rounded accent-[#3882F6] text-[#3882F6] focus:ring-[#3882F6] cursor-pointer"
                 />
               </label>
 
@@ -1332,7 +1332,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={academicForm.requireAdvisorApproval}
                   onChange={(e) => setAcademicForm({ ...academicForm, requireAdvisorApproval: e.target.checked })}
-                  className="h-4 w-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  className="h-4 w-4 rounded accent-[#3882F6] text-[#3882F6] focus:ring-[#3882F6] cursor-pointer"
                 />
               </label>
 
@@ -1345,7 +1345,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={academicForm.restrictTranscriptOnDebt}
                   onChange={(e) => setAcademicForm({ ...academicForm, restrictTranscriptOnDebt: e.target.checked })}
-                  className="h-4 w-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  className="h-4 w-4 rounded accent-[#3882F6] text-[#3882F6] focus:ring-[#3882F6] cursor-pointer"
                 />
               </label>
             </div>
@@ -1362,7 +1362,7 @@ export default function SettingsPage() {
           <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
+                <div className="h-9 w-9 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center">
                   <Palette className="h-5 w-5" />
                 </div>
                 <div>
@@ -1382,7 +1382,7 @@ export default function SettingsPage() {
                     onClick={() => setDisplayForm({ ...displayForm, theme: th.id, accentColor: th.primaryHex })}
                     className={`relative p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "border-blue-600 bg-blue-50/20 shadow-md ring-2 ring-blue-500/20"
+                        ? "border-[#3882F6] bg-[#EFF6FF]/40 shadow-md ring-2 ring-[#3882F6]/20"
                         : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs"
                     }`}
                   >
@@ -1392,7 +1392,7 @@ export default function SettingsPage() {
                         <span className="text-sm font-extrabold text-slate-900">{th.name}</span>
                         <div
                           className={`h-5 w-5 rounded-full border-2 flex items-center justify-center transition-all ${
-                            isSelected ? "border-blue-600 bg-blue-600 text-white" : "border-slate-300 bg-white"
+                            isSelected ? "border-[#3882F6] bg-[#3882F6] text-white" : "border-slate-300 bg-white"
                           }`}
                         >
                           {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
@@ -1459,8 +1459,8 @@ export default function SettingsPage() {
 
                     {/* Active Indicator Banner */}
                     {isSelected && (
-                      <div className="mt-4 pt-3 border-t border-blue-200 text-center">
-                        <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider">✓ Selected Theme</span>
+                      <div className="mt-4 pt-3 border-t border-[#3882F6]/25 text-center">
+                        <span className="text-[10px] font-bold text-[#3882F6] uppercase tracking-wider">✓ Selected Theme</span>
                       </div>
                     )}
                   </div>

@@ -396,7 +396,13 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
                     <span className="truncate">{item.label}</span>
                   </div>
                   {item.badge && (
-                    <span className="ml-2 px-1.5 py-0.5 text-[9px] font-bold rounded-md bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-200 border border-blue-200 dark:border-blue-800 uppercase tracking-wide shrink-0">
+                    <span
+                      className={`ml-2 px-1.5 py-0.5 text-[9px] font-bold rounded-md uppercase tracking-wide shrink-0 ${
+                        isActive
+                          ? "bg-white/25 text-white"
+                          : "bg-[#EFF6FF] dark:bg-[#1E3A8A]/50 text-[#3882F6] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-[#3882F6]/40"
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -416,7 +422,7 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
               <span className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
                 {studentName}
               </span>
-              <ShieldCheck className="h-3 w-3 text-blue-600 dark:text-blue-400 shrink-0" />
+              <ShieldCheck className="h-3 w-3 text-[#3882F6] dark:text-[#60A5FA] shrink-0" />
             </div>
             <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate">
               {[studentNumber, academicUnitLabel].filter(Boolean).join(" · ") ||
@@ -479,7 +485,7 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
                 value={quickSearch}
                 onChange={(e) => setQuickSearch(e.target.value)}
                 placeholder={`Filter ${portalConfig.portalBadge.toLowerCase()} menu...`}
-                className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all"
+                className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3882F6]/20 focus:border-[#3882F6] text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all"
               />
             </div>
           </div>
@@ -488,13 +494,13 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
           <div className="flex items-center gap-2.5 sm:gap-3">
             {currentTime && (
               <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">
-                <Clock className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                <Clock className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                 <span>{currentTime}</span>
               </div>
             )}
 
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-800/70 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
-              <Calendar className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 border border-[#BFDBFE] dark:border-[#3882F6]/40 text-[11px] font-semibold text-[#3882F6] dark:text-[#93C5FD]">
+              <Calendar className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
               <span>
                 {portalConfig.termLabel}: {academicYear || "Active"}
               </span>
@@ -528,7 +534,7 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
                   <span className="text-xs font-bold text-slate-800 dark:text-slate-100 leading-tight max-w-[130px] truncate">
                     {studentName}
                   </span>
-                  <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold leading-tight">
+                  <span className="text-[10px] text-[#3882F6] dark:text-[#60A5FA] font-semibold leading-tight">
                     {studentNumber || portalConfig.learnerSingular}
                   </span>
                 </div>
@@ -544,7 +550,7 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                       {userEmail}
                     </p>
-                    <p className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold mt-0.5 truncate">
+                    <p className="text-[10px] text-[#3882F6] dark:text-[#60A5FA] font-semibold mt-0.5 truncate">
                       {academicUnitLabel || portalConfig.portalBadge}
                     </p>
                   </div>

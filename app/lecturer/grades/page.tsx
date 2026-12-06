@@ -128,11 +128,11 @@ export default function LecturerGradesPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
             <Award className="h-3.5 w-3.5" />
             <span>Examinations &amp; Transcript Grading</span>
             {data?.activeTerm?.name && (
-              <span className="px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[10px]">
+              <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[#3882F6] dark:text-[#93C5FD] text-[10px]">
                 {data.activeTerm.name}
               </span>
             )}
@@ -163,7 +163,7 @@ export default function LecturerGradesPage() {
             type="button"
             disabled={savingMode !== null || roster.length === 0}
             onClick={() => submitGrades("published")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
           >
             {savingMode === "published" ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

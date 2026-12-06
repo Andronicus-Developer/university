@@ -100,7 +100,7 @@ export default function HighSchoolReportCardPage() {
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5">
           <div className="text-xs font-semibold text-slate-500 flex items-center justify-between">
             <span>Class Position</span>
-            <Award className="h-4 w-4 text-indigo-600" />
+            <Award className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
             {data.classPosition

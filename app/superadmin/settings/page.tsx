@@ -503,7 +503,7 @@ export default function PlatformSettingsPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -533,7 +533,7 @@ export default function PlatformSettingsPage() {
             </button>
             <button
               onClick={handleOpenAddModal}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Sidebar Module</span>
@@ -544,7 +544,7 @@ export default function PlatformSettingsPage() {
             href="/super-admin/settings/landing-page"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-all"
           >
-            <ExternalLink className="h-3.5 w-3.5 text-blue-600" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#3882F6]" />
             <span>Open Dedicated CMS View</span>
           </Link>
         ) : activeTab === "seo" ? (
@@ -560,7 +560,7 @@ export default function PlatformSettingsPage() {
         ) : (
           <button
             onClick={handleSavePlatformSettings}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Check className="h-4 w-4" />
             <span>Save Configurations</span>
@@ -574,13 +574,13 @@ export default function PlatformSettingsPage() {
           onClick={() => setActiveTab("menu")}
           className={`flex items-center gap-2 pb-3.5 px-3 text-xs font-bold border-b-2 transition-all cursor-pointer shrink-0 ${
             activeTab === "menu"
-              ? "border-blue-600 text-blue-600"
+              ? "border-[#3882F6] text-[#3882F6]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
           <Layers className="h-4 w-4" />
           <span>Schools Sidebar Menu & Modules</span>
-          <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/25">
             {menuItems.length}
           </span>
         </button>
@@ -589,7 +589,7 @@ export default function PlatformSettingsPage() {
           onClick={() => setActiveTab("platform")}
           className={`flex items-center gap-2 pb-3.5 px-3 text-xs font-bold border-b-2 transition-all cursor-pointer shrink-0 ${
             activeTab === "platform"
-              ? "border-blue-600 text-blue-600"
+              ? "border-[#3882F6] text-[#3882F6]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
@@ -601,13 +601,13 @@ export default function PlatformSettingsPage() {
           onClick={() => setActiveTab("landing")}
           className={`flex items-center gap-2 pb-3.5 px-3 text-xs font-bold border-b-2 transition-all cursor-pointer shrink-0 ${
             activeTab === "landing"
-              ? "border-blue-600 text-blue-600"
+              ? "border-[#3882F6] text-[#3882F6]"
               : "border-transparent text-slate-500 hover:text-slate-800"
           }`}
         >
           <Globe className="h-4 w-4" />
           <span>Landing Page Content</span>
-          <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+          <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/25">
             CMS
           </span>
         </button>
@@ -632,11 +632,11 @@ export default function PlatformSettingsPage() {
       {activeTab === "menu" && (
         <div className="space-y-6">
           {/* Hero Banner explaining dynamic auto-generation */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#3882F6] text-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="space-y-1 max-w-3xl">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-blue-500/20 text-blue-200 text-[10px] font-bold border border-blue-400/30 uppercase tracking-wide">
-                  <Sparkles className="h-3 w-3 text-blue-300" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-white/15 text-white text-[10px] font-bold border border-white/25 uppercase tracking-wide">
+                  <Sparkles className="h-3 w-3 text-[#93C5FD]" />
                   Smart Engine & Auto-Page Creation
                 </span>
                 <span className="text-[11px] text-slate-300 font-medium">
@@ -656,7 +656,7 @@ export default function PlatformSettingsPage() {
               onClick={handleOpenAddModal}
               className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer"
             >
-              <Plus className="h-4 w-4 text-blue-600" />
+              <Plus className="h-4 w-4 text-[#3882F6]" />
               <span>Create New Module</span>
             </button>
           </div>
@@ -676,11 +676,11 @@ export default function PlatformSettingsPage() {
             </div>
 
             <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
-              <div className="text-[11px] font-semibold text-indigo-700 flex items-center gap-1">
+              <div className="text-[11px] font-semibold text-[#3882F6] flex items-center gap-1">
                 <School className="h-3 w-3" />
                 <span>University</span>
               </div>
-              <div className="text-xl font-bold text-indigo-600 mt-1">{stats.university}</div>
+              <div className="text-xl font-bold text-[#3882F6] mt-1">{stats.university}</div>
               <div className="text-[10px] text-slate-400 mt-0.5">Eligible modules</div>
             </div>
 
@@ -713,7 +713,7 @@ export default function PlatformSettingsPage() {
                 placeholder="Search modules by name, route, category, or description..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
               />
               {searchQuery && (
                 <button
@@ -741,7 +741,7 @@ export default function PlatformSettingsPage() {
                 onClick={() => setSelectedSchoolTypeFilter("university")}
                 className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                   selectedSchoolTypeFilter === "university"
-                    ? "bg-white text-indigo-700 shadow-2xs"
+                    ? "bg-white text-[#3882F6] shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -777,7 +777,7 @@ export default function PlatformSettingsPage() {
               <select
                 value={selectedStatusFilter}
                 onChange={(e) => setSelectedStatusFilter(e.target.value)}
-                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer font-medium"
+                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer font-medium"
               >
                 <option value="all">All Statuses</option>
                 <option value="active">Active Only</option>
@@ -787,7 +787,7 @@ export default function PlatformSettingsPage() {
               <select
                 value={selectedCategoryFilter}
                 onChange={(e) => setSelectedCategoryFilter(e.target.value)}
-                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer font-medium max-w-[170px]"
+                className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer font-medium max-w-[170px]"
               >
                 <option value="all">All Categories</option>
                 {CATEGORY_OPTIONS.map((cat) => (
@@ -803,7 +803,7 @@ export default function PlatformSettingsPage() {
           <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
             {loadingMenu ? (
               <div className="p-12 text-center space-y-3">
-                <RefreshCw className="h-6 w-6 text-blue-600 animate-spin mx-auto" />
+                <RefreshCw className="h-6 w-6 text-[#3882F6] animate-spin mx-auto" />
                 <p className="text-xs text-slate-500 font-medium">Loading school sidebar modules...</p>
               </div>
             ) : filteredItems.length === 0 ? (
@@ -868,7 +868,7 @@ export default function PlatformSettingsPage() {
                                     {item.label}
                                   </span>
                                   {item.badge && (
-                                    <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-100 text-blue-700">
+                                    <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/20">
                                       {item.badge}
                                     </span>
                                   )}
@@ -877,7 +877,7 @@ export default function PlatformSettingsPage() {
                                   <Link
                                     href={item.href}
                                     target="_blank"
-                                    className="hover:text-blue-600 flex items-center gap-1 hover:underline"
+                                    className="hover:text-[#3882F6] flex items-center gap-1 hover:underline"
                                     title="Open portal page"
                                   >
                                     <span>{item.href}</span>
@@ -914,14 +914,14 @@ export default function PlatformSettingsPage() {
                                 }
                                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
                                   item.school_types.includes("university")
-                                    ? "bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
-                                    : "bg-slate-50 text-slate-400 border border-dashed border-slate-300 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-300"
+                                    ? "bg-[#EFF6FF] text-[#3882F6] border border-[#3882F6]/25 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
+                                    : "bg-slate-50 text-slate-400 border border-dashed border-slate-300 hover:bg-[#EFF6FF] hover:text-[#3882F6] hover:border-[#60A5FA]"
                                 }`}
                               >
                                 <School className="h-2.5 w-2.5" />
                                 <span>University</span>
                                 {item.school_types.includes("university") ? (
-                                  <Check className="h-2.5 w-2.5 ml-0.5 text-indigo-600" />
+                                  <Check className="h-2.5 w-2.5 ml-0.5 text-[#3882F6]" />
                                 ) : (
                                   <Plus className="h-2.5 w-2.5 ml-0.5 text-slate-400" />
                                 )}
@@ -1009,7 +1009,7 @@ export default function PlatformSettingsPage() {
                             <div className="inline-flex items-center gap-1">
                               <button
                                 onClick={() => handleOpenEditModal(item)}
-                                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-blue-600 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#3882F6] transition-colors cursor-pointer"
                                 title="Edit Module Configuration"
                               >
                                 <Edit3 className="h-4 w-4" />
@@ -1086,7 +1086,7 @@ export default function PlatformSettingsPage() {
                   value={platformNotice}
                   onChange={(e) => setPlatformNotice(e.target.value)}
                   placeholder="Scheduled database upgrades in progress. Expected restoration: 02:00 UTC."
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                 />
               </div>
             )}
@@ -1096,7 +1096,7 @@ export default function PlatformSettingsPage() {
           <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-5">
             <div className="border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Lock className="h-4 w-4 text-blue-600" />
+                <Lock className="h-4 w-4 text-[#3882F6]" />
                 <span>Authentication & Session Policies</span>
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -1112,7 +1112,7 @@ export default function PlatformSettingsPage() {
                 <select
                   value={sessionTimeoutHours}
                   onChange={(e) => setSessionTimeoutHours(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                 >
                   <option value="1">1 Hour</option>
                   <option value="4">4 Hours</option>
@@ -1128,7 +1128,7 @@ export default function PlatformSettingsPage() {
                 <select
                   value={maxLoginAttempts}
                   onChange={(e) => setMaxLoginAttempts(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer"
                 >
                   <option value="3">3 Attempts</option>
                   <option value="5">5 Attempts (Recommended)</option>
@@ -1150,7 +1150,7 @@ export default function PlatformSettingsPage() {
                 type="button"
                 onClick={() => setEnforceMfaForAdmins(!enforceMfaForAdmins)}
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer shrink-0 ${
-                  enforceMfaForAdmins ? "bg-blue-600" : "bg-slate-200"
+                  enforceMfaForAdmins ? "bg-[#3882F6]" : "bg-slate-200"
                 }`}
               >
                 <span
@@ -1174,7 +1174,7 @@ export default function PlatformSettingsPage() {
                 type="button"
                 onClick={() => setAllowSelfRegistration(!allowSelfRegistration)}
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer shrink-0 ${
-                  allowSelfRegistration ? "bg-blue-600" : "bg-slate-200"
+                  allowSelfRegistration ? "bg-[#3882F6]" : "bg-slate-200"
                 }`}
               >
                 <span
@@ -1195,7 +1195,7 @@ export default function PlatformSettingsPage() {
                   <span>Cloud Storage Database Engine</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Target bucket: <code className="font-mono text-blue-600">institutional-reports</code> (Key: <code className="font-mono text-blue-600">ums-virtual-db.json</code>)
+                  Target bucket: <code className="font-mono text-[#3882F6]">institutional-reports</code> (Key: <code className="font-mono text-[#3882F6]">ums-virtual-db.json</code>)
                 </p>
               </div>
               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
@@ -1224,7 +1224,7 @@ export default function PlatformSettingsPage() {
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
               <div className="space-y-0.5">
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-blue-600" />
+                  <Layers className="h-4 w-4 text-[#3882F6]" />
                   <span>{editingItem ? "Edit School Sidebar Module" : "Add School Sidebar Module"}</span>
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -1242,12 +1242,12 @@ export default function PlatformSettingsPage() {
             {/* Modal Body */}
             <form onSubmit={handleSaveModal} className="p-6 space-y-4 overflow-y-auto flex-1">
               {/* Notice Banner */}
-              <div className="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 text-blue-900 text-xs flex items-start gap-2.5">
-                <Sparkles className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-[#EFF6FF] border border-[#3882F6]/25 text-slate-900 text-xs flex items-start gap-2.5">
+                <Sparkles className="h-4 w-4 text-[#3882F6] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <span className="font-bold">Automatic Portal Page Generation:</span>
-                  <p className="text-blue-800 leading-relaxed text-[11px]">
-                    If the route specified does not yet exist under <code className="bg-blue-100 px-1 py-0.5 rounded font-mono font-bold">app/admin/&lt;route&gt;</code>, the system will automatically create a fully styled, functional dashboard page for you!
+                  <p className="text-slate-700 leading-relaxed text-[11px]">
+                    If the route specified does not yet exist under <code className="bg-[#DBEAFE] text-[#2563EB] px-1 py-0.5 rounded font-mono font-bold">app/admin/&lt;route&gt;</code>, the system will automatically create a fully styled, functional dashboard page for you!
                   </p>
                 </div>
               </div>
@@ -1291,7 +1291,7 @@ export default function PlatformSettingsPage() {
                         setFormData((prev) => ({ ...prev, label: newLabel }));
                       }
                     }}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs font-medium"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs font-medium"
                   />
                 </div>
 
@@ -1305,7 +1305,7 @@ export default function PlatformSettingsPage() {
                     placeholder="e.g. /admin/workshops"
                     value={formData.href}
                     onChange={(e) => setFormData({ ...formData, href: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                   />
                 </div>
               </div>
@@ -1325,7 +1325,7 @@ export default function PlatformSettingsPage() {
                     <button
                       type="button"
                       onClick={handleSelectAllSchoolTypes}
-                      className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
                     >
                       Select All
                     </button>
@@ -1347,7 +1347,7 @@ export default function PlatformSettingsPage() {
                     onClick={() => handleToggleFormSchoolType("university")}
                     className={`flex items-center justify-between p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                       formData.school_types.includes("university")
-                        ? "bg-indigo-50/90 border-indigo-400 text-indigo-950 shadow-xs ring-1 ring-indigo-400/50"
+                        ? "bg-[#EFF6FF] border-[#3882F6] text-slate-950 shadow-xs ring-1 ring-[#3882F6]/40"
                         : "bg-slate-50/70 border-slate-200 text-slate-500 hover:bg-slate-100/80 hover:border-slate-300"
                     }`}
                   >
@@ -1355,7 +1355,7 @@ export default function PlatformSettingsPage() {
                       <div
                         className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors ${
                           formData.school_types.includes("university")
-                            ? "bg-indigo-600 text-white"
+                            ? "bg-[#3882F6] text-white"
                             : "bg-slate-200/80 text-slate-500"
                         }`}
                       >
@@ -1370,7 +1370,7 @@ export default function PlatformSettingsPage() {
                     <div
                       className={`h-5 w-5 rounded-md flex items-center justify-center border transition-all ${
                         formData.school_types.includes("university")
-                          ? "bg-indigo-600 border-indigo-600 text-white"
+                          ? "bg-[#3882F6] border-[#3882F6] text-white"
                           : "border-slate-300 bg-white"
                       }`}
                     >
@@ -1476,7 +1476,7 @@ export default function PlatformSettingsPage() {
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs cursor-pointer font-medium"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs cursor-pointer font-medium"
                   >
                     {CATEGORY_OPTIONS.map((cat) => (
                       <option key={cat} value={cat}>
@@ -1495,7 +1495,7 @@ export default function PlatformSettingsPage() {
                     placeholder="e.g. New, Beta, Lab"
                     value={formData.badge}
                     onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                   />
                 </div>
               </div>
@@ -1515,7 +1515,7 @@ export default function PlatformSettingsPage() {
                         onClick={() => setFormData({ ...formData, icon: iconName })}
                         className={`p-2 rounded-lg flex flex-col items-center justify-center transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-blue-600 text-white shadow-xs scale-105"
+                            ? "bg-[#3882F6] text-white shadow-xs scale-105"
                             : "bg-white text-slate-600 hover:bg-slate-200 border border-slate-200/60"
                         }`}
                         title={iconName}
@@ -1541,7 +1541,7 @@ export default function PlatformSettingsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, display_order: parseInt(e.target.value) || 1 })
                     }
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                   />
                 </div>
 
@@ -1576,7 +1576,7 @@ export default function PlatformSettingsPage() {
                   placeholder="Summary of institutional features enabled by this module..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-blue-500 shadow-2xs"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-[#3882F6] shadow-2xs"
                 />
               </div>
 
@@ -1593,7 +1593,7 @@ export default function PlatformSettingsPage() {
                 <button
                   type="submit"
                   disabled={formSaving}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-60"
                 >
                   {formSaving ? (
                     <>

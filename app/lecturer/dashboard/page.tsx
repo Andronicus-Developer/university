@@ -64,11 +64,11 @@ export default function LecturerDashboardPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
             <GraduationCap className="h-4 w-4" />
             <span>{data?.school?.name || "University"} · Lecturer Workspace</span>
             {data?.department?.name && (
-              <span className="px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[11px]">
+              <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#93C5FD]/50 text-[11px]">
                 {data.department.name}
               </span>
             )}
@@ -93,7 +93,7 @@ export default function LecturerDashboardPage() {
           </Link>
           <Link
             href="/lecturer/grades"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs"
           >
             <Award className="h-3.5 w-3.5" />
             <span>Enter GPA Grades</span>
@@ -105,11 +105,11 @@ export default function LecturerDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href="/lecturer/courses"
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-blue-300 dark:hover:border-blue-700 transition-colors"
+          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-[#60A5FA] dark:hover:border-[#3882F6] transition-colors"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Assigned Courses</span>
-            <BookOpen className="h-4 w-4 text-blue-500" />
+            <BookOpen className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
           <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
             {kpis.assignedCoursesCount}
@@ -153,11 +153,11 @@ export default function LecturerDashboardPage() {
 
         <Link
           href="/lecturer/timetable"
-          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors"
+          className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-[#60A5FA] dark:hover:border-[#3882F6] transition-colors"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>Today&apos;s Lectures</span>
-            <CalendarDays className="h-4 w-4 text-indigo-500" />
+            <CalendarDays className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
           <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
             {kpis.todaysLecturesCount}
@@ -177,7 +177,7 @@ export default function LecturerDashboardPage() {
             </h2>
             <Link
               href="/lecturer/courses"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
             >
               <span>Manage Materials</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -194,7 +194,7 @@ export default function LecturerDashboardPage() {
                 <div key={c.id} className="py-3 flex items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/20 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold">
                         {c.code}
                       </span>
                       <span className="text-xs font-bold text-slate-900 dark:text-white">
@@ -224,7 +224,7 @@ export default function LecturerDashboardPage() {
             </h2>
             <Link
               href="/lecturer/timetable"
-              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              className="text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
             >
               Full Timetable →
             </Link>
@@ -246,7 +246,7 @@ export default function LecturerDashboardPage() {
                       {slot.course_code ? `${slot.course_code} — ` : ""}
                       {slot.course_name || "Scheduled Session"}
                     </span>
-                    <span className="text-[11px] text-blue-600 dark:text-blue-400">
+                    <span className="text-[11px] text-[#3882F6] dark:text-[#60A5FA]">
                       {String(slot.start_time || "").slice(0, 5)}–
                       {String(slot.end_time || "").slice(0, 5)}
                     </span>

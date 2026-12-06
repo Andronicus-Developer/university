@@ -6,7 +6,7 @@ import { toPortalSchoolType } from "@/config/schoolPortalConfig";
 
 const CONDUCT_BADGE: Record<string, string> = {
   commendation: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  counseling: "border-blue-200 bg-blue-50 text-blue-700",
+  counseling: "border-[#3882F6]/25 bg-[#EFF6FF] text-[#3882F6]",
   warning: "border-amber-200 bg-amber-50 text-amber-700",
   disciplinary: "border-rose-200 bg-rose-50 text-rose-700",
 };
@@ -14,7 +14,7 @@ const CONDUCT_BADGE: Record<string, string> = {
 const ATTENDANCE_BADGE: Record<string, string> = {
   present: "border-emerald-200 bg-emerald-50 text-emerald-700",
   late: "border-amber-200 bg-amber-50 text-amber-700",
-  excused: "border-blue-200 bg-blue-50 text-blue-700",
+  excused: "border-[#3882F6]/25 bg-[#EFF6FF] text-[#3882F6]",
   absent: "border-rose-200 bg-rose-50 text-rose-700",
 };
 

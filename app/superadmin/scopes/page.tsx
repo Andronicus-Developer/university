@@ -275,7 +275,7 @@ export default function DepartmentCampusScopesPage() {
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Link
             href="/superadmin/dashboard"
-            className="text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+            className="text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer"
           >
             Super Admin
           </Link>
@@ -287,7 +287,7 @@ export default function DepartmentCampusScopesPage() {
 
         <button
           onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Define New Scope</span>
@@ -333,7 +333,7 @@ export default function DepartmentCampusScopesPage() {
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {isLoading ? (
           <div className="py-16 text-center flex flex-col items-center justify-center gap-3">
-            <Loader2 className="h-8 w-8 text-blue-600 animate-spin" />
+            <Loader2 className="h-8 w-8 text-[#3882F6] animate-spin" />
             <p className="text-xs font-medium text-slate-500">Loading department and campus scopes...</p>
           </div>
         ) : filtered.length === 0 ? (
@@ -350,7 +350,7 @@ export default function DepartmentCampusScopesPage() {
             {!searchTerm && selectedTypeFilter === "ALL" && (
               <button
                 onClick={handleOpenCreate}
-                className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 <span>Define First Scope</span>
@@ -412,7 +412,7 @@ export default function DepartmentCampusScopesPage() {
                         />
                         <span className="capitalize">{s.isolationLevel || "strict"}</span>
                         {s.dualControlRequired && (
-                          <span className="ml-1 px-1.5 py-0.2 rounded text-[9.5px] bg-indigo-50 text-indigo-700 font-semibold">
+                          <span className="ml-1 px-1.5 py-0.2 rounded text-[9.5px] bg-[#EFF6FF] text-[#3882F6] font-semibold">
                             Dual-Control
                           </span>
                         )}
@@ -443,7 +443,7 @@ export default function DepartmentCampusScopesPage() {
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => handleOpenConfigure(s)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-semibold transition-all cursor-pointer border border-transparent hover:border-blue-200 shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#EFF6FF] text-slate-700 hover:text-[#3882F6] text-xs font-semibold transition-all cursor-pointer border border-transparent hover:border-[#3882F6]/30 shadow-2xs"
                       >
                         <Settings className="h-3.5 w-3.5" />
                         <span>Configure</span>
@@ -464,7 +464,7 @@ export default function DepartmentCampusScopesPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold">
                   <Sliders className="h-5 w-5" />
                 </div>
                 <div>
@@ -503,7 +503,7 @@ export default function DepartmentCampusScopesPage() {
               {/* Primary Configuration */}
               <div className="space-y-4">
                 <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                  <Layers className="h-3.5 w-3.5 text-blue-600" />
+                  <Layers className="h-3.5 w-3.5 text-[#3882F6]" />
                   <span>General Scope Parameters</span>
                 </h4>
 
@@ -601,7 +601,7 @@ export default function DepartmentCampusScopesPage() {
               {/* Boundary Governance & Security */}
               <div className="space-y-4 pt-2 border-t border-slate-100">
                 <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                  <Shield className="h-3.5 w-3.5 text-indigo-600" />
+                  <Shield className="h-3.5 w-3.5 text-[#3882F6]" />
                   <span>Isolation & Governance Controls</span>
                 </h4>
 
@@ -676,7 +676,7 @@ export default function DepartmentCampusScopesPage() {
                             dualControlRequired: e.target.checked,
                           })
                         }
-                        className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+                        className="rounded border-slate-300 text-[#3882F6] focus:ring-[#3882F6] h-4 w-4"
                       />
                       <span className="text-xs font-semibold text-slate-700">
                         Require Dual-Control Authorization
@@ -750,7 +750,7 @@ export default function DepartmentCampusScopesPage() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
                 >
                   {isSaving ? (
                     <>
@@ -776,7 +776,7 @@ export default function DepartmentCampusScopesPage() {
           <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#3882F6] flex items-center justify-center font-bold">
                   <Plus className="h-5 w-5" />
                 </div>
                 <div>
@@ -950,7 +950,7 @@ export default function DepartmentCampusScopesPage() {
                 <button
                   type="submit"
                   disabled={isCreating}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
                 >
                   {isCreating ? (
                     <>

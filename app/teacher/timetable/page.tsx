@@ -62,7 +62,7 @@ export default function TeacherTimetablePage() {
               <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                 {slot.class_name && <span className="font-semibold">{slot.class_name}</span>}
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-indigo-500" />
+                  <MapPin className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                   {slot.room || "Classroom TBA"}
                 </span>
               </div>

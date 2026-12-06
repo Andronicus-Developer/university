@@ -51,10 +51,10 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
     schoolType: "university",
     portalBadge: "University Lecturer Portal",
     badgeClasses:
-      "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/80",
-    accentGradient: "from-blue-600 via-indigo-600 to-sky-600",
+      "bg-[#EFF6FF] text-[#3882F6] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
+    accentGradient: "from-[#2563EB] via-[#3882F6] to-[#60A5FA]",
     activeNavClasses:
-      "bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 font-semibold shadow-xs",
+      "bg-[#3882F6] text-white font-semibold shadow-sm shadow-[#3882F6]/25",
     defaultDashboardHref: "/lecturer/dashboard",
     staffSingular: "Lecturer",
     learnerSingular: "Student",
@@ -176,10 +176,10 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
     schoolType: "high_school",
     portalBadge: "High School Teacher Portal",
     badgeClasses:
-      "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80",
-    accentGradient: "from-emerald-600 via-teal-600 to-cyan-600",
+      "bg-[#EFF6FF] text-[#3882F6] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
+    accentGradient: "from-[#3882F6] via-[#60A5FA] to-[#93C5FD]",
     activeNavClasses:
-      "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold shadow-xs",
+      "bg-[#3882F6] text-white font-semibold shadow-sm shadow-[#3882F6]/25",
     defaultDashboardHref: "/teacher/dashboard",
     staffSingular: "Teacher",
     learnerSingular: "Student",
@@ -308,10 +308,10 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
     schoolType: "vocational",
     portalBadge: "Vocational Instructor Portal",
     badgeClasses:
-      "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/80",
-    accentGradient: "from-amber-600 via-orange-600 to-yellow-600",
+      "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE] dark:bg-[#1E3A8A]/45 dark:text-[#93C5FD] dark:border-[#3882F6]/40",
+    accentGradient: "from-[#2563EB] via-[#3882F6] to-[#60A5FA]",
     activeNavClasses:
-      "bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-semibold shadow-xs",
+      "bg-[#3882F6] text-white font-semibold shadow-sm shadow-[#3882F6]/25",
     defaultDashboardHref: "/teacher/dashboard",
     staffSingular: "Instructor",
     learnerSingular: "Trainee",

@@ -10,7 +10,6 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { ErudianLogo } from "@/components/brand/ErudianLogo";
 import { submitLandingInquiryAction } from "@/lib/landing/inquiry-actions";
 
 interface RequestDemoModalProps {
@@ -21,8 +20,8 @@ interface RequestDemoModalProps {
 }
 
 const INSTITUTION_TYPE_OPTIONS = [
+  { value: "high_school", label: "K-12 / High School" },
   { value: "university", label: "University / Tertiary" },
-  { value: "high_school", label: "High School / Secondary" },
   { value: "vocational", label: "Vocational / Technical School" },
   { value: "other", label: "Multi-Campus / Other" },
 ] as const;
@@ -59,7 +58,7 @@ const INTEREST_MODULES = [
 ];
 
 const INPUT_CLASS =
-  "w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-[#7C3AED] dark:focus:border-[#A78BFA]";
+  "w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-[#3882F6] focus:ring-2 focus:ring-[#3882F6]/20 dark:focus:border-[#60A5FA] transition-all";
 
 export function RequestDemoModal({
   open,
@@ -187,8 +186,10 @@ export function RequestDemoModal({
       setInstitutionName("");
       setPreferredDate("");
       setNotes("");
-    } catch (err: any) {
-      setErrorMsg(err?.message || "Something went wrong. Please try again.");
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setErrorMsg(msg || "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -196,7 +197,7 @@ export function RequestDemoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) resetAndClose();
       }}
@@ -205,12 +206,19 @@ export function RequestDemoModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="request-demo-title"
-        className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-purple-100 dark:border-slate-800 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150"
+        className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-[#93C5FD]/40 dark:border-slate-800 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-[#FAF7FF] via-white to-[#F3ECFF] dark:from-slate-900 dark:via-slate-900 dark:to-purple-950/40 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-[#EFF6FF] via-white to-[#DBEAFE]/70 dark:from-slate-900 dark:via-slate-900 dark:to-[#1E3A8A]/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <ErudianLogo size="sm" />
+            <span className="inline-flex items-center gap-2 select-none">
+              <span className="h-7 w-7 rounded-lg bg-gradient-to-br from-[#3882F6] to-[#60A5FA] text-white flex items-center justify-center shadow-xs shadow-[#3882F6]/30">
+                <Sparkles className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-base font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">
+                Erudian<span className="text-[#3882F6]">360</span>
+              </span>
+            </span>
             <span className="h-4 w-px bg-slate-200 dark:bg-slate-700 hidden sm:inline-block" />
             <h2
               id="request-demo-title"
@@ -223,7 +231,7 @@ export function RequestDemoModal({
             type="button"
             onClick={resetAndClose}
             aria-label="Close modal"
-            className="h-8 w-8 rounded-full hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="h-8 w-8 rounded-full hover:bg-[#3882F6]/10 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-[#3882F6] dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -231,12 +239,12 @@ export function RequestDemoModal({
 
         {confirmation ? (
           <div className="p-8 text-center space-y-5">
-            <div className="h-14 w-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+            <div className="h-14 w-14 rounded-2xl bg-[#3882F6]/10 dark:bg-[#3882F6]/20 border border-[#93C5FD]/50 dark:border-[#3882F6]/40 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center mx-auto">
               <CheckCircle2 className="h-7 w-7" />
             </div>
 
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-[#7C3AED] dark:text-[#C4B5FD] text-xs font-bold border border-purple-100 dark:border-purple-800/70">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 text-[#3882F6] dark:text-[#93C5FD] text-xs font-bold border border-[#BFDBFE] dark:border-[#3882F6]/40">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Reference: {confirmation.referenceId}</span>
               </div>
@@ -273,13 +281,13 @@ export function RequestDemoModal({
               <button
                 type="button"
                 onClick={resetAndClose}
-                className="px-6 py-2.5 rounded-full bg-[#0F0F14] dark:bg-white hover:bg-slate-800 dark:hover:bg-purple-50 text-white dark:text-[#0F0F14] text-xs font-semibold transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#3882F6] to-[#60A5FA] hover:from-[#2563EB] hover:to-[#3882F6] text-white text-xs font-semibold shadow-md shadow-[#3882F6]/25 transition-all cursor-pointer"
               >
                 Done
               </button>
               <Link
                 href="/login"
-                className="px-6 py-2.5 rounded-full bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-[#7C3AED] dark:text-[#C4B5FD] text-xs font-semibold border border-purple-200 dark:border-purple-800 transition-colors"
+                className="px-6 py-2.5 rounded-full bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 hover:bg-[#DBEAFE] dark:hover:bg-[#1E3A8A]/60 text-[#3882F6] dark:text-[#93C5FD] text-xs font-semibold border border-[#BFDBFE] dark:border-[#3882F6]/40 transition-colors"
               >
                 Sign In to Portal
               </Link>
@@ -300,7 +308,7 @@ export function RequestDemoModal({
             />
 
             {defaultPlan && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-200/80 dark:border-purple-800/70 text-[#7C3AED] dark:text-[#C4B5FD] text-[11px] font-bold">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 border border-[#BFDBFE] dark:border-[#3882F6]/40 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold">
                 <Sparkles className="h-3 w-3" />
                 <span>Selected Plan: {defaultPlan}</span>
               </div>
@@ -424,7 +432,7 @@ export function RequestDemoModal({
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3 w-3 text-[#7C3AED] dark:text-[#C4B5FD]" />
+                      <Calendar className="h-3 w-3 text-[#3882F6] dark:text-[#60A5FA]" />
                       Preferred Date
                     </span>
                   </label>
@@ -438,7 +446,7 @@ export function RequestDemoModal({
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3 text-[#7C3AED] dark:text-[#C4B5FD]" />
+                      <Clock className="h-3 w-3 text-[#3882F6] dark:text-[#60A5FA]" />
                       Time Slot
                     </span>
                   </label>
@@ -471,8 +479,8 @@ export function RequestDemoModal({
                       onClick={() => toggleInterest(mod)}
                       className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer border ${
                         selected
-                          ? "bg-[#7C3AED] text-white border-[#7C3AED] shadow-xs"
-                          : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-600"
+                          ? "bg-[#3882F6] text-white border-[#3882F6] shadow-xs shadow-[#3882F6]/25"
+                          : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#93C5FD] hover:text-[#3882F6] dark:hover:border-[#60A5FA] dark:hover:text-[#93C5FD]"
                       }`}
                     >
                       {mod}
@@ -506,7 +514,7 @@ export function RequestDemoModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-[#7C3AED] hover:to-[#6D28D9] disabled:opacity-60 text-white text-xs font-bold shadow-md shadow-purple-500/25 flex items-center gap-2 transition-all cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#3882F6] to-[#60A5FA] hover:from-[#2563EB] hover:to-[#3882F6] disabled:opacity-60 text-white text-xs font-bold shadow-md shadow-[#3882F6]/25 flex items-center gap-2 transition-all cursor-pointer"
               >
                 {submitting ? (
                   <>

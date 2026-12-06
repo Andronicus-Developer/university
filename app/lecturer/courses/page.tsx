@@ -152,7 +152,7 @@ export default function LecturerCoursesPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#3882F6] dark:text-[#60A5FA]">
             <BookOpen className="h-3.5 w-3.5" />
             <span>Teaching Load &amp; Course Content</span>
           </div>
@@ -171,7 +171,7 @@ export default function LecturerCoursesPage() {
               setShowMaterialModal((v) => !v);
               setBanner(null);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer self-start"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer self-start"
           >
             {showMaterialModal ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
             <span>{showMaterialModal ? "Close Form" : "Post Syllabus / Material"}</span>
@@ -212,12 +212,12 @@ export default function LecturerCoursesPage() {
                   onClick={() => setSelectedCourseId(course.id)}
                   className={`w-full text-left rounded-2xl border p-4 transition-all cursor-pointer ${
                     selected
-                      ? "border-blue-500 bg-blue-50/70 dark:bg-blue-950/40 dark:border-blue-600 shadow-xs"
-                      : "border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300"
+                      ? "border-[#3882F6] bg-[#EFF6FF] dark:bg-[#3882F6]/15 dark:border-[#3882F6] shadow-xs"
+                      : "border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-[#60A5FA]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/70 text-blue-700 dark:text-blue-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EFF6FF] dark:bg-[#3882F6]/20 text-[#3882F6] dark:text-[#93C5FD]">
                       {course.code}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -244,10 +244,10 @@ export default function LecturerCoursesPage() {
             {showMaterialModal && activeCourse && (
               <form
                 onSubmit={handleCreateMaterial}
-                className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 p-5 space-y-4"
+                className="rounded-2xl border border-[#3882F6]/30 dark:border-[#3882F6]/40 bg-white dark:bg-slate-900 p-5 space-y-4"
               >
                 <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                  <FilePlus2 className="h-4 w-4 text-blue-600" />
+                  <FilePlus2 className="h-4 w-4 text-[#3882F6]" />
                   <span>
                     Publish Material for {activeCourse.code} — {activeCourse.name}
                   </span>
@@ -315,7 +315,7 @@ export default function LecturerCoursesPage() {
                     {uploading ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : (
-                      <Upload className="h-3.5 w-3.5 text-blue-500" />
+                      <Upload className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
                     )}
                     <span>{uploading ? "Uploading..." : "Upload Image"}</span>
                     <input
@@ -339,7 +339,7 @@ export default function LecturerCoursesPage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
                   >
                     {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                     <span>Publish Material</span>
@@ -373,7 +373,7 @@ export default function LecturerCoursesPage() {
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/70 text-blue-700 dark:text-blue-300 text-[10px] font-bold uppercase">
+                          <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/20 text-[#3882F6] dark:text-[#93C5FD] text-[10px] font-bold uppercase">
                             {mat.material_type.replace(/_/g, " ")}
                           </span>
                           <span className="text-[11px] text-slate-400">
@@ -396,7 +396,7 @@ export default function LecturerCoursesPage() {
                             href={mat.file_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-blue-600 dark:text-blue-400"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA]"
                           >
                             <ExternalLink className="h-3 w-3" />
                             <span>Open</span>

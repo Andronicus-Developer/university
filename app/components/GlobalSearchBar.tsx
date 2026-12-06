@@ -621,7 +621,7 @@ export default function GlobalSearchBar({ portal, placeholder }: GlobalSearchBar
           placeholder={
             placeholder || "Search schools, modules, students, settings..."
           }
-          className="w-full pl-9 pr-14 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500/15 transition-all shadow-2xs"
+          className="w-full pl-9 pr-14 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#3882F6] focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-[#3882F6]/20 transition-all shadow-2xs"
         />
         {query ? (
           <button
@@ -630,13 +630,13 @@ export default function GlobalSearchBar({ portal, placeholder }: GlobalSearchBar
               handleInputChange("");
               inputRef.current?.focus();
             }}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-md hover:bg-slate-100 cursor-pointer"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             title="Clear search"
           >
             <X className="h-3.5 w-3.5" />
           </button>
         ) : (
-          <span className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-slate-400 bg-white border border-slate-200 rounded pointer-events-none">
+          <span className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-slate-400 dark:text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded pointer-events-none">
             ⌘K
           </span>
         )}
@@ -644,11 +644,11 @@ export default function GlobalSearchBar({ portal, placeholder }: GlobalSearchBar
 
       {/* Floating Command Palette Dropdown */}
       {isOpen && (
-        <div className="absolute left-0 mt-2 w-full sm:w-[480px] md:w-[540px] bg-white rounded-2xl border border-slate-200/90 shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute left-0 mt-2 w-full sm:w-[480px] md:w-[540px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           {/* Header status bar */}
-          <div className="px-3.5 py-2 bg-slate-50/90 border-b border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-            <span className="font-semibold text-slate-700 flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+          <div className="px-3.5 py-2 bg-slate-50/90 dark:bg-slate-800/70 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
               {query.trim()
                 ? `Search results for "${query}" (${filteredResults.length})`
                 : "Quick Navigation & Search"}
@@ -659,11 +659,11 @@ export default function GlobalSearchBar({ portal, placeholder }: GlobalSearchBar
           </div>
 
           {/* Results list */}
-          <div className="max-h-[380px] overflow-y-auto divide-y divide-slate-100">
+          <div className="max-h-[380px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
             {filteredResults.length === 0 ? (
               <div className="p-8 text-center space-y-2">
-                <Search className="h-6 w-6 text-slate-300 mx-auto" />
-                <div className="text-xs font-bold text-slate-700">
+                <Search className="h-6 w-6 text-slate-300 dark:text-slate-600 mx-auto" />
+                <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
                   No modules or records match "{query}"
                 </div>
                 <p className="text-[11px] text-slate-400 max-w-xs mx-auto">
@@ -680,28 +680,32 @@ export default function GlobalSearchBar({ portal, placeholder }: GlobalSearchBar
                     onMouseEnter={() => setSelectedIndex(idx)}
                     onClick={() => handleSelectResult(item)}
                     className={`w-full px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                      isSelected ? "bg-blue-50/80" : "hover:bg-slate-50"
+                      isSelected
+                        ? "bg-[#EFF6FF] dark:bg-[#1E3A8A]/40"
+                        : "hover:bg-slate-50 dark:hover:bg-slate-800/70"
                     }`}
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span
                           className={`text-xs font-bold truncate ${
-                            isSelected ? "text-blue-700" : "text-slate-900"
+                            isSelected
+                              ? "text-[#3882F6] dark:text-[#93C5FD]"
+                              : "text-slate-900 dark:text-slate-100"
                           }`}
                         >
                           {item.title}
                         </span>
                         {item.badge && (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-700 shrink-0">
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#DBEAFE] dark:bg-[#1E3A8A]/60 text-[#2563EB] dark:text-[#93C5FD] shrink-0">
                             {item.badge}
                           </span>
                         )}
-                        <span className="text-[10px] text-slate-400 font-medium px-1.5 py-0.5 rounded bg-slate-100 shrink-0">
+                        <span className="text-[10px] text-slate-400 dark:text-slate-400 font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 shrink-0">
                           {item.category}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                         {item.subtitle}
                       </p>
                     </div>
@@ -712,7 +716,9 @@ export default function GlobalSearchBar({ portal, placeholder }: GlobalSearchBar
                       </span>
                       <ArrowRight
                         className={`h-3.5 w-3.5 ${
-                          isSelected ? "text-blue-600" : "text-slate-300"
+                          isSelected
+                            ? "text-[#3882F6] dark:text-[#60A5FA]"
+                            : "text-slate-300 dark:text-slate-600"
                         }`}
                       />
                     </div>
@@ -723,12 +729,12 @@ export default function GlobalSearchBar({ portal, placeholder }: GlobalSearchBar
           </div>
 
           {/* Footer */}
-          <div className="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+          <div className="px-3.5 py-2 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-400">
             <span>Tip: Typing also filters tables on the current page</span>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-slate-500 hover:text-slate-800 font-semibold cursor-pointer"
+              className="text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white font-semibold cursor-pointer"
             >
               Close (Esc)
             </button>

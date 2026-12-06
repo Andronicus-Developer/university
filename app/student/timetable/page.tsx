@@ -63,7 +63,7 @@ export default function StudentTimetablePage() {
               onClick={() => setUniTab("lectures")}
               className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                 uniTab === "lectures"
-                  ? "bg-white dark:bg-slate-900 text-blue-600 shadow-2xs"
+                  ? "bg-white dark:bg-slate-900 text-[#3882F6] dark:text-[#60A5FA] shadow-2xs"
                   : "text-slate-600 dark:text-slate-300"
               }`}
             >
@@ -74,7 +74,7 @@ export default function StudentTimetablePage() {
               onClick={() => setUniTab("exams")}
               className={`px-3.5 py-1.5 rounded-lg transition cursor-pointer ${
                 uniTab === "exams"
-                  ? "bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs"
+                  ? "bg-white dark:bg-slate-900 text-[#3882F6] dark:text-[#60A5FA] shadow-2xs"
                   : "text-slate-600 dark:text-slate-300"
               }`}
             >
@@ -99,7 +99,7 @@ export default function StudentTimetablePage() {
                 className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 shadow-2xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[10px] font-bold">
                     {slot.course?.code || "EXAM"}
                   </span>
                   <span className="text-xs font-bold text-rose-600">
@@ -174,7 +174,7 @@ export default function StudentTimetablePage() {
                         className="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/70 p-3 space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-blue-700 dark:text-blue-400">
+                          <span className="text-xs font-bold text-[#3882F6] dark:text-[#60A5FA]">
                             {slot.course?.code || slot.subject?.code || "CLASS"}
                           </span>
                           <span className="text-[10px] font-semibold text-slate-500">

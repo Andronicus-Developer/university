@@ -11,12 +11,20 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
+  --brand-primary: #3882f6;
+  --brand-light: #60a5fa;
+  --brand-lighter: #93c5fd;
+  --brand-hover: #2563eb;
   color-scheme: light;
 }
 
 html.dark {
   --background: #0b0f19;
   --foreground: #f1f5f9;
+  --brand-primary: #3882f6;
+  --brand-light: #60a5fa;
+  --brand-lighter: #93c5fd;
+  --brand-hover: #2563eb;
   color-scheme: dark;
 }
 
@@ -114,12 +122,14 @@ body {
     color: #94a3b8;
   }
 
-  /* Tinted badge backgrounds inside non-custom pages */
+  /* Tinted badge backgrounds & #3882F6 brand accents inside subpages */
+  .dark .bg-\[\#EFF6FF\]:where(:not([class*="dark:bg-"]):not([data-keep-light], [data-keep-light] *)),
+  .dark .bg-\[\#DBEAFE\]:where(:not([class*="dark:bg-"]):not([data-keep-light], [data-keep-light] *)),
   .dark .bg-blue-50:where(:not([class*="dark:bg-"]):not([data-keep-light], [data-keep-light] *)) {
-    background-color: rgba(30, 58, 138, 0.35);
+    background-color: rgba(30, 58, 138, 0.38);
   }
   .dark .bg-indigo-50:where(:not([class*="dark:bg-"]):not([data-keep-light], [data-keep-light] *)) {
-    background-color: rgba(49, 46, 129, 0.35);
+    background-color: rgba(30, 58, 138, 0.38);
   }
   .dark .bg-emerald-50:where(:not([class*="dark:bg-"]):not([data-keep-light], [data-keep-light] *)) {
     background-color: rgba(6, 78, 59, 0.35);
@@ -133,9 +143,16 @@ body {
   }
   .dark .bg-purple-50:where(:not([class*="dark:bg-"]):not([data-keep-light], [data-keep-light] *)),
   .dark .bg-violet-50:where(:not([class*="dark:bg-"]):not([data-keep-light], [data-keep-light] *)) {
-    background-color: rgba(88, 28, 135, 0.35);
+    background-color: rgba(30, 58, 138, 0.38);
   }
 
+  .dark .border-\[\#BFDBFE\]:where(:not([class*="dark:border-"]):not([data-keep-light], [data-keep-light] *)) {
+    border-color: rgba(56, 130, 246, 0.4);
+  }
+
+  .dark .text-\[\#3882F6\]:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),
+  .dark .text-\[\#2563EB\]:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),
+  .dark .text-blue-600:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),
   .dark .text-blue-700:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),
   .dark .text-blue-800:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),
   .dark .text-blue-900:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)) {
@@ -153,7 +170,7 @@ body {
   }
   .dark .text-purple-700:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),
   .dark .text-indigo-700:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)) {
-    color: #c4b5fd;
+    color: #93c5fd;
   }
   .dark .text-red-600:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),
   .dark .text-red-700:where(:not([class*="dark:text-"]):not([data-keep-light], [data-keep-light] *)),

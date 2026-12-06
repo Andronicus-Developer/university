@@ -33,28 +33,28 @@ export function InitialSchoolAdminFields({
   onPhoneChange,
 }: InitialSchoolAdminFieldsProps) {
   return (
-    <div className="col-span-2 mt-2 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+    <div className="col-span-2 mt-2 rounded-xl border border-[#3882F6]/30 dark:border-[#3882F6]/40 bg-[#EFF6FF]/60 dark:bg-[#3882F6]/10 p-4 space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 rounded-lg bg-indigo-100 p-1.5 text-indigo-700">
+          <div className="mt-0.5 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/20 p-1.5 text-[#3882F6] dark:text-[#93C5FD]">
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div>
-            <h4 className="text-xs font-bold text-slate-900">
+            <h4 className="text-xs font-bold text-slate-900 dark:text-white">
               Provision Initial School System Admin
             </h4>
-            <p className="text-[11px] text-slate-600 leading-relaxed">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
               Creates the administrator login server-side and links it strictly to this
               school&apos;s generated ID without switching your Super Admin session.
             </p>
           </div>
         </div>
-        <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-800 cursor-pointer shrink-0">
+        <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#3882F6] dark:text-[#93C5FD] cursor-pointer shrink-0">
           <input
             type="checkbox"
             checked={enabled}
             onChange={(e) => onToggleEnabled(e.target.checked)}
-            className="rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500"
+            className="rounded border-[#3882F6]/40 text-[#3882F6] focus:ring-[#3882F6]"
           />
           <span>Create Admin</span>
         </label>
@@ -63,7 +63,7 @@ export function InitialSchoolAdminFields({
       {enabled && (
         <div className="grid grid-cols-2 gap-3 pt-1">
           <div>
-            <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+            <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Admin Full Name <span className="text-red-500">*</span>
             </label>
             <input
@@ -72,12 +72,12 @@ export function InitialSchoolAdminFields({
               value={fullName}
               onChange={(e) => onFullNameChange(e.target.value)}
               placeholder="e.g. Dr. Kwame Mensah"
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#3882F6]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+            <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Admin Login Email <span className="text-red-500">*</span>
             </label>
             <input
@@ -86,12 +86,12 @@ export function InitialSchoolAdminFields({
               value={email}
               onChange={(e) => onEmailChange(e.target.value)}
               placeholder="admin@school.edu"
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#3882F6]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+            <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Temporary Password <span className="text-red-500">*</span>
             </label>
             <input
@@ -101,12 +101,12 @@ export function InitialSchoolAdminFields({
               value={password}
               onChange={(e) => onPasswordChange(e.target.value)}
               placeholder="Minimum 6 characters"
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#3882F6]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+            <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Admin Phone (Optional)
             </label>
             <input
@@ -114,7 +114,7 @@ export function InitialSchoolAdminFields({
               value={phone}
               onChange={(e) => onPhoneChange(e.target.value)}
               placeholder="+233 24 000 0000"
-              className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#3882F6]"
             />
           </div>
         </div>

@@ -60,7 +60,7 @@ export default function HighSchoolAttendanceAndConductPage() {
         </div>
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4">
           <div className="text-[11px] font-semibold text-slate-500">Excused</div>
-          <div className="text-2xl font-extrabold text-blue-600 mt-1">{excused}</div>
+          <div className="text-2xl font-extrabold text-[#3882F6] dark:text-[#60A5FA] mt-1">{excused}</div>
         </div>
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4">
           <div className="text-[11px] font-semibold text-slate-500">Absent</div>
@@ -109,7 +109,7 @@ export default function HighSchoolAttendanceAndConductPage() {
         {/* Conduct Remarks */}
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 space-y-3">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-indigo-600" />
+            <ShieldCheck className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Conduct &amp; Behaviour Remarks ({conduct.length})</span>
           </h2>
 

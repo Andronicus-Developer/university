@@ -204,7 +204,7 @@ export default function StudentAssignmentsPage() {
             href="/student/registration"
             className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200"
           >
-            <BookOpen className="h-3.5 w-3.5 text-blue-600" />
+            <BookOpen className="h-3.5 w-3.5 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Registered Courses ({registeredCourses.length})</span>
           </Link>
         </div>
@@ -245,7 +245,7 @@ export default function StudentAssignmentsPage() {
                   onClick={() => setStatusFilter(tab.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     active
-                      ? "bg-blue-600 text-white shadow-xs shadow-blue-500/20"
+                      ? "bg-[#3882F6] text-white shadow-xs shadow-[#3882F6]/20"
                       : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700"
                   }`}
                 >
@@ -323,7 +323,7 @@ export default function StudentAssignmentsPage() {
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         {a.course?.code && (
-                          <span className="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                          <span className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[10px] font-bold">
                             {a.course.code} · {a.course.name}
                           </span>
                         )}
@@ -333,7 +333,7 @@ export default function StudentAssignmentsPage() {
                           </span>
                         )}
                         {Number(a.weight_percentage || 0) > 0 && (
-                          <span className="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-[10px] font-semibold">
+                          <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#2563EB] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[10px] font-semibold">
                             Weight {a.weight_percentage}%
                           </span>
                         )}
@@ -365,7 +365,7 @@ export default function StudentAssignmentsPage() {
                       <span
                         className={`px-2.5 py-1 rounded-full text-[10px] font-bold capitalize border ${
                           statusKey === "graded"
-                            ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800"
+                            ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border-[#3882F6]/25 dark:border-[#3882F6]/30"
                             : statusKey === "submitted"
                             ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
                             : "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800"
@@ -383,7 +383,7 @@ export default function StudentAssignmentsPage() {
                         onClick={() => openSubmitModal(a)}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${
                           statusKey === "pending"
-                            ? "bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20"
+                            ? "bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/20"
                             : "border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100"
                         }`}
                       >
@@ -412,13 +412,13 @@ export default function StudentAssignmentsPage() {
                             : "Recorded"}
                         </span>
                         {sub.score != null && (
-                          <span className="font-extrabold text-indigo-600 dark:text-indigo-400">
+                          <span className="font-extrabold text-[#3882F6] dark:text-[#60A5FA]">
                             Score: {sub.score} / {a.max_score ?? 100}
                           </span>
                         )}
                       </div>
                       {sub.feedback && (
-                        <p className="text-indigo-700 dark:text-indigo-300 font-medium">
+                        <p className="text-[#2563EB] dark:text-[#93C5FD] font-medium">
                           Lecturer Feedback: {sub.feedback}
                         </p>
                       )}
@@ -441,7 +441,7 @@ export default function StudentAssignmentsPage() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     {activeAssignment.course?.code && (
-                      <span className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[10px] font-bold">
                         {activeAssignment.course.code} — {activeAssignment.course.name}
                       </span>
                     )}
@@ -483,7 +483,7 @@ export default function StudentAssignmentsPage() {
                     href={activeAssignment.attachment_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline pt-1"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3882F6] dark:text-[#60A5FA] hover:underline pt-1"
                   >
                     <Paperclip className="h-3.5 w-3.5" />
                     <span>Open Lecturer Attachment / Brief</span>
@@ -494,8 +494,8 @@ export default function StudentAssignmentsPage() {
 
               {/* Graded Result & Feedback Summary */}
               {activeIsGraded && activeAssignment.submission && (
-                <div className="rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 p-4 space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between font-bold text-indigo-800 dark:text-indigo-200">
+                <div className="rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 dark:border-[#3882F6]/30 p-4 space-y-1.5 text-xs">
+                  <div className="flex items-center justify-between font-bold text-[#2563EB] dark:text-[#93C5FD]">
                     <span>Graded Result</span>
                     <span>
                       Score: {activeAssignment.submission.score ?? 0} /{" "}
@@ -503,7 +503,7 @@ export default function StudentAssignmentsPage() {
                     </span>
                   </div>
                   {activeAssignment.submission.feedback && (
-                    <p className="text-indigo-700 dark:text-indigo-300">
+                    <p className="text-[#3882F6] dark:text-[#93C5FD]">
                       Lecturer Feedback: {activeAssignment.submission.feedback}
                     </p>
                   )}
@@ -575,7 +575,7 @@ export default function StudentAssignmentsPage() {
                           href={submissionUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+                          className="inline-flex items-center gap-1 text-[#3882F6] dark:text-[#60A5FA] font-semibold hover:underline"
                         >
                           <span>Preview Attachment</span>
                           <ExternalLink className="h-3 w-3" />
@@ -598,7 +598,7 @@ export default function StudentAssignmentsPage() {
                   <button
                     type="submit"
                     disabled={submitting || uploading}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-bold cursor-pointer shadow-xs"
                   >
                     {submitting ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -694,10 +694,10 @@ export default function StudentAssignmentsPage() {
                     <span
                       className={`px-2.5 py-1 rounded-full text-[10px] font-bold capitalize border ${
                         sub?.status === "graded"
-                          ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                          ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border-[#3882F6]/25 dark:border-[#3882F6]/30"
                           : sub
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          : "bg-amber-50 text-amber-800 border-amber-200"
+                          ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+                          : "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800"
                       }`}
                     >
                       {sub?.status || "pending submission"}
@@ -723,7 +723,7 @@ export default function StudentAssignmentsPage() {
                     href={a.attachment_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
                   >
                     <span>Download Worksheet / Reference</span>
                     <ExternalLink className="h-3 w-3" />
@@ -737,7 +737,7 @@ export default function StudentAssignmentsPage() {
                         Your Submission ({new Date(sub.submitted_at).toLocaleString()})
                       </span>
                       {sub.score != null && (
-                        <span className="font-extrabold text-indigo-600">
+                        <span className="font-extrabold text-[#3882F6] dark:text-[#60A5FA]">
                           Score: {sub.score} / {a.max_score ?? 100}
                         </span>
                       )}
@@ -748,7 +748,7 @@ export default function StudentAssignmentsPage() {
                       </p>
                     )}
                     {sub.feedback && (
-                      <p className="text-indigo-700 dark:text-indigo-300 font-medium">
+                      <p className="text-[#2563EB] dark:text-[#93C5FD] font-medium">
                         Teacher Feedback: {sub.feedback}
                       </p>
                     )}

@@ -5,7 +5,7 @@ import LiveCrudModule, { LiveCrudTabConfig } from "@/components/admin/LiveCrudMo
 
 const STATUS_BADGES: Record<string, string> = {
   registered: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  completed: "border-indigo-200 bg-indigo-50 text-indigo-700",
+  completed: "border-[#3882F6]/25 bg-[#EFF6FF] text-[#3882F6]",
   dropped: "border-amber-200 bg-amber-50 text-amber-700",
   withdrawn: "border-rose-200 bg-rose-50 text-rose-700",
 };

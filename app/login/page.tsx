@@ -265,7 +265,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="h-screen max-h-screen w-full overflow-hidden bg-gradient-to-br from-[#090D24] via-[#1E3A8A] to-[#2563EB] dark:from-[#030712] dark:via-[#0F172A] dark:to-[#1E1B4B] flex items-center justify-center p-3 sm:p-5 lg:p-6 select-none font-sans">
+    <div className="h-screen max-h-screen w-full overflow-hidden bg-gradient-to-br from-[#090D24] via-[#1E3A8A] to-[#3882F6] dark:from-[#030712] dark:via-[#0F172A] dark:to-[#1E3A8A] flex items-center justify-center p-3 sm:p-5 lg:p-6 select-none font-sans">
       {/* Centered Card Wrapper */}
       <div className="relative w-full max-w-[1000px] h-[min(620px,calc(100vh-1.5rem))] lg:aspect-[910/647] flex items-center justify-center">
         {/* Outer portions of the 3 straddling isometric parallelograms */}
@@ -334,7 +334,7 @@ export default function LoginPage() {
                   <ErudianLogo size="lg" />
                 </Link>
               </div>
-              <p className="text-[11.5px] font-medium text-slate-500 mt-1">
+              <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 mt-1">
                 Sign in to your institutional workspace
               </p>
 
@@ -342,7 +342,7 @@ export default function LoginPage() {
               {errorMessage && (
                 <div
                   role="alert"
-                  className="mt-2.5 p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11.5px] font-medium leading-tight"
+                  className="mt-2.5 p-2 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-[11.5px] font-medium leading-tight"
                 >
                   {errorMessage}
                 </div>
@@ -361,7 +361,7 @@ export default function LoginPage() {
                     autoComplete="username"
                     aria-label="Username or email"
                     required
-                    className="w-full bg-transparent pb-2 text-[13px] font-semibold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-medium border-b-[1.5px] border-slate-200 dark:border-slate-700 focus:border-[#7C3AED] focus:outline-none transition-colors"
+                    className="w-full bg-transparent pb-2 text-[13px] font-semibold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-medium border-b-[1.5px] border-slate-200 dark:border-slate-700 focus:border-[#3882F6] focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -376,14 +376,14 @@ export default function LoginPage() {
                     autoComplete="current-password"
                     aria-label="Password"
                     required
-                    className="w-full bg-transparent pb-2 pr-10 text-[13px] font-semibold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-medium border-b-[1.5px] border-slate-200 dark:border-slate-700 focus:border-[#7C3AED] focus:outline-none transition-colors"
+                    className="w-full bg-transparent pb-2 pr-10 text-[13px] font-semibold text-slate-800 dark:text-slate-100 placeholder:text-slate-400 placeholder:font-medium border-b-[1.5px] border-slate-200 dark:border-slate-700 focus:border-[#3882F6] focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
-                    className="absolute right-0 top-0 bottom-2 inline-flex items-center justify-center px-1.5 rounded text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] transition-colors cursor-pointer"
+                    className="absolute right-0 top-0 bottom-2 inline-flex items-center justify-center px-1.5 rounded text-slate-400 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3882F6] transition-colors cursor-pointer"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -394,15 +394,15 @@ export default function LoginPage() {
                 </div>
 
                 {/* Remember me & Forgot password */}
-                <div className="flex items-center justify-between text-xs font-medium text-slate-600 pt-1">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300 pt-1">
                   <label className="inline-flex items-center gap-2 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded text-[#7C3AED] focus:ring-[#7C3AED] cursor-pointer"
+                      className="h-3.5 w-3.5 rounded text-[#3882F6] focus:ring-[#3882F6] cursor-pointer"
                     />
-                    <span className="hover:text-slate-900 transition-colors">
+                    <span className="hover:text-slate-900 dark:hover:text-white transition-colors">
                       Remember me
                     </span>
                   </label>
@@ -412,7 +412,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 active:scale-[0.99] text-white text-xs font-semibold tracking-wide shadow-sm shadow-blue-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
+                  className="w-full h-10 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:bg-[#60A5FA] active:scale-[0.99] text-white text-xs font-semibold tracking-wide shadow-sm shadow-[#3882F6]/25 transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
                 >
                   {isLoading ? (
                     <>

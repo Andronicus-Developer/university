@@ -143,7 +143,7 @@ export default function VocationalCompetenciesPage() {
         <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
             <span>Trade Mastery</span>
-            <Award className="h-4 w-4 text-indigo-500" />
+            <Award className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
           </div>
           <p className="text-2xl font-bold text-slate-900 dark:text-white mt-2">
             {stats.completionPct}%

@@ -68,26 +68,26 @@ interface ProgramStats {
 
 function getHelperToneClasses(tone: "blue" | "emerald" | "amber" | "red"): string {
   if (tone === "emerald") {
-    return "bg-emerald-50 border-emerald-200 text-emerald-800";
+    return "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200";
   }
   if (tone === "amber") {
-    return "bg-amber-50 border-amber-200 text-amber-800";
+    return "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200";
   }
   if (tone === "red") {
-    return "bg-red-50 border-red-200 text-red-800";
+    return "bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-800 dark:text-red-200";
   }
-  return "bg-blue-50 border-blue-200 text-blue-800";
+  return "bg-[#EFF6FF] dark:bg-[#3882F6]/15 border-[#3882F6]/30 dark:border-[#3882F6]/40 text-[#1E3A8A] dark:text-[#93C5FD]";
 }
 
 function getSchoolTagClasses(schoolType?: string | null): string {
   const canonical = normalizeSchoolType(schoolType);
   if (canonical === "high_school") {
-    return "bg-emerald-50 text-emerald-700 border border-emerald-200";
+    return "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
   }
   if (canonical === "vocational_school") {
-    return "bg-red-50 text-red-700 border border-red-200";
+    return "bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800";
   }
-  return "bg-blue-50 text-blue-700 border border-blue-200";
+  return "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] border border-[#3882F6]/30";
 }
 
 export function SuperAdminProgramsManager() {
@@ -441,20 +441,20 @@ export function SuperAdminProgramsManager() {
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link
               href="/superadmin/dashboard"
-              className="text-blue-600 hover:text-blue-700 hover:underline"
+              className="text-[#3882F6] dark:text-[#60A5FA] hover:text-[#2563EB] hover:underline"
             >
               System Overview
             </Link>
             <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
             <span>Cross-Tenant Academics</span>
             <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
-            <span className="text-slate-800 font-semibold">Programs</span>
+            <span className="text-slate-800 dark:text-slate-200 font-semibold">Programs</span>
           </div>
-          <h1 className="text-xl font-bold text-slate-900 mt-1 flex items-center gap-2">
-            <Award className="h-6 w-6 text-blue-600" />
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-2">
+            <Award className="h-6 w-6 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Global Academic Programs Directory</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Create, edit, filter, and assign programs or classes across eligible schools (Universities and High Schools).
           </p>
         </div>
@@ -463,16 +463,16 @@ export function SuperAdminProgramsManager() {
           <button
             onClick={fetchPrograms}
             title="Refresh programs"
-            className="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 shadow-2xs transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-2xs transition-colors cursor-pointer"
           >
             <RefreshCw
-              className={`h-4 w-4 ${loading ? "animate-spin text-blue-600" : ""}`}
+              className={`h-4 w-4 ${loading ? "animate-spin text-[#3882F6]" : ""}`}
             />
           </button>
 
           <button
             onClick={handleOpenAddModal}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] text-white text-xs font-semibold shadow-xs hover:shadow-md transition-all active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Program</span>
@@ -482,64 +482,64 @@ export function SuperAdminProgramsManager() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shadow-2xs">
+            <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/20 flex items-center justify-center text-[#3882F6] dark:text-[#60A5FA] shadow-2xs">
               <Award className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-2xl font-extrabold text-slate-900 leading-tight">
+              <div className="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">
                 {stats.totalPrograms}
               </div>
-              <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
                 Total Academic Programs
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shadow-2xs">
+            <div className="h-11 w-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs">
               <CheckCircle className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-2xl font-extrabold text-emerald-600 leading-tight">
+              <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 leading-tight">
                 {stats.activePrograms}
               </div>
-              <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
                 Active & Enrolling
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shadow-2xs">
+            <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/20 flex items-center justify-center text-[#3882F6] dark:text-[#60A5FA] shadow-2xs">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-2xl font-extrabold text-indigo-600 leading-tight">
+              <div className="text-2xl font-extrabold text-[#3882F6] dark:text-[#60A5FA] leading-tight">
                 {stats.undergraduateCount}
               </div>
-              <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
                 Undergraduate Degrees
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
           <div className="flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 shadow-2xs">
+            <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/20 flex items-center justify-center text-[#3882F6] dark:text-[#60A5FA] shadow-2xs">
               <Layers className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-2xl font-extrabold text-purple-600 leading-tight">
+              <div className="text-2xl font-extrabold text-[#3882F6] dark:text-[#60A5FA] leading-tight">
                 {stats.postgraduateCount + stats.diplomaCount}
               </div>
-              <div className="text-[11px] font-semibold text-slate-500 mt-0.5">
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
                 Postgraduate & Diplomas
               </div>
             </div>
@@ -670,7 +670,7 @@ export function SuperAdminProgramsManager() {
               {loading ? (
                 <tr>
                   <td colSpan={9} className="py-12 text-center text-slate-400">
-                    <Loader2 className="h-6 w-6 animate-spin mx-auto text-blue-600 mb-2" />
+                    <Loader2 className="h-6 w-6 animate-spin mx-auto text-[#3882F6] mb-2" />
                     <span>Loading programs across all schools...</span>
                   </td>
                 </tr>
@@ -680,20 +680,20 @@ export function SuperAdminProgramsManager() {
                   const isRowHighSchool =
                     normalizeSchoolType(prog.school_type) === "high_school";
                   return (
-                    <tr key={prog.id} className="hover:bg-slate-50/60 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-bold text-blue-600">
+                    <tr key={prog.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/60 transition-colors">
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#3882F6] dark:text-[#60A5FA]">
                         {prog.code}
                       </td>
-                      <td className="py-3.5 px-4 font-bold text-slate-900">
+                      <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">
                         {prog.name}
                       </td>
-                      <td className="py-3.5 px-4 text-slate-700">
+                      <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <Building2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                          <span className="font-semibold text-slate-800">
+                          <span className="font-semibold text-slate-800 dark:text-slate-200">
                             {prog.school_name}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                             {prog.school_code}
                           </span>
                           <span
@@ -705,7 +705,7 @@ export function SuperAdminProgramsManager() {
                           </span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600">
+                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
                         {isRowHighSchool ? (
                           <span className="text-slate-400 italic">N/A (High School)</span>
                         ) : (
@@ -718,11 +718,11 @@ export function SuperAdminProgramsManager() {
                         )}
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        <span className="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] border border-[#3882F6]/30">
                           {prog.degree_level}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-700 font-medium">
+                      <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium">
                         <span className="flex items-center gap-1">
                           <Clock className="h-3 w-3 text-slate-400" />
                           <span>
@@ -731,7 +731,7 @@ export function SuperAdminProgramsManager() {
                           </span>
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 font-bold text-slate-800">
+                      <td className="py-3.5 px-4 font-bold text-slate-800 dark:text-slate-200">
                         {prog.total_credits} {rowProgTerm.creditsUnit}
                       </td>
                       <td className="py-3.5 px-4">
@@ -755,7 +755,7 @@ export function SuperAdminProgramsManager() {
                           <button
                             onClick={() => handleOpenEditModal(prog)}
                             title="Edit Program"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#3882F6] hover:bg-[#EFF6FF] dark:hover:bg-[#3882F6]/15 transition-colors cursor-pointer"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
@@ -797,10 +797,10 @@ export function SuperAdminProgramsManager() {
       {/* ADD / EDIT MODAL */}
       {(showAddModal || (showEditModal && selectedProgram)) && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-          <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="h-14 px-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
-              <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                <Award className="h-5 w-5 text-blue-600" />
+          <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="h-14 px-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex items-center justify-between">
+              <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
+                <Award className="h-5 w-5 text-[#3882F6] dark:text-[#60A5FA]" />
                 <span>
                   {showEditModal && selectedProgram
                     ? `Edit ${selectedModalTerm.singular} (${selectedProgram.code})`
@@ -978,30 +978,30 @@ export function SuperAdminProgramsManager() {
                       onChange={(e) =>
                         setFormData({ ...formData, isActive: e.target.checked })
                       }
-                      className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="h-4 w-4 rounded border-slate-300 text-[#3882F6] focus:ring-[#3882F6]"
                     />
-                    <span className="text-xs font-semibold text-slate-700">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                       {selectedModalTerm.activeCheckboxLabel}
                     </span>
                   </label>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     setShowAddModal(false);
                     setShowEditModal(false);
                   }}
-                  className="px-4 py-2 rounded-xl hover:bg-slate-100 text-slate-600 text-xs font-semibold cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving || isModalSchoolIneligible}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
+                  className="px-5 py-2 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all"
                 >
                   {saving ? (
                     <>

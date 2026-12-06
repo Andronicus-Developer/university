@@ -66,7 +66,7 @@ export default function FinanceDashboardPage() {
             </Link>
             <Link
               href="/finance/collect"
-              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs shadow-blue-500/20 text-xs font-medium"
+              className="px-3 py-1.5 rounded-lg bg-[#3882F6] hover:bg-[#2563EB] text-white shadow-xs shadow-[#3882F6]/25 text-xs font-medium transition-colors"
             >
               Collect Payment
             </Link>
@@ -109,7 +109,7 @@ export default function FinanceDashboardPage() {
           <h2 className="text-sm font-semibold">Recent Transactions</h2>
           <Link
             href="/finance/collect"
-            className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-xs font-medium text-[#3882F6] dark:text-[#60A5FA] hover:underline"
           >
             View all / Collect fees
           </Link>

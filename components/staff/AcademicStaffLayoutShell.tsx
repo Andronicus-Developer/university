@@ -350,7 +350,7 @@ export default function AcademicStaffLayoutShell({
             value={quickSearch}
             onChange={(e) => setQuickSearch(e.target.value)}
             placeholder="Filter menu..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-xs text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-xs text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3882F6]/20 focus:border-[#3882F6]"
           />
         </div>
       </div>
@@ -393,7 +393,13 @@ export default function AcademicStaffLayoutShell({
                   </div>
 
                   {item.badge && (
-                    <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                    <span
+                      className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${
+                        isActive
+                          ? "bg-white/25 text-white"
+                          : "bg-[#EFF6FF] dark:bg-[#1E3A8A]/50 text-[#3882F6] dark:text-[#93C5FD]"
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -576,7 +582,7 @@ export default function AcademicStaffLayoutShell({
             </div>
           ) : !routeAllowed ? (
             <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3 text-slate-500 dark:text-slate-400">
-              <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+              <Loader2 className="h-7 w-7 animate-spin text-[#3882F6] dark:text-[#60A5FA]" />
               <p className="text-xs font-semibold">
                 Redirecting to your {portalConfig.portalBadge}...
               </p>

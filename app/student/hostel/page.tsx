@@ -112,7 +112,7 @@ export default function UniversityHostelPage() {
 
       {/* Current Allocation Card */}
       {allocation ? (
-        <div className="rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#3882F6] text-white p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">
               Active Residence Allocation
@@ -128,13 +128,13 @@ export default function UniversityHostelPage() {
                 : ""}
             </p>
           </div>
-          <span className="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-white text-indigo-700 text-xs font-extrabold capitalize">
+          <span className="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-white text-[#2563EB] text-xs font-extrabold capitalize">
             {String(allocation.status || "occupied").replace(/_/g, " ")}
           </span>
         </div>
       ) : (
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 flex items-center gap-3.5">
-          <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center shrink-0">
+          <div className="h-11 w-11 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#60A5FA] flex items-center justify-center shrink-0">
             <BedDouble className="h-5 w-5" />
           </div>
           <div>
@@ -155,7 +155,7 @@ export default function UniversityHostelPage() {
           className="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 space-y-4"
         >
           <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Building2 className="h-4 w-4 text-blue-600" />
+            <Building2 className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA]" />
             <span>Submit Hostel Accommodation Request</span>
           </h2>
 
@@ -209,7 +209,7 @@ export default function UniversityHostelPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#3882F6] hover:bg-[#2563EB] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             {submitting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -242,7 +242,7 @@ export default function UniversityHostelPage() {
                       <span className="font-bold text-slate-900 dark:text-white">
                         {h.name}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold capitalize">
+                      <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[10px] font-bold capitalize">
                         {h.gender_policy || "mixed"}
                       </span>
                     </div>
@@ -258,7 +258,7 @@ export default function UniversityHostelPage() {
                     <button
                       type="button"
                       onClick={() => setHostelId(h.id)}
-                      className="mt-1 text-[11px] font-bold text-blue-600 hover:underline cursor-pointer"
+                      className="mt-1 text-[11px] font-bold text-[#3882F6] dark:text-[#60A5FA] hover:underline cursor-pointer"
                     >
                       Select {h.code} for Request →
                     </button>

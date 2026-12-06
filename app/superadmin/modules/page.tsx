@@ -253,7 +253,7 @@ export default function PlatformFeatureFlagsPage() {
         key={item.portal_key}
         className={`p-5 rounded-2xl bg-white border transition-all shadow-xs flex flex-col justify-between gap-4 ${
           item.is_enabled
-            ? "border-slate-200/80 hover:border-blue-300 hover:shadow-md"
+            ? "border-slate-200/80 hover:border-[#60A5FA] hover:shadow-md"
             : "border-rose-200/80 bg-rose-50/20"
         }`}
       >
@@ -262,7 +262,7 @@ export default function PlatformFeatureFlagsPage() {
             <div
               className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 border ${
                 item.is_enabled
-                  ? "bg-blue-50 text-blue-600 border-blue-100"
+                  ? "bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border-[#3882F6]/20"
                   : "bg-rose-50 text-rose-500 border-rose-100"
               }`}
             >
@@ -271,7 +271,7 @@ export default function PlatformFeatureFlagsPage() {
 
             <div className="flex items-center gap-1.5 flex-wrap justify-end">
               {selectedSchoolId && item.has_school_override && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25">
                   School Override
                 </span>
               )}
@@ -297,7 +297,7 @@ export default function PlatformFeatureFlagsPage() {
               {item.label}
             </h3>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-mono font-semibold text-blue-600 bg-blue-50/70 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] font-mono font-semibold text-[#3882F6] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#3882F6]/15 px-1.5 py-0.5 rounded">
                 {item.portal_key}
               </span>
               {item.route_prefixes.map((route) => (
@@ -344,7 +344,7 @@ export default function PlatformFeatureFlagsPage() {
                 type="button"
                 onClick={() => handleResetSchoolOverride(item)}
                 disabled={Boolean(pendingKey)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-700 hover:text-purple-800 hover:underline cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#3882F6] hover:text-[#2563EB] hover:underline cursor-pointer disabled:opacity-50"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Reset to Global</span>
@@ -418,7 +418,7 @@ export default function PlatformFeatureFlagsPage() {
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <Link
               href="/superadmin/dashboard"
-              className="text-blue-600 hover:text-blue-700 hover:underline"
+              className="text-[#3882F6] hover:text-[#2563EB] hover:underline"
             >
               Super Admin
             </Link>
@@ -437,7 +437,7 @@ export default function PlatformFeatureFlagsPage() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5 shadow-2xs">
-            <Globe className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+            <Globe className="h-3.5 w-3.5 text-[#3882F6] shrink-0" />
             <label
               htmlFor="feature-flag-scope"
               className="text-[11px] font-semibold text-slate-500"
@@ -472,7 +472,7 @@ export default function PlatformFeatureFlagsPage() {
       </div>
 
       {/* Super Admin Lockout Protection Banner */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-[#1E3A8A] to-[#2563EB] text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3.5">
           <div className="h-10 w-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
             <Lock className="h-5 w-5 text-emerald-300" />
@@ -528,7 +528,7 @@ export default function PlatformFeatureFlagsPage() {
             />
           </div>
           {selectedSchoolId && (
-            <span className="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-700 text-[11px] font-bold shrink-0">
+            <span className="px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#3882F6]/15 border border-[#3882F6]/25 text-[#3882F6] dark:text-[#93C5FD] text-[11px] font-bold shrink-0">
               {summary.overrides} School Override{summary.overrides === 1 ? "" : "s"}
             </span>
           )}

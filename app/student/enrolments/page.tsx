@@ -69,7 +69,7 @@ export default function UniversityEnrolmentsAndMaterialsPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] border border-[#3882F6]/25 dark:border-[#3882F6]/30 text-[10px] font-bold">
                         {c?.code}
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 capitalize">
@@ -93,7 +93,7 @@ export default function UniversityEnrolmentsAndMaterialsPage() {
 
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="h-4 w-4 text-indigo-600 shrink-0" />
+                    <GraduationCap className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA] shrink-0" />
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
                       {c?.lecturer_name || "Lecturer Pending Assignment"}
                     </span>
@@ -101,7 +101,7 @@ export default function UniversityEnrolmentsAndMaterialsPage() {
                   {c?.lecturer_email && (
                     <a
                       href={`mailto:${c.lecturer_email}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#3882F6] dark:text-[#60A5FA] hover:underline"
                     >
                       <Mail className="h-3 w-3" />
                       <span>Email</span>
@@ -125,7 +125,7 @@ export default function UniversityEnrolmentsAndMaterialsPage() {
                           className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-2 text-xs"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <FileText className="h-4 w-4 text-blue-600 shrink-0" />
+                            <FileText className="h-4 w-4 text-[#3882F6] dark:text-[#60A5FA] shrink-0" />
                             <div className="min-w-0">
                               <div className="font-semibold text-slate-800 dark:text-slate-100 truncate">
                                 {mat.title}
@@ -140,7 +140,7 @@ export default function UniversityEnrolmentsAndMaterialsPage() {
                               href={mat.file_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold shrink-0 hover:bg-blue-100"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#3882F6]/15 text-[#3882F6] dark:text-[#93C5FD] text-[10px] font-bold shrink-0 hover:bg-[#3882F6]/15"
                             >
                               <span>Open</span>
                               <ExternalLink className="h-3 w-3" />
