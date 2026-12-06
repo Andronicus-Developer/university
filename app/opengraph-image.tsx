@@ -19,7 +19,7 @@ export default async function OpenGraphImage() {
   const subtitle =
     content?.seo?.ogDescription?.trim() ||
     content?.seo?.metaDescription?.trim() ||
-    "All-in-one multi-tenant SaaS for African universities, high schools, and vocational institutions.";
+    "All-in-one school management platform for K-12 schools, universities, and vocational institutions.";
 
   return new ImageResponse(
     (
@@ -96,7 +96,7 @@ export default async function OpenGraphImage() {
               color: "#DBEAFE",
             }}
           >
-            Pan-African Multi-Tenant School SaaS
+            erudian360.com
           </div>
         </div>
 
@@ -142,7 +142,7 @@ export default async function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: 14 }}>
-            {["Universities", "High Schools", "Vocational Centers"].map((pill) => (
+            {["K-12 Schools", "Universities", "Vocational Centers"].map((pill) => (
               <div
                 key={pill}
                 style={{

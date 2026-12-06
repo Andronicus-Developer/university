@@ -764,9 +764,9 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
   },
   seo: {
     siteName: "Erudian360",
-    metaTitle: "Erudian360 — Smart Multi-Tenant School Management SaaS Platform",
+    metaTitle: "Erudian360 — All-in-One School Management Platform",
     metaDescription:
-      "All-in-one multi-tenant school management SaaS for African universities, high schools, and vocational institutions. Unify admissions, attendance, exams, fees, and campus governance.",
+      "Unify admissions, attendance, exams, fees, and campus governance for K-12 schools, universities, and vocational institutions with Erudian360.",
     keywords: [
       "school management system Africa",
       "multi-tenant school ERP",

@@ -4,7 +4,8 @@ import {
   type LandingPageContent,
 } from "@/lib/landing/default-content";
 
-const DEFAULT_FALLBACK_APP_URL = "https://erudian360.com";
+export const CANONICAL_DOMAIN = "erudian360.com";
+const DEFAULT_FALLBACK_APP_URL = `https://${CANONICAL_DOMAIN}`;
 
 export const PRIVATE_PORTAL_ROBOTS: NonNullable<Metadata["robots"]> = {
   index: false,
@@ -22,9 +23,6 @@ export function getAppBaseUrl(): string {
   const candidates = [
     process.env.NEXT_PUBLIC_APP_URL,
     process.env.NEXT_PUBLIC_SITE_URL,
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : undefined,
     DEFAULT_FALLBACK_APP_URL,
   ];
 
@@ -128,9 +126,11 @@ export function buildPublicSiteMetadata(content: LandingPageContent): Metadata {
       images: [
         {
           url: ogImageUrl,
+          ...(ogImageUrl.startsWith("https://") ? { secureUrl: ogImageUrl } : {}),
           width: 1200,
           height: 630,
-          alt: `${siteName} — Smart Multi-Tenant School Management Platform`,
+          type: "image/png",
+          alt: `${siteName} — All-in-One School Management Platform`,
         },
       ],
     },
@@ -138,7 +138,12 @@ export function buildPublicSiteMetadata(content: LandingPageContent): Metadata {
       card: "summary_large_image",
       title: ogTitle,
       description: ogDescription,
-      images: [ogImageUrl],
+      images: [
+        {
+          url: ogImageUrl,
+          alt: `${siteName} — All-in-One School Management Platform`,
+        },
+      ],
       ...(normalizedTwitterHandle
         ? { site: normalizedTwitterHandle, creator: normalizedTwitterHandle }
         : {}),
