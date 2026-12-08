@@ -362,7 +362,7 @@ export function SeoSettingsPanel() {
                 type="text"
                 value={seo.metaTitle}
                 onChange={(e) => setSeo((prev) => ({ ...prev, metaTitle: e.target.value }))}
-                placeholder="Erudian360 — Smart Multi-Tenant School Management SaaS Platform"
+                placeholder="Erudian360 — Best School Management System in Liberia"
                 className={INPUT_CLASS}
               />
             </div>
@@ -388,7 +388,7 @@ export function SeoSettingsPanel() {
                 onChange={(e) =>
                   setSeo((prev) => ({ ...prev, metaDescription: e.target.value }))
                 }
-                placeholder="All-in-one multi-tenant school management SaaS for African universities, high schools, and vocational institutions..."
+                placeholder="Erudian (Erudian360) is the best school management system in Liberia for K-12 schools, universities, and vocational centers. Manage fees, grades & attendance."
                 className={INPUT_CLASS}
               />
             </div>
@@ -402,7 +402,7 @@ export function SeoSettingsPanel() {
                 type="text"
                 value={keywordsInput}
                 onChange={(e) => syncKeywordsFromString(e.target.value)}
-                placeholder="school management system Africa, university ERP, high school SaaS..."
+                placeholder="Erudian, Erudian360, school management system in Liberia, best school management system in Liberia..."
                 className={INPUT_CLASS}
               />
               <div className="flex gap-2">

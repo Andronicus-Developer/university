@@ -122,6 +122,18 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
         title: "Account",
         items: [
           {
+            id: "messages",
+            label: "Peer Messages",
+            href: "/student/messages",
+            iconKey: "MessageSquare",
+          },
+          {
+            id: "announcements",
+            label: "Notice Board",
+            href: "/student/announcements",
+            iconKey: "Bell",
+          },
+          {
             id: "profile",
             label: "Profile & Settings",
             href: "/student/profile",
@@ -140,6 +152,8 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
       "/student/results",
       "/student/hostel",
       "/student/fee-statement",
+      "/student/messages",
+      "/student/announcements",
       "/student/profile",
       "/student/settings",
     ],
@@ -246,6 +260,18 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
         title: "Account",
         items: [
           {
+            id: "messages",
+            label: "Peer Messages",
+            href: "/student/messages",
+            iconKey: "MessageSquare",
+          },
+          {
+            id: "announcements",
+            label: "Notice Board",
+            href: "/student/announcements",
+            iconKey: "Bell",
+          },
+          {
             id: "profile",
             label: "Profile & Settings",
             href: "/student/profile",
@@ -263,6 +289,8 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
       "/student/attendance",
       "/student/report-card",
       "/student/fee-statement",
+      "/student/messages",
+      "/student/announcements",
       "/student/profile",
       "/student/settings",
     ],
@@ -369,6 +397,18 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
         title: "Account",
         items: [
           {
+            id: "messages",
+            label: "Peer Messages",
+            href: "/student/messages",
+            iconKey: "MessageSquare",
+          },
+          {
+            id: "announcements",
+            label: "Notice Board",
+            href: "/student/announcements",
+            iconKey: "Bell",
+          },
+          {
             id: "profile",
             label: "Profile & Settings",
             href: "/student/profile",
@@ -386,6 +426,8 @@ export const STUDENT_PORTAL_CONFIG: Record<PortalSchoolType, StudentPortalConfig
       "/student/attachments",
       "/student/certifications",
       "/student/fee-statement",
+      "/student/messages",
+      "/student/announcements",
       "/student/profile",
       "/student/settings",
     ],

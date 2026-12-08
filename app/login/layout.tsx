@@ -3,14 +3,22 @@ import React from "react";
 import { getAppBaseUrl } from "@/lib/seo/seo-config";
 
 const baseUrl = getAppBaseUrl();
-const loginTitle = "Sign In — Erudian360 Portal";
+const loginTitle = "Sign In — Erudian360 School Management Portal";
 const loginDescription =
-  "Sign in to your Erudian360 K-12, university, or vocational institution portal for administrators, faculty, students, parents, and bursars.";
+  "Sign in to Erudian (Erudian360), the best school management system in Liberia for K-12 schools, universities, vocational institutions, students, parents, and bursars.";
 const ogImageUrl = `${baseUrl}/assets/aistudio/image_f996b34f.png`;
 
 export const metadata: Metadata = {
   title: "Sign In",
   description: loginDescription,
+  keywords: [
+    "Erudian",
+    "Erudian360",
+    "Erudian login",
+    "school management system in Liberia",
+    "best school management system in Liberia",
+    "school portal Liberia",
+  ],
   alternates: {
     canonical: "/login",
   },

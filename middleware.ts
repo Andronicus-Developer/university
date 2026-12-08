@@ -5,8 +5,10 @@ import { getEffectiveFeatureFlagMap } from "@/lib/superadmin/feature-flags-servi
 
 const ADMIN_STAFF_ROLES = [
   "system_admin",
+  "school_admin",
   "admin",
   "superadmin",
+  "super_admin",
   "administrator",
   "vice_chancellor",
   "registrar",
@@ -145,6 +147,7 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/public") ||
     pathname.startsWith("/api/supabase") ||
     pathname.startsWith("/api/webhooks/resend-inbound") ||
+    pathname.startsWith("/api/unsubscribe") ||
     (pathname.startsWith("/api/settings/institution") && request.method === "GET") ||
     pathname === "/favicon.ico" ||
     pathname === "/robots.txt" ||
@@ -205,7 +208,9 @@ export async function middleware(request: NextRequest) {
   const isRootSuperAdminIdentity =
     normalizedEmail === "superadmin@university.edu.gh" ||
     user.app_metadata?.role === "superadmin" ||
-    user.app_metadata?.default_role === "superadmin";
+    user.app_metadata?.role === "super_admin" ||
+    user.app_metadata?.default_role === "superadmin" ||
+    user.app_metadata?.default_role === "super_admin";
 
   const rawMetaRole =
     user.app_metadata?.role ||
@@ -214,9 +219,12 @@ export async function middleware(request: NextRequest) {
     user.user_metadata?.default_role ||
     (normalizedEmail === "admin@university.edu.gh" ? "system_admin" : undefined);
 
-  // Prevent client-writable user_metadata from self-assigning 'superadmin'
+  // Prevent client-writable user_metadata from self-assigning 'superadmin' or 'super_admin'
   const metaRole =
-    rawMetaRole === "superadmin" && !isRootSuperAdminIdentity ? undefined : rawMetaRole;
+    (rawMetaRole === "superadmin" || rawMetaRole === "super_admin") &&
+    !isRootSuperAdminIdentity
+      ? undefined
+      : rawMetaRole;
 
   if (metaRole) {
     roles.push(metaRole);
@@ -250,7 +258,7 @@ export async function middleware(request: NextRequest) {
     const profPromise = !isRootSuperAdminIdentity
       ? (supabase as any)
           .from("profiles")
-          .select("account_status, metadata, school_id, university_id")
+          .select("role, account_status, metadata, school_id, university_id")
           .eq("id", user.id)
           .maybeSingle()
           .then((res: any) => res, () => ({ data: null }))
@@ -275,7 +283,7 @@ export async function middleware(request: NextRequest) {
     const userRoles = (rpcRes as any)?.data;
     if (userRoles && Array.isArray(userRoles)) {
       const rpcRoles = userRoles.map((r: { role_code: string }) => r.role_code);
-      if (rpcRoles.includes("superadmin")) {
+      if (rpcRoles.includes("superadmin") || rpcRoles.includes("super_admin")) {
         dbVerifiedSuperAdmin = true;
       }
       roles = Array.from(new Set([...roles, ...rpcRoles]));
@@ -283,6 +291,14 @@ export async function middleware(request: NextRequest) {
 
     prefetchedProfile = (profRes as any)?.data || null;
     prefetchedSchoolRow = (schoolRes as any)?.data || null;
+  }
+
+  const profileRole = String((prefetchedProfile as any)?.role || "").toLowerCase();
+  if (profileRole === "super_admin" || profileRole === "superadmin") {
+    dbVerifiedSuperAdmin = true;
+  }
+  if (profileRole && !roles.includes(profileRole)) {
+    roles.push(profileRole);
   }
 
   const isSuperAdmin =
@@ -293,6 +309,7 @@ export async function middleware(request: NextRequest) {
   const isSystemAdmin =
     isSuperAdmin ||
     roles.includes("system_admin") ||
+    roles.includes("school_admin") ||
     roles.includes("admin") ||
     roles.includes("administrator") ||
     normalizedEmail === "admin@university.edu.gh";

@@ -67,14 +67,49 @@ export function buildPublicSiteMetadata(content: LandingPageContent): Metadata {
   const siteName =
     seo.siteName?.trim() ||
     `${content?.navbar?.brandPrimary || "Erudian"}${content?.navbar?.brandAccent || "360"}`;
+  const LEGACY_TITLES = new Set([
+    "Erudian360 — Smart Multi-Tenant School Management SaaS Platform",
+    "Erudian360 — All-in-One School Management Platform",
+  ]);
+  const LEGACY_DESCRIPTIONS = new Set([
+    "All-in-one multi-tenant school management SaaS for African universities, high schools, and vocational institutions. Unify admissions, attendance, exams, fees, and campus governance.",
+    "Unify admissions, attendance, exams, fees, and campus governance for K-12 schools, universities, and vocational institutions with Erudian360.",
+  ]);
+
+  const rawTitle = seo.metaTitle?.trim();
   const metaTitle =
-    seo.metaTitle?.trim() || DEFAULT_LANDING_PAGE_CONTENT.seo.metaTitle;
+    rawTitle && !LEGACY_TITLES.has(rawTitle)
+      ? rawTitle
+      : DEFAULT_LANDING_PAGE_CONTENT.seo.metaTitle;
+
+  const rawDescription = seo.metaDescription?.trim();
   const metaDescription =
-    seo.metaDescription?.trim() || DEFAULT_LANDING_PAGE_CONTENT.seo.metaDescription;
-  const keywords =
-    Array.isArray(seo.keywords) && seo.keywords.length > 0
-      ? seo.keywords.map((k) => String(k).trim()).filter(Boolean)
-      : DEFAULT_LANDING_PAGE_CONTENT.seo.keywords;
+    rawDescription && !LEGACY_DESCRIPTIONS.has(rawDescription)
+      ? rawDescription
+      : DEFAULT_LANDING_PAGE_CONTENT.seo.metaDescription;
+
+  const savedKeywords = Array.isArray(seo.keywords)
+    ? seo.keywords.map((k) => String(k).trim()).filter(Boolean)
+    : [];
+  const coreDiscoveryKeywords = [
+    "Erudian",
+    "Erudian360",
+    "school management system in Liberia",
+    "best school management system in Liberia",
+    "school management software Liberia",
+    "Liberia school ERP",
+  ];
+  const mergedKeywordSet = new Map<string, string>();
+  for (const kw of [
+    ...coreDiscoveryKeywords,
+    ...(savedKeywords.length > 0 ? savedKeywords : DEFAULT_LANDING_PAGE_CONTENT.seo.keywords),
+  ]) {
+    const lower = kw.toLowerCase();
+    if (!mergedKeywordSet.has(lower)) {
+      mergedKeywordSet.set(lower, kw);
+    }
+  }
+  const keywords = Array.from(mergedKeywordSet.values());
 
   const ogTitle = seo.ogTitle?.trim() || metaTitle;
   const ogDescription = seo.ogDescription?.trim() || metaDescription;
@@ -116,6 +151,18 @@ export function buildPublicSiteMetadata(content: LandingPageContent): Metadata {
     category: "Education Technology",
     alternates: {
       canonical: "/",
+    },
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icons/icon-48x48.png", sizes: "48x48", type: "image/png" },
+        { url: "/icons/icon-96x96.png", sizes: "96x96", type: "image/png" },
+        { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      ],
+      shortcut: ["/favicon.ico"],
+      apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
     },
     openGraph: {
       type: "website",
@@ -178,13 +225,35 @@ export function buildLandingJsonLd(content: LandingPageContent) {
   const siteName =
     seo.siteName?.trim() ||
     `${content?.navbar?.brandPrimary || "Erudian"}${content?.navbar?.brandAccent || "360"}`;
+  const rawDescription = seo.metaDescription?.trim();
   const description =
-    seo.metaDescription?.trim() || DEFAULT_LANDING_PAGE_CONTENT.seo.metaDescription;
+    rawDescription &&
+    rawDescription !==
+      "All-in-one multi-tenant school management SaaS for African universities, high schools, and vocational institutions. Unify admissions, attendance, exams, fees, and campus governance." &&
+    rawDescription !==
+      "Unify admissions, attendance, exams, fees, and campus governance for K-12 schools, universities, and vocational institutions with Erudian360."
+      ? rawDescription
+      : DEFAULT_LANDING_PAGE_CONTENT.seo.metaDescription;
+
+  const savedKeywords = Array.isArray(seo.keywords)
+    ? seo.keywords.map((k) => String(k).trim()).filter(Boolean)
+    : [];
+  const jsonLdKeywords = Array.from(
+    new Set([
+      "Erudian",
+      "Erudian360",
+      "school management system in Liberia",
+      "best school management system in Liberia",
+      ...(savedKeywords.length > 0 ? savedKeywords : DEFAULT_LANDING_PAGE_CONTENT.seo.keywords),
+    ])
+  );
   const ogImage =
     toAbsoluteUrl(seo.ogImageUrl, baseUrl) || `${baseUrl}${DEFAULT_OG_IMAGE_PATH}`;
-  const logoUrl =
-    toAbsoluteUrl(seo.organizationLogoUrl || content?.navbar?.logoUrl, baseUrl) ||
-    `${baseUrl}/apple-icon`;
+  const customLogoUrl = toAbsoluteUrl(
+    seo.organizationLogoUrl || content?.navbar?.logoUrl,
+    baseUrl
+  );
+  const logoUrl = customLogoUrl || `${baseUrl}/icons/icon-512x512.png`;
 
   const socialLinks = Array.isArray(seo.socialLinks)
     ? seo.socialLinks.map((u) => String(u || "").trim()).filter(Boolean)
@@ -232,16 +301,22 @@ export function buildLandingJsonLd(content: LandingPageContent) {
     ? content.testimonials.items.length
     : 0;
 
-  const organizationNode: Record<string, any> = {
+  const organizationNode: Record<string, unknown> = {
     "@type": "Organization",
     "@id": `${baseUrl}/#organization`,
     name: siteName,
+    alternateName: ["Erudian", "Erudian 360"],
     url: baseUrl,
     logo: {
       "@type": "ImageObject",
       url: logoUrl,
+      ...(!customLogoUrl ? { width: 512, height: 512 } : {}),
     },
     description: footer.description || description,
+    areaServed: [
+      { "@type": "Country", name: "Liberia" },
+      { "@type": "Continent", name: "Africa" },
+    ],
     ...(footer.email ? { email: footer.email } : {}),
     ...(footer.phone ? { telephone: footer.phone } : {}),
     ...(footer.address
@@ -260,7 +335,7 @@ export function buildLandingJsonLd(content: LandingPageContent) {
               contactType: "sales",
               ...(footer.email ? { email: footer.email } : {}),
               ...(footer.phone ? { telephone: footer.phone } : {}),
-              areaServed: "Africa",
+              areaServed: ["LR", "Africa"],
               availableLanguage: ["English"],
             },
           ],
@@ -269,26 +344,30 @@ export function buildLandingJsonLd(content: LandingPageContent) {
     ...(socialLinks.length > 0 ? { sameAs: socialLinks } : {}),
   };
 
-  const softwareApplicationNode: Record<string, any> = {
+  const softwareApplicationNode: Record<string, unknown> = {
     "@type": "SoftwareApplication",
     "@id": `${baseUrl}/#software`,
     name: siteName,
+    alternateName: ["Erudian", "Erudian School Management System"],
     applicationCategory: "EducationalApplication",
-    applicationSubCategory: "Multi-Tenant School Management SaaS",
+    applicationSubCategory: "Multi-Tenant School Management System",
     operatingSystem: "Web, iOS, Android",
+    inLanguage: "en",
     url: baseUrl,
     image: ogImage,
     description,
+    keywords: jsonLdKeywords.join(", "),
     publisher: { "@id": `${baseUrl}/#organization` },
-    areaServed: {
-      "@type": "Continent",
-      name: "Africa",
-    },
+    areaServed: [
+      { "@type": "Country", name: "Liberia" },
+      { "@type": "Continent", name: "Africa" },
+    ],
     audience: {
       "@type": "EducationalAudience",
       educationalRole: [
         "Universities",
         "High Schools",
+        "K-12 Schools",
         "Vocational & Technical Institutions",
       ],
     },
@@ -311,7 +390,22 @@ export function buildLandingJsonLd(content: LandingPageContent) {
       ? content.faq.items.filter((item) => item?.question?.trim() && item?.answer?.trim())
       : [];
 
-  const graph: Record<string, any>[] = [organizationNode, softwareApplicationNode];
+  const websiteNode: Record<string, unknown> = {
+    "@type": "WebSite",
+    "@id": `${baseUrl}/#website`,
+    name: siteName,
+    alternateName: ["Erudian", "Erudian 360"],
+    url: baseUrl,
+    inLanguage: "en",
+    keywords: jsonLdKeywords.join(", "),
+    publisher: { "@id": `${baseUrl}/#organization` },
+  };
+
+  const graph: Record<string, unknown>[] = [
+    organizationNode,
+    websiteNode,
+    softwareApplicationNode,
+  ];
 
   if (faqItems.length > 0) {
     graph.push({

@@ -46,6 +46,7 @@ import {
   LogOut,
   Boxes,
   Bell,
+  MessageSquare,
 } from "lucide-react";
 
 interface StudentLayoutProps {
@@ -74,6 +75,8 @@ const STUDENT_ICON_MAP: Record<
   CreditCard,
   Settings,
   Boxes,
+  Bell,
+  MessageSquare,
 };
 
 export default function StudentLayout({ children }: StudentLayoutProps) {

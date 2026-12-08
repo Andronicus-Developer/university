@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
 export const size = {
-  width: 32,
-  height: 32,
+  width: 96,
+  height: 96,
 };
 
 export const contentType = "image/png";
@@ -17,13 +17,13 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: 8,
+          borderRadius: 22,
           background: "linear-gradient(135deg, #60A5FA 0%, #3882F6 55%, #2563EB 100%)",
         }}
       >
         <svg
-          width="24"
-          height="24"
+          width="66"
+          height="66"
           viewBox="0 0 40 40"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

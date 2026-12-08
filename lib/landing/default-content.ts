@@ -368,7 +368,7 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
     headlineLine1: "Smart School Management",
     headlineLine2: "for Every Student",
     subheading:
-      "The all-in-one multi-tenant platform unifying admissions, attendance, exams, fees, and campus governance for universities, high schools, and vocational institutions.",
+      "Erudian (Erudian360) is the best school management system in Liberia and West Africa—unifying admissions, attendance, exams, fees, and campus governance for K-12 schools, universities, and vocational institutions.",
     primaryCtaLabel: "Request Demo",
     secondaryCtaLabel: "Chat with Sales",
     heroImageUrl: "",
@@ -717,6 +717,11 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
         answer:
           "Single-campus high schools and vocational centers typically launch within 48 hours, while multi-campus university deployments are onboarded with dedicated guidance inside 1–2 weeks.",
       },
+      {
+        question: "Is Erudian360 built for schools and universities in Liberia?",
+        answer:
+          "Yes. Erudian (Erudian360) is designed as a complete school management system in Liberia for K-12 schools, high schools, universities, and TVET vocational institutions—supporting local fee schedules, WASSCE and GPA grading, guardian alerts, and multi-campus administration.",
+      },
     ],
   },
   cta_banner: {
@@ -730,7 +735,7 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
   },
   footer: {
     description:
-      "Empowering schools, colleges, and universities with an all-in-one multi-tenant platform for admissions, academics, finance, and campus administration.",
+      "Erudian360 — the best school management system in Liberia empowering K-12 schools, colleges, vocational centers, and universities with unified admissions, academics, finance, and campus administration.",
     email: "hello@erudian360.com",
     phone: "",
     address: "",
@@ -764,19 +769,27 @@ export const DEFAULT_LANDING_PAGE_CONTENT: LandingPageContent = {
   },
   seo: {
     siteName: "Erudian360",
-    metaTitle: "Erudian360 — All-in-One School Management Platform",
+    metaTitle: "Erudian360 — Best School Management System in Liberia",
     metaDescription:
-      "Unify admissions, attendance, exams, fees, and campus governance for K-12 schools, universities, and vocational institutions with Erudian360.",
+      "Erudian (Erudian360) is the best school management system in Liberia for K-12 schools, universities, and vocational centers. Manage fees, grades & attendance.",
     keywords: [
-      "school management system Africa",
-      "multi-tenant school ERP",
-      "university management software",
-      "high school management SaaS",
-      "vocational school software",
-      "student portal software",
-      "school fee management system",
-      "academic transcript software",
+      "Erudian",
       "Erudian360",
+      "Erudian school management system",
+      "school management system in Liberia",
+      "best school management system in Liberia",
+      "school management system Liberia",
+      "school management software Liberia",
+      "Liberia school ERP",
+      "school administration software Monrovia",
+      "university management system Liberia",
+      "high school management system Liberia",
+      "K-12 school management software Liberia",
+      "vocational school management system Liberia",
+      "student portal software Liberia",
+      "school fee management system Liberia",
+      "WASSCE and transcript software Liberia",
+      "school management system West Africa",
     ],
     ogTitle: "",
     ogDescription: "",
