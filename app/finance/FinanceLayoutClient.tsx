@@ -6,6 +6,7 @@ import {
   CreditCard,
   FileSpreadsheet,
   LayoutDashboard,
+  Megaphone,
   Receipt,
   Settings,
   Users,
@@ -34,6 +35,7 @@ const FINANCE_NAV_ITEMS: ClassicNavItem[] = [
   { id: "expenses", label: "Expenses & Petty Cash", href: "/finance/expenses", icon: Receipt },
   { id: "payroll", label: "Payroll & Allowances", href: "/finance/payroll", icon: Wallet },
   { id: "reports", label: "Financial Reports", href: "/finance/reports", icon: BarChart3 },
+  { id: "notices", label: "Notice Board", href: "/finance/notices", icon: Megaphone },
   { id: "settings", label: "Profile & Settings", href: "/finance/settings", icon: Settings },
 ];
 

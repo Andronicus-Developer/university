@@ -44,6 +44,7 @@ import {
   LogOut,
   Search,
   Bell,
+  Megaphone,
 } from "lucide-react";
 
 const STAFF_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -63,6 +64,7 @@ const STAFF_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>
   NotebookPen,
   Briefcase,
   Boxes,
+  Megaphone,
 };
 
 interface AcademicStaffLayoutShellProps {

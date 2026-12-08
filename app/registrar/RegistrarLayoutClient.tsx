@@ -7,6 +7,7 @@ import {
   CalendarDays,
   CheckSquare,
   LayoutDashboard,
+  Megaphone,
   UserCheck,
   UserCog,
   Users,
@@ -49,6 +50,7 @@ const REGISTRAR_NAV_ITEMS: ClassicNavItem[] = [
     href: "/registrar/clearance",
     icon: CheckSquare,
   },
+  { id: "notices", label: "Notice Board", href: "/registrar/notices", icon: Megaphone },
   { id: "profile", label: "Profile & Settings", href: "/registrar/profile", icon: UserCog },
 ];
 

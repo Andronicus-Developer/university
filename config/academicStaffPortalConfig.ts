@@ -115,6 +115,12 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
             href: "/lecturer/advising",
             iconKey: "GraduationCap",
           },
+          {
+            id: "notices",
+            label: "Notice Board",
+            href: "/lecturer/announcements",
+            iconKey: "Megaphone",
+          },
         ],
       },
       {
@@ -138,6 +144,7 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
       "/lecturer/grades",
       "/lecturer/timetable",
       "/lecturer/advising",
+      "/lecturer/announcements",
       "/lecturer/profile",
     ],
     dashboardKpis: [
@@ -246,6 +253,12 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
             href: "/teacher/messages",
             iconKey: "MessageSquare",
           },
+          {
+            id: "notices",
+            label: "Notice Board",
+            href: "/teacher/notices",
+            iconKey: "Megaphone",
+          },
         ],
       },
       {
@@ -270,6 +283,7 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
       "/teacher/report-cards",
       "/teacher/timetable",
       "/teacher/messages",
+      "/teacher/notices",
       "/teacher/profile",
     ],
     dashboardKpis: [
@@ -372,6 +386,12 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
             href: "/teacher/inventory",
             iconKey: "Boxes",
           },
+          {
+            id: "notices",
+            label: "Notice Board",
+            href: "/teacher/notices",
+            iconKey: "Megaphone",
+          },
         ],
       },
       {
@@ -395,6 +415,7 @@ export const ACADEMIC_STAFF_PORTAL_CONFIG: Record<PortalSchoolType, AcademicStaf
       "/teacher/competencies",
       "/teacher/attachments",
       "/teacher/inventory",
+      "/teacher/notices",
       "/teacher/profile",
     ],
     dashboardKpis: [

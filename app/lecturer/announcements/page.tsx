@@ -1,13 +1,10 @@
-"use client";
+import { UserNoticeFeed } from "@/components/notices/UserNoticeFeed";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { StaffPageLoading } from "@/components/staff/StaffPortalPrimitives";
-
-export default function LegacyLecturerAnnouncementsRedirect() {
-  const router = useRouter();
-  useEffect(() => {
-    router.replace("/lecturer/dashboard");
-  }, [router]);
-  return <StaffPageLoading label="Redirecting to Lecturer Dashboard..." />;
+export default function LecturerAnnouncementsPage() {
+  return (
+    <UserNoticeFeed
+      title="Faculty Notices & Announcements"
+      subtitle="Official bulletins targeted to teaching faculty and all institution members."
+    />
+  );
 }
