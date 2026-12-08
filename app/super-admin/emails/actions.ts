@@ -150,6 +150,45 @@ export async function getSuperAdminEmailComposerData(): Promise<{
   }
 }
 
+export async function enableResendIntegrationAction(): Promise<{
+  ok: boolean;
+  error?: string;
+}> {
+  try {
+    const { user } = await resolveVerifiedSuperAdmin();
+    const {
+      getPlatformIntegrationBySlug,
+      savePlatformIntegration,
+    } = await import("@/lib/superadmin/integrations-service");
+
+    const existing = await getPlatformIntegrationBySlug("resend-email");
+    if (!existing?.hasSecrets?.api_key) {
+      return {
+        ok: false,
+        error:
+          "No saved Resend API key found yet. Please add your API key in Super Admin -> Integrations.",
+      };
+    }
+
+    await savePlatformIntegration({
+      slug: "resend-email",
+      isEnabled: true,
+      mode: existing.mode || "live",
+      config: existing.config || {},
+      secretUpdates: {},
+      updatedBy: user?.id || null,
+    });
+
+    return { ok: true };
+  } catch (err: unknown) {
+    return {
+      ok: false,
+      error:
+        err instanceof Error ? err.message : "Failed to enable Resend integration.",
+    };
+  }
+}
+
 export async function sendBroadcastEmail(
   input: SendBroadcastInput
 ): Promise<SendBroadcastResult> {

@@ -84,20 +84,20 @@ async function queryIntegrationRows(
   try {
     const { data, error } = await (client as unknown as {
       from: (table: string) => {
-        select: (cols: string) => {
-          in: (
-            col: string,
-            vals: string[]
-          ) => Promise<{ data: RawIntegrationRow[] | null; error: unknown }>;
-        };
+        select: (cols: string) => Promise<{
+          data: RawIntegrationRow[] | null;
+          error: unknown;
+        }>;
       };
     })
       .from("platform_integrations")
-      .select("slug, is_enabled, config, secrets")
-      .in("slug", ["resend-email", "resend"]);
+      .select("slug, is_enabled, config, secrets");
 
     if (error || !Array.isArray(data)) return [];
-    return data;
+    return data.filter((row) => {
+      const slug = String(row?.slug || "").trim().toLowerCase();
+      return slug === "resend-email" || slug === "resend" || slug.includes("resend");
+    });
   } catch {
     return [];
   }
@@ -139,8 +139,10 @@ export async function resolveResendConfig(): Promise<ResolvedResendConfig> {
 
     // Prefer `resend-email` over legacy `resend`
     const sorted = [...rows].sort((a, b) => {
-      if (a.slug === "resend-email" && b.slug !== "resend-email") return -1;
-      if (b.slug === "resend-email" && a.slug !== "resend-email") return 1;
+      const sa = String(a.slug || "").toLowerCase();
+      const sb = String(b.slug || "").toLowerCase();
+      if (sa === "resend-email" && sb !== "resend-email") return -1;
+      if (sb === "resend-email" && sa !== "resend-email") return 1;
       return 0;
     });
 

@@ -243,12 +243,13 @@ export const DEFAULT_INTEGRATIONS: IntegrationDefinition[] = [
       },
       {
         key: "from_email",
-        label: "Verified Sender Email",
+        label: "Verified Sender Email (Optional)",
         type: "email",
         placeholder: "noreply@yourdomain.edu",
-        helperText: "Must belong to a domain verified in your Resend account.",
-        required: true,
-        defaultValue: "",
+        helperText:
+          "Optional verified domain sender in Resend (defaults to onboarding@resend.dev if left blank).",
+        required: false,
+        defaultValue: "onboarding@resend.dev",
       },
       {
         key: "from_name",

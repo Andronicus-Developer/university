@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  enableResendIntegrationAction,
   getSuperAdminEmailComposerData,
   sendBroadcastEmail,
   type EmailComposerMetadata,
@@ -42,6 +43,7 @@ export default function SuperAdminBroadcastEmailsPage() {
   const [meta, setMeta] = useState<EmailComposerMetadata | null>(null);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [enablingResend, setEnablingResend] = useState(false);
 
   const [targetScope, setTargetScope] = useState<
     "all_school_admins" | "specific_school"
@@ -105,6 +107,21 @@ export default function SuperAdminBroadcastEmailsPage() {
     }
   };
 
+  const handleEnableResend = async () => {
+    setEnablingResend(true);
+    const res = await enableResendIntegrationAction();
+    if (res.ok) {
+      const refreshed = await getSuperAdminEmailComposerData();
+      if (refreshed.ok && refreshed.data) {
+        setMeta(refreshed.data);
+      }
+      toast.success("Resend integration enabled.");
+    } else {
+      toast.error(res.error || "Could not enable Resend integration.");
+    }
+    setEnablingResend(false);
+  };
+
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -159,14 +176,32 @@ export default function SuperAdminBroadcastEmailsPage() {
               )}
             </div>
           </div>
-          <Link
-            href="/superadmin/integrations/resend-email"
-            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-amber-600/30 bg-white/80 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-white dark:bg-amber-950/50 dark:text-amber-100"
-          >
-            {meta.resendIntegrationDisabled
-              ? "Enable Resend Integration"
-              : "Configure Resend Key"}
-          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            {meta.resendIntegrationDisabled && (
+              <Button
+                type="button"
+                size="sm"
+                disabled={enablingResend}
+                onClick={handleEnableResend}
+                className="bg-[#3882F6] text-white hover:bg-[#2563EB]"
+              >
+                {enablingResend ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : null}
+                <span>
+                  {enablingResend ? "Enabling..." : "Enable Resend Now"}
+                </span>
+              </Button>
+            )}
+            <Link
+              href="/superadmin/integrations/resend-email"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-amber-600/30 bg-white/80 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-white dark:bg-amber-950/50 dark:text-amber-100"
+            >
+              {meta.resendIntegrationDisabled
+                ? "Integration Settings"
+                : "Configure Resend Key"}
+            </Link>
+          </div>
         </div>
       )}
 

@@ -57,8 +57,13 @@ export async function verifySuperAdminServerSession(): Promise<SuperAdminServerS
       user.app_metadata?.role || user.app_metadata?.default_role || ""
     ).toLowerCase();
 
+    const isSuperAdminRole = (r?: unknown) => {
+      const norm = String(r || "").trim().toLowerCase();
+      return norm === "superadmin" || norm === "super_admin";
+    };
+
     let isSuperAdmin =
-      email === "superadmin@university.edu.gh" || appRole === "superadmin";
+      email === "superadmin@university.edu.gh" || isSuperAdminRole(appRole);
 
     if (!isSuperAdmin) {
       try {
@@ -67,9 +72,7 @@ export async function verifySuperAdminServerSession(): Promise<SuperAdminServerS
           p_user_id: user.id,
         });
         if (Array.isArray(dbRoles)) {
-          isSuperAdmin = dbRoles.some(
-            (r: any) => String(r?.role_code || "").toLowerCase() === "superadmin"
-          );
+          isSuperAdmin = dbRoles.some((r: any) => isSuperAdminRole(r?.role_code));
         }
       } catch {
         // Ignore and verify against live profiles next
@@ -85,11 +88,7 @@ export async function verifySuperAdminServerSession(): Promise<SuperAdminServerS
           .eq("id", user.id)
           .maybeSingle();
 
-        if (
-          String(profileRow?.role || "")
-            .trim()
-            .toLowerCase() === "superadmin"
-        ) {
+        if (isSuperAdminRole(profileRow?.role)) {
           isSuperAdmin = true;
         }
       } catch {

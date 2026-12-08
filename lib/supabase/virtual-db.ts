@@ -906,9 +906,17 @@ export async function getVirtualDb(): Promise<TableStore> {
   if (!globalStore.__UMS_VIRTUAL_DB__) {
     const seed = createInitialSeedData();
     globalStore.__UMS_VIRTUAL_DB__ = seed;
-    globalStore.__UMS_VIRTUAL_DB_LOADED__ = true;
-    // Sync from cloud storage in the background without blocking initial requests
-    loadDbFromCloudStorage(seed).catch(() => {});
+    const loadPromise = loadDbFromCloudStorage(seed)
+      .then((loaded) => {
+        globalStore.__UMS_VIRTUAL_DB__ = loaded;
+        globalStore.__UMS_VIRTUAL_DB_LOADED__ = true;
+        return loaded;
+      })
+      .catch(() => seed);
+    (globalStore as any).__UMS_VIRTUAL_DB_PROMISE__ = loadPromise;
+    await loadPromise;
+  } else if ((globalStore as any).__UMS_VIRTUAL_DB_PROMISE__) {
+    await (globalStore as any).__UMS_VIRTUAL_DB_PROMISE__;
   }
   return globalStore.__UMS_VIRTUAL_DB__;
 }

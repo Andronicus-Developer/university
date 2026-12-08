@@ -102,9 +102,17 @@ function IntegrationConfigContent() {
         .filter(([, isCleared]) => isCleared)
         .map(([key]) => key);
 
+      const hasNewSecretInput = Object.values(secretInputs).some(
+        (val) => typeof val === "string" && val.trim().length > 0
+      );
+      const effectiveIsEnabled =
+        record.status === "not_configured" && hasNewSecretInput
+          ? true
+          : isEnabled;
+
       const res = await saveIntegrationConfigAction({
         slug: record.slug,
-        isEnabled,
+        isEnabled: effectiveIsEnabled,
         mode,
         config: configState,
         secretUpdates: secretInputs,
