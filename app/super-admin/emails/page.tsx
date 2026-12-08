@@ -137,13 +137,36 @@ export default function SuperAdminBroadcastEmailsPage() {
       </div>
 
       {!loading && meta && !meta.resendConfigured && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <div>
-            <strong>Resend API Key Required:</strong> Add a valid{" "}
-            <code className="font-mono">RESEND_API_KEY</code> in your server
-            environment before dispatching live batch emails.
+        <div className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-800 sm:flex-row sm:items-center sm:justify-between dark:text-amber-200">
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              {meta.resendIntegrationDisabled ? (
+                <>
+                  <strong>Resend Integration Disabled:</strong> Your Resend API
+                  key is saved, but the{" "}
+                  <strong>Resend Transactional Email Engine</strong> toggle is
+                  currently turned off. Enable it to send live broadcasts.
+                </>
+              ) : (
+                <>
+                  <strong>Resend API Key Required:</strong> Configure{" "}
+                  <code className="font-mono">RESEND_API_KEY</code> in your
+                  server environment or enable{" "}
+                  <strong>Resend Transactional Email Engine</strong> in
+                  Integrations before dispatching live batch emails.
+                </>
+              )}
+            </div>
           </div>
+          <Link
+            href="/superadmin/integrations/resend-email"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-amber-600/30 bg-white/80 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-white dark:bg-amber-950/50 dark:text-amber-100"
+          >
+            {meta.resendIntegrationDisabled
+              ? "Enable Resend Integration"
+              : "Configure Resend Key"}
+          </Link>
         </div>
       )}
 

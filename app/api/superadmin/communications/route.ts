@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { createDirectAdminClient } from "@/lib/supabase/admin";
 import { requireSuperAdminApi } from "@/lib/superadmin/api-guard";
 import { updateSession } from "@/lib/supabase/middleware";
+import { isUsableResendKey, resolveResendConfig } from "@/lib/email/resend-config";
 
 export interface CommunicationRecord {
   id: string;
@@ -39,44 +40,11 @@ function isMissingTableError(err: any): boolean {
 }
 
 function isRealResendKey(key?: string | null): boolean {
-  if (!key) return false;
-  const trimmed = key.trim();
-  return (
-    trimmed.startsWith("re_") &&
-    trimmed !== "re_your_resend_api_key_here" &&
-    trimmed.length > 10
-  );
+  return isUsableResendKey(key);
 }
 
-async function getResendConfigFromEnvOrIntegrations(): Promise<{
-  apiKey: string;
-  fromEmail: string;
-  senderName: string;
-}> {
-  const envKey = process.env.RESEND_API_KEY || "";
-  let apiKey = isRealResendKey(envKey) ? envKey.trim() : "";
-  let fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
-  const senderName = process.env.RESEND_FROM_NAME || "Erudian360 Platform Team";
-
-  if (!apiKey) {
-    try {
-      const db = createDirectAdminClient() as any;
-      const { data } = await db
-        .from("platform_integrations")
-        .select("is_enabled, config")
-        .eq("slug", "resend")
-        .maybeSingle();
-      if (data?.is_enabled && data?.config) {
-        const cfgKey = String(data.config.api_key || data.config.apiKey || "").trim();
-        if (isRealResendKey(cfgKey)) apiKey = cfgKey;
-        if (data.config.from_email) fromEmail = String(data.config.from_email);
-      }
-    } catch {
-      // ignore if platform_integrations is unavailable
-    }
-  }
-
-  return { apiKey, fromEmail, senderName };
+async function getResendConfigFromEnvOrIntegrations() {
+  return resolveResendConfig();
 }
 
 /**

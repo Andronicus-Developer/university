@@ -3,6 +3,10 @@
 import { Resend } from "resend";
 import { createAdminClient, createClient } from "@/utils/supabase/server";
 import { createUnsubscribeToken } from "@/lib/email/unsubscribe-token";
+import {
+  isUsableResendKey,
+  resolveResendConfig,
+} from "@/lib/email/resend-config";
 import { BroadcastEmail } from "@/emails/BroadcastEmail";
 
 export interface BroadcastTargetSchool {
@@ -15,6 +19,7 @@ export interface EmailComposerMetadata {
   schools: BroadcastTargetSchool[];
   totalSubscribedAdmins: number;
   resendConfigured: boolean;
+  resendIntegrationDisabled?: boolean;
 }
 
 export interface SendBroadcastInput {
@@ -42,16 +47,6 @@ function getBaseAppUrl(): string {
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://erudian360.com";
   return raw.replace(/\/+$/, "");
-}
-
-function isUsableResendKey(key?: string | null): key is string {
-  if (!key) return false;
-  const trimmed = key.trim();
-  return (
-    trimmed.startsWith("re_") &&
-    trimmed !== "re_your_resend_api_key_here" &&
-    trimmed.length > 10
-  );
 }
 
 async function resolveVerifiedSuperAdmin() {
@@ -136,12 +131,15 @@ export async function getSuperAdminEmailComposerData(): Promise<{
       subscribedAdminCount: countsBySchool.get(s.id) || 0,
     }));
 
+    const resendConfig = await resolveResendConfig();
+
     return {
       ok: true,
       data: {
         schools,
         totalSubscribedAdmins: adminRows.length,
-        resendConfigured: isUsableResendKey(process.env.RESEND_API_KEY),
+        resendConfigured: isUsableResendKey(resendConfig.apiKey),
+        resendIntegrationDisabled: resendConfig.integrationDisabled,
       },
     };
   } catch (err: unknown) {
@@ -173,12 +171,13 @@ export async function sendBroadcastEmail(
       return { ok: false, error: "Please select a target school." };
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!isUsableResendKey(apiKey)) {
+    const resendConfig = await resolveResendConfig();
+    if (!isUsableResendKey(resendConfig.apiKey)) {
       return {
         ok: false,
-        error:
-          "RESEND_API_KEY is missing or invalid in server environment variables.",
+        error: resendConfig.integrationDisabled
+          ? "Your Resend API key is saved in Integrations, but the integration is currently disabled. Enable 'Resend Transactional Email Engine' in Super Admin -> Integrations."
+          : "RESEND_API_KEY is not configured. Add RESEND_API_KEY to your server environment or save it under Super Admin -> Integrations -> Resend Transactional Email Engine.",
       };
     }
 
@@ -209,10 +208,8 @@ export async function sendBroadcastEmail(
       };
     }
 
-    const resend = new Resend(apiKey);
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL?.trim() || "onboarding@resend.dev";
-    const fromHeader = `Erudian360 <${fromEmail}>`;
+    const resend = new Resend(resendConfig.apiKey);
+    const fromHeader = `${resendConfig.senderName} <${resendConfig.fromEmail}>`;
     const baseUrl = getBaseAppUrl();
 
     const payloads = validRecipients.map((recipient) => {
